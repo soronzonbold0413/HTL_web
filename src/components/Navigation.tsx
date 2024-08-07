@@ -9,6 +9,8 @@ import {
   NavBackground,
   NavContent,
   NavLogo,
+  NavLeft,
+  NavRight,
   NavList,
 } from "../styles/main";
 
@@ -21,7 +23,7 @@ function Navigation({ ref, isFixed }: Props) {
   const [showBackground, setShowBackground] = useState(true);
   const { language } = useLanguage();
 
-  //   const translations = require(`../translations/${language}.json`);
+  const translations = require(`../translations/${language}.json`);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,7 +47,23 @@ function Navigation({ ref, isFixed }: Props) {
     <NavBigContainer showBackground={showBackground}>
       <NavBackground src="https://i.ibb.co/7Y0zVtQ/navigation-background.png" />
       <NavContent showBackground={showBackground}>
-        
+        <NavList showBackground={showBackground}>
+          <NavLeft>
+            <NavLink to="/">{translations.menu.home}</NavLink>
+            <NavLink to="/about">{translations.menu.about}</NavLink>
+            <NavLink to="/hr">{translations.menu.hr}</NavLink>
+          </NavLeft>
+          <NavLogo
+            showBackground={showBackground}
+            src="https://i.ibb.co/18qXQKb/color-logo.png"
+            alt="HTL logo"
+          ></NavLogo>
+          <NavRight>
+            <NavLink to="/">{translations.menu.service}</NavLink>
+            <NavLink to="/about">{translations.menu.product}</NavLink>
+            <NavLink to="/hr">{translations.menu.contact}</NavLink>
+          </NavRight>
+        </NavList>
       </NavContent>
     </NavBigContainer>
     // <NavBigContainer showBackground={showBackground}>

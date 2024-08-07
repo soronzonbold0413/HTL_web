@@ -1,0 +1,13 @@
+{
+  "language": "US",
+  "mission": "A trusted leader in accessibility",
+  "vision": "Creating a more livable world through hardware and software.",
+  "menu": {
+    "home": "Home",
+    "about": "About us",
+    "hr": "Human resource",
+    "service": "Service",
+    "product": "Product",
+    "contact": "Contact"
+  }
+}

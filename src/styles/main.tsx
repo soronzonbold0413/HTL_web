@@ -57,46 +57,34 @@ const NavBackground = styled.img`
 const NavContent = styled.div<{ showBackground?: boolean }>`
   position: absolute;
   top: 0;
-  background-color: red;
+  // background-color: red;
   width: 100%;
   height: ${({ showBackground }) => (showBackground ? "45px" : "55px")};
-  
-  transition: height 0.4s ease, opacity 0.3s ease;
-`;
-
-const NavLogo = styled.img<{ showBackground?: boolean }>`
-  transition: height 0.4s ease, opacity 0.3s ease;
-  height: ${({ showBackground }) => (showBackground ? "40px" : "50px")};
-  widht: auto;
-  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
-`;
-
-const NavList = styled.div`
   height: 100%;
   display: flex;
-  align-items: center;
 
-  > a {
+  transition: height 0.4s ease, opacity 0.3s ease;
+`;
+
+const NavList = styled.div<{ showBackground?: boolean }>`
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+
+  > div > a {
     margin-right: 0px;
     color: white;
     text-decoration: none;
     height: 100%;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid transparent;
-    padding: 0 20px;
+    margin-bottom: ${({ showBackground }) =>
+      showBackground ? "25px" : "30px"};
     transition: box-shadow 0.3s ease;
     text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
-
-    background-image: linear-gradient(
-      rgba(255, 255, 255, 1),
-      rgba(255, 255, 255, 0)
-    );
-    background-size: 0% 0.1em;
-    background-position-y: 100%;
-    background-position-x: 0%;
-    background-repeat: no-repeat;
-    transition: background-size 0.2s ease-in-out;
+    // background-color: red;
 
     &:hover {
       background-size: 100% 0.1em;
@@ -104,4 +92,46 @@ const NavList = styled.div`
   }
 `;
 
-export { LayoutContainer, NavBigContainer, NavBackground, NavContent, NavLogo, NavList };
+const NavLogo = styled.img<{ showBackground?: boolean }>`
+  left; 50%;
+  transition: height 0.4s ease, opacity 0.3s ease;
+  height: ${({ showBackground }) => (showBackground ? "45px" : "55px")};
+  width: auto;
+  margin: 0 20px;
+  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+  flex: 0 1 auto;
+  display: flex;
+    justify-content: center;
+    align-items: center;
+`;
+
+const NavLeft = styled.div`
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+`;
+
+const NavRight = styled.div`
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  justify-content: flex-end;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+`;
+
+export {
+  LayoutContainer,
+  NavBigContainer,
+  NavBackground,
+  NavContent,
+  NavList,
+  NavLogo,
+  NavLeft,
+  NavRight,
+};
