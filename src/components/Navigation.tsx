@@ -66,26 +66,7 @@ function Navigation({ ref, isFixed }: Props) {
         </NavList>
       </NavContent>
     </NavBigContainer>
-    // <NavBigContainer showBackground={showBackground}>
-    //     <NavLogoContainer showBackground={showBackground}>
-
-    //     </NavLogoContainer>
-    //   {/* <NavLink to="/">
-    //     <NavLogo
-    //       showBackground={showBackground}
-    //       src="https://i.ibb.co/18qXQKb/color-logo.png"
-    //       alt="HTL logo"
-    //     ></NavLogo>
-    //   </NavLink> */}
-    //   {/* <NavList> */}
-    //     {/* <NavLink to="/">{translations.menu.about}</NavLink>
-    //     <NavLink to="/">{translations.menu.operation}</NavLink>
-    //     <NavLink to="/">{translations.menu.hr}</NavLink>
-    //     <NavLink to="/">{translations.menu.blog}</NavLink>
-    //     <NavLink to="/">{translations.menu.contact}</NavLink> */}
-    //   {/* </NavList> */}
     //   {/* <LanguageSwitcher /> */}
-    // </NavBigContainer>
   );
 }
 
