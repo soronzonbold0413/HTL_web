@@ -1,5 +1,4 @@
 import { RefObject, useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
 
 import { useLanguage } from "../LanguageContext";
 // import LanguageSwitcher from "./LanguageSwitcher";
@@ -9,6 +8,7 @@ import {
   NavBackground,
   NavContent,
   NavLogo,
+  StyledNavLink,
   NavLeft,
   NavRight,
   NavList,
@@ -47,11 +47,11 @@ function Navigation({ ref, isFixed }: Props) {
     <NavBigContainer showBackground={showBackground}>
       <NavBackground src="https://i.ibb.co/7Y0zVtQ/navigation-background.png" />
       <NavContent showBackground={showBackground}>
-        <NavList showBackground={showBackground}>
+        <NavList>
           <NavLeft>
-            <NavLink to="/">{translations.menu.home}</NavLink>
-            <NavLink to="/about">{translations.menu.about}</NavLink>
-            <NavLink to="/hr">{translations.menu.hr}</NavLink>
+            <StyledNavLink showBackground={showBackground} to="/" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.home}</StyledNavLink>
+            <StyledNavLink showBackground={showBackground} to="/about" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.about}</StyledNavLink>
+            <StyledNavLink showBackground={showBackground} to="/hr" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.hr}</StyledNavLink>
           </NavLeft>
           <NavLogo
             showBackground={showBackground}
@@ -59,9 +59,9 @@ function Navigation({ ref, isFixed }: Props) {
             alt="HTL logo"
           ></NavLogo>
           <NavRight>
-            <NavLink to="/">{translations.menu.service}</NavLink>
-            <NavLink to="/about">{translations.menu.product}</NavLink>
-            <NavLink to="/hr">{translations.menu.contact}</NavLink>
+            <StyledNavLink showBackground={showBackground} to="/service" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.service}</StyledNavLink>
+            <StyledNavLink showBackground={showBackground} to="/product" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.product}</StyledNavLink>
+            <StyledNavLink showBackground={showBackground} to="/contact" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.contact}</StyledNavLink>
           </NavRight>
         </NavList>
       </NavContent>

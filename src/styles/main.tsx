@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { NavLink as RouterNavLink } from "react-router-dom";
 
 // Layout
 
@@ -51,7 +52,7 @@ const NavBigContainer = styled.div<{ showBackground?: boolean }>`
 const NavBackground = styled.img`
   height: 100%;
   width: 100%;
-  opacity: 0.4;
+  opacity: 0.25;
 `;
 
 const NavContent = styled.div<{ showBackground?: boolean }>`
@@ -66,29 +67,42 @@ const NavContent = styled.div<{ showBackground?: boolean }>`
   transition: height 0.4s ease, opacity 0.3s ease;
 `;
 
-const NavList = styled.div<{ showBackground?: boolean }>`
+const NavList = styled.div`
   height: 100%;
   width: 100%;
   display: flex;
   align-items: center;
   padding: 0 40px;
+`;
 
-  > div > a {
-    margin-right: 0px;
-    color: white;
-    text-decoration: none;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    margin-bottom: ${({ showBackground }) =>
-      showBackground ? "25px" : "30px"};
-    transition: box-shadow 0.3s ease;
-    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
-    // background-color: red;
+const StyledNavLink = styled(RouterNavLink)<{ showBackground?: boolean }>`
+  margin-right: 0px;
+  color: white;
+  text-decoration: none;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  margin-bottom: ${({ showBackground }) => (showBackground ? "25px" : "30px")};
+  padding: 5px 10px;
+  border-radius: 15px;
+  transition: box-shadow 0.3s ease;
+  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+  // background-color: red;
 
-    &:hover {
-      background-size: 100% 0.1em;
-    }
+  &.active {
+    color: #00189f;
+    background-color: #fff; /* Active item background color */
+    box-shadow: 
+    inset -3px -5px 10px rgba(0, 0, 0, 0.25), /* First inner shadow */
+    inset 3px 5px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  &:hover {
+    color: #00189f;
+    background-color: #fff; /* Active item background color */
+    box-shadow: 
+    inset -3px -5px 10px rgba(0, 0, 0, 0.25), /* First inner shadow */
+    inset 3px 5px 10px rgba(0, 0, 0, 0.25);
   }
 `;
 
@@ -97,7 +111,7 @@ const NavLogo = styled.img<{ showBackground?: boolean }>`
   transition: height 0.4s ease, opacity 0.3s ease;
   height: ${({ showBackground }) => (showBackground ? "45px" : "55px")};
   width: auto;
-  margin: 0 20px;
+  margin: 0 30px;
   filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
   flex: 0 1 auto;
   display: flex;
@@ -131,6 +145,7 @@ export {
   NavBackground,
   NavContent,
   NavList,
+  StyledNavLink,
   NavLogo,
   NavLeft,
   NavRight,
