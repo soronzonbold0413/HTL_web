@@ -182,7 +182,7 @@ const FooterContainer = styled.div`
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 40px 0;
+  padding: 30px 0;
   border-radius: 40px 40px 0 0;
   z-index: 1;
 `;
@@ -207,14 +207,14 @@ const FooterSection = styled.div`
   > a {
     text-decoration: none;
     color: #000;
-    margin-bottom: 12px;
+    margin-bottom: 5px;
     text-transform: uppercase;
     font-size: 12px;
     padding: 5px;
 
     &:hover {
       border-bottom: 1px solid #000;
-      margin-bottom: 11px;
+      margin-bottom: 4px;
     }
 
     &:last-child {
@@ -236,7 +236,15 @@ const RowContainer = styled.div`
 
   > a > img {
     margin: 0 10px;
+    height: 35px;
   }
+`
+
+const PageContainer = styled.div`
+  width: 100%;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
 `
 
 export {
@@ -255,4 +263,5 @@ export {
   FooterContainer,
   FooterSection,
   RowContainer,
+  PageContainer,
 };

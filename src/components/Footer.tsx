@@ -37,13 +37,13 @@ function Footer() {
             <p>contact@htl.mn</p>
           </FooterSection>
           <RowContainer>
-            <Link to="https://www.facebook.com/HiTechLabLLC">
+            <Link to="https://www.facebook.com/HiTechLabLLC" target="blank">
               <img src="/images/logos/facebook.png" alt="fb" />
             </Link>
-            <Link to="https://www.instagram.com">
+            <Link to="https://www.instagram.com" target="blank">
               <img src="/images/logos/instagram.png" alt="ig" />
             </Link>
-            <Link to="https://www.youtube.com/@HTLLLC">
+            <Link to="https://www.youtube.com/@HTLLLC" target="blank">
               <img src="/images/logos/youtube.png" alt="yt" />
             </Link>
           </RowContainer>
