@@ -1,0 +1,14 @@
+{
+  "language": "US",
+  "mission": "A trusted leader in\naccessibility",
+  "vision": "Creating a more livable world through hardware and software.",
+  "menu": {
+    "home": "Home",
+    "about": "About us",
+    "hr": "Human resource",
+    "service": "Service",
+    "product": "Product",
+    "contact": "Contact"
+  },
+  "location": "4th floor, Khasvuu Plaza, Paris street, 1st khoroo,\nSukhbaatar district, Ulaanbaatar, Mongolia"
+}
