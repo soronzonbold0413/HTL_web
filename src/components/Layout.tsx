@@ -1,21 +1,22 @@
 import { ReactNode, Component } from "react";
 
 import Navigation from "../components/Navigation";
+import Footer from "../components/Footer";
 
 import { LayoutContainer } from "../styles/main";
 
 interface LayoutProps {
   children: ReactNode;
-  backgroundImage: string;
 }
 
 class Layout extends Component<LayoutProps> {
   render() {
     return (
-      <LayoutContainer backgroundImage={this.props.backgroundImage}>
+      <LayoutContainer>
         <Navigation />
-        
         {this.props.children}
+        <a href="/fuckitttttt">fking testttttt</a>
+        <Footer />
       </LayoutContainer>
     );
   }

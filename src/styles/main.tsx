@@ -3,7 +3,7 @@ import { NavLink as RouterNavLink } from "react-router-dom";
 
 // Layout
 
-const LayoutContainer = styled.div<{ backgroundImage?: string }>`
+const LayoutContainer = styled.div`
   height: auto;
   width: 100%;
   margin: 0;
@@ -20,19 +20,6 @@ const LayoutContainer = styled.div<{ backgroundImage?: string }>`
     #762381,
     #9f248f
   );
-
-  &:before {
-    content: "";
-    background-image: url(${({ backgroundImage }) => backgroundImage});
-    background-size: contain;
-    background-repeat: no-repeat;
-    position: absolute;
-    top: 0px;
-    right: 0px;
-    bottom: 0px;
-    left: 0px;
-    opacity: 0.15;
-  }
 `;
 
 // Navigation
@@ -45,8 +32,6 @@ const NavBigContainer = styled.div<{ showBackground?: boolean }>`
   top: 0;
   left: 0;
   transition: height 0.4s ease, opacity 0.3s ease;
-  //   background-color: rgba(255, 255, 255, 0.4);
-  z-index: 999;
 `;
 
 const NavBackground = styled.img`
@@ -58,7 +43,6 @@ const NavBackground = styled.img`
 const NavContent = styled.div<{ showBackground?: boolean }>`
   position: absolute;
   top: 0;
-  // background-color: red;
   width: 100%;
   height: ${({ showBackground }) => (showBackground ? "45px" : "55px")};
   height: 100%;
@@ -87,43 +71,40 @@ const StyledNavLink = styled(RouterNavLink)<{ showBackground?: boolean }>`
   border-radius: 15px;
   transition: box-shadow 0.3s ease;
   text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
-  // background-color: red;
 
   &.active {
     color: #00189f;
     background-color: #fff; /* Active item background color */
-    box-shadow: 
-    inset -3px -5px 10px rgba(0, 0, 0, 0.25), /* First inner shadow */
-    inset 3px 5px 10px rgba(0, 0, 0, 0.25);
+    box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
+      inset 3px 5px 10px rgba(0, 0, 0, 0.25);
   }
 
   &:hover {
     color: #00189f;
     background-color: #fff; /* Active item background color */
-    box-shadow: 
-    inset -3px -5px 10px rgba(0, 0, 0, 0.25), /* First inner shadow */
-    inset 3px 5px 10px rgba(0, 0, 0, 0.25);
+    box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
+      inset 3px 5px 10px rgba(0, 0, 0, 0.25);
   }
 `;
 
-const NavLogo = styled.img<{ showBackground?: boolean }>`
+const NavLogo = styled.img<{ showBackground?: boolean; noMargin?: boolean }>`
   left; 50%;
   transition: height 0.4s ease, opacity 0.3s ease;
   height: ${({ showBackground }) => (showBackground ? "45px" : "55px")};
+  margin: ${({ noMargin }) => (noMargin ? 0 : "0 70px")};
   width: auto;
-  margin: 0 30px;
   filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
   flex: 0 1 auto;
   display: flex;
-    justify-content: center;
-    align-items: center;
+  justify-content: center;
+  align-items: center;
 `;
 
 const NavLeft = styled.div`
   display: flex;
   flex: 1;
   justify-content: center;
-  justify-content: flex-start;
+  justify-content: flex-center;
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -136,7 +117,97 @@ const NavRight = styled.div`
   justify-content: flex-end;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+`;
+
+// Language toggle switch
+
+const Label = styled.label<{ showBackground?: boolean }>`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #fff;
+
+  margin-bottom: ${({ showBackground }) => (showBackground ? "25px" : "30px")};
+`;
+
+const Switch = styled.div<{ checked?: boolean }>`
+  position: relative;
+  width: 40px;
+  height: 20px;
+  background: transparent;
+  background-size: contain;
+  border-radius: 20px;
+  box-shadow: inset 1px 4px 6px 1px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  padding: 2px;
+  transition: 300ms all;
+  display: flex;
+  align-items: center;
+  justify-content: ${({ checked }) => (checked ? "start" : "end")};
+
+  &:before {
+    transition: 300ms all;
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    box-shadow: 2px 2px 2px 0px rgba(0, 0, 0, 0.35);
+    top: 50%;
+    left: ${({ checked }) => (checked ? "23px" : "3px")};
+    background: white;
+    transform: translate(0, -50%);
+  }
+
+  span {
+    font-size: x-small;
+    padding: 0 2px;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+  }
+`;
+
+const Input = styled.input`
+  opacity: 0;
+  position: absolute;
+`;
+
+// Footer
+
+const FooterContainer = styled.div`
+  height: auto;
+  width; 100%;
+  background-color: #fff;
+  display: flex;
   justify-content: space-around;
+  align-items: center;
+  padding: 40px 0;
+  border-radius: 40px 40px 0 0;
+  z-index: 1;
+`;
+
+const FooterSection = styled.div`
+  width: auto;
+  height: auto;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+
+  > p {
+    text-align: center;
+  }
+
+  > a {
+    // text-decoration: none;
+    // color: #000;
+    // margin-bottom: 20px;
+    // text-transform: uppercase;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
 `;
 
 export {
@@ -149,4 +220,9 @@ export {
   NavLogo,
   NavLeft,
   NavRight,
+  Label,
+  Switch,
+  Input,
+  FooterContainer,
+  FooterSection,
 };

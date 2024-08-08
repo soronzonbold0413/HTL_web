@@ -16,7 +16,7 @@ function App() {
       <Route
         path="/"
         element={
-          <Layout backgroundImage="https://i.ibb.co/mNCm2TM/home-background.png">
+          <Layout>
             <Home />
           </Layout>
         }

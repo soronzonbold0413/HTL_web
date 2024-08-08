@@ -1,7 +1,7 @@
-import { RefObject, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 import { useLanguage } from "../LanguageContext";
-// import LanguageSwitcher from "./LanguageSwitcher";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 import {
   NavBigContainer,
@@ -14,12 +14,7 @@ import {
   NavList,
 } from "../styles/main";
 
-type Props = {
-  ref?: RefObject<HTMLDivElement>;
-  isFixed?: boolean;
-};
-
-function Navigation({ ref, isFixed }: Props) {
+function Navigation() {
   const [showBackground, setShowBackground] = useState(true);
   const { language } = useLanguage();
 
@@ -49,9 +44,27 @@ function Navigation({ ref, isFixed }: Props) {
       <NavContent showBackground={showBackground}>
         <NavList>
           <NavLeft>
-            <StyledNavLink showBackground={showBackground} to="/" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.home}</StyledNavLink>
-            <StyledNavLink showBackground={showBackground} to="/about" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.about}</StyledNavLink>
-            <StyledNavLink showBackground={showBackground} to="/hr" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.hr}</StyledNavLink>
+            <StyledNavLink
+              showBackground={showBackground}
+              to="/"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              {translations.menu.home}
+            </StyledNavLink>
+            <StyledNavLink
+              showBackground={showBackground}
+              to="/about"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              {translations.menu.about}
+            </StyledNavLink>
+            <StyledNavLink
+              showBackground={showBackground}
+              to="/hr"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              {translations.menu.hr}
+            </StyledNavLink>
           </NavLeft>
           <NavLogo
             showBackground={showBackground}
@@ -59,14 +72,34 @@ function Navigation({ ref, isFixed }: Props) {
             alt="HTL logo"
           ></NavLogo>
           <NavRight>
-            <StyledNavLink showBackground={showBackground} to="/service" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.service}</StyledNavLink>
-            <StyledNavLink showBackground={showBackground} to="/product" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.product}</StyledNavLink>
-            <StyledNavLink showBackground={showBackground} to="/contact" className={({ isActive }) => (isActive ? 'active' : '')}>{translations.menu.contact}</StyledNavLink>
+            <StyledNavLink
+              showBackground={showBackground}
+              to="/service"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              {translations.menu.service}
+            </StyledNavLink>
+            <StyledNavLink
+              showBackground={showBackground}
+              to="/product"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              {translations.menu.product}
+            </StyledNavLink>
+            <StyledNavLink
+              showBackground={showBackground}
+              to="/contact"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              {translations.menu.contact}
+            </StyledNavLink>
+            <LanguageSwitcher showBackground={showBackground} />
           </NavRight>
         </NavList>
       </NavContent>
     </NavBigContainer>
-    //   {/* <LanguageSwitcher /> */}
+    // <a href="https://www.w3schools.com">Visit W3Schools.com!</a>
+    // {/* <LanguageSwitcher /> */}
   );
 }
 
