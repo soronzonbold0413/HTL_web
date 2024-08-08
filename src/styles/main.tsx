@@ -195,20 +195,49 @@ const FooterSection = styled.div`
   flex-direction: column;
 
   > p {
-    text-align: center;
+    margin: 20px 0 0 0;
+    // font-style: lato";
+
+    &#location {
+      margin: 0;
+      border-bottom: 1px solid #000;
+    }
   }
 
   > a {
-    // text-decoration: none;
-    // color: #000;
-    // margin-bottom: 20px;
-    // text-transform: uppercase;
+    text-decoration: none;
+    color: #000;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    padding: 5px;
+
+    &:hover {
+      border-bottom: 1px solid #000;
+      margin-bottom: 11px;
+    }
 
     &:last-child {
-      margin-bottom: 0;
+      margin: 1px;
+
+      &:hover {
+        margin-bottom: 0px;
+      }
     }
   }
 `;
+
+const RowContainer = styled.div`
+  height: auto;
+  width: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  > a > img {
+    margin: 0 10px;
+  }
+`
 
 export {
   LayoutContainer,
@@ -225,4 +254,5 @@ export {
   Input,
   FooterContainer,
   FooterSection,
+  RowContainer,
 };

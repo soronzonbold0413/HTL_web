@@ -1,8 +1,13 @@
-import {Link} from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import { useLanguage } from "../LanguageContext";
 
-import { FooterContainer, FooterSection, NavLogo } from "../styles/main";
+import {
+  FooterContainer,
+  FooterSection,
+  NavLogo,
+  RowContainer,
+} from "../styles/main";
 
 function Footer() {
   const { language } = useLanguage();
@@ -23,14 +28,33 @@ function Footer() {
         </p>
       </FooterSection>
       <FooterSection>
-        <Link to="/hahahtestttt">test</Link>
+        <p id="location">
+          <pre>{translations.location}</pre>
+        </p>
+        <RowContainer>
+          <FooterSection>
+            <p>+976 77118880</p>
+            <p>contact@htl.mn</p>
+          </FooterSection>
+          <RowContainer>
+            <Link to="https://www.facebook.com/HiTechLabLLC">
+              <img src="/images/logos/facebook.png" alt="fb" />
+            </Link>
+            <Link to="https://www.instagram.com">
+              <img src="/images/logos/instagram.png" alt="ig" />
+            </Link>
+            <Link to="https://www.youtube.com/@HTLLLC">
+              <img src="/images/logos/youtube.png" alt="yt" />
+            </Link>
+          </RowContainer>
+        </RowContainer>
       </FooterSection>
       <FooterSection>
-        <a href="/about">{translations.menu.about}</a>
-        <a href="/hr">{translations.menu.hr}</a>
-        <a href="/service">{translations.menu.service}</a>
-        <a href="/product">{translations.menu.product}</a>
-        <a href="/contact">{translations.menu.contact}</a>
+        <Link to="/about">{translations.menu.about}</Link>
+        <Link to="/hr">{translations.menu.hr}</Link>
+        <Link to="/service">{translations.menu.service}</Link>
+        <Link to="/product">{translations.menu.product}</Link>
+        <Link to="/contact">{translations.menu.contact}</Link>
       </FooterSection>
     </FooterContainer>
   );
