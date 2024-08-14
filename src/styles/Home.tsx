@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 const Intro = styled.div`
   width: 100%;
@@ -6,7 +6,7 @@ const Intro = styled.div`
   margin: 0;
   display: flex;
   justify-content: space-between;
-  padding-left: 50px;
+  // padding-left: 50px;
   align-items: center;
 `;
 
@@ -47,7 +47,6 @@ const IntroText = styled.div`
     margin: 0;
   }
 
-
   &:first-child {
     align-items: end;
     font-size: 70px;
@@ -66,4 +65,41 @@ const IntroText = styled.div`
   }
 `;
 
-export { Intro, IntroContent, IntroShape, IntroText };
+const Gallery = styled.div`
+  height: 600px;
+  width: 100%;
+  background-color: red;
+  margin: 50px 0;
+  clip-path: polygon(
+    0 15%,
+    33% 0,
+    66% 15%,
+    100% 0,
+    100% 85%,
+    66% 100%,
+    33% 85%,
+    0 100%
+  );
+  overflow: hidden;
+  position: relative;
+`;
+
+const Slide = styled.div<{ visible: boolean }>`
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-image: url(${(props) => props.theme.imageUrl});
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+
+  /* Show the slide when it's the visible one */
+  ${({ visible }) =>
+    visible &&
+    css`
+      opacity: 1;
+    `}
+`;
+
+export { Intro, IntroContent, IntroShape, IntroText, Gallery, Slide };
