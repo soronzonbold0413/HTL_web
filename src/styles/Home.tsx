@@ -41,7 +41,7 @@ const IntroText = styled.div`
   display: flex;
   align-items: start;
   padding: 20px;
-  font-size: 30px;
+  font-size: 27px;
 
   > pre {
     margin: 0;
@@ -68,8 +68,7 @@ const IntroText = styled.div`
 const Gallery = styled.div`
   height: 600px;
   width: 100%;
-  background-color: red;
-  margin: 50px 0;
+  margin: 100px 0;
   clip-path: polygon(
     0 15%,
     33% 0,
@@ -84,7 +83,7 @@ const Gallery = styled.div`
   position: relative;
 `;
 
-const Slide = styled.div<{ visible: boolean }>`
+const ImageSlide = styled.div<{ visible: boolean }>`
   position: absolute;
   width: 100%;
   height: 100%;
@@ -102,4 +101,67 @@ const Slide = styled.div<{ visible: boolean }>`
     `}
 `;
 
-export { Intro, IntroContent, IntroShape, IntroText, Gallery, Slide };
+// Slideshow & Content
+
+const ContentContainer = styled.div`
+  height: auto;
+  width: calc(100% - 40px);
+  background-color: #fff;
+  margin: 200px 0;
+  padding: 60px 20px;
+`
+
+const SlideContent = styled.div`
+  height: auto;
+  width: 100%;
+  display: flex;
+  padding: 20px 100px;
+`;
+
+const SlideImage = styled.img`
+  height: auto;
+  width: 380px;
+  margin-right: 100px;
+`;
+
+const SlideText = styled.div`
+  width: calc(100% - 680px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  > div pre {
+    text-wrap: wrap;
+    font-size: 17px;
+
+    &:first-child {
+      font-size: 27px;
+      margin: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #000;
+    }
+  }
+  
+  > button {
+    width: 160px;
+    padding: 10px 0;
+    background-color: #FFFCEA;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    font-size: 17px;
+  }
+`;
+
+export {
+  Intro,
+  IntroContent,
+  IntroShape,
+  IntroText,
+  Gallery,
+  ImageSlide,
+  ContentContainer,
+  SlideContent,
+  SlideImage,
+  SlideText,
+};

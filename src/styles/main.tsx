@@ -186,7 +186,7 @@ const FooterContainer = styled.div`
   justify-content: space-around;
   align-items: center;
   padding: 30px 0;
-  margin-top: -40px;
+  margin-top: 100px;
   border-radius: 40px 40px 0 0;
   z-index: 2;
 `;

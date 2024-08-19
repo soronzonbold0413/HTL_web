@@ -10,5 +10,24 @@
     "product": "Product",
     "contact": "Contact"
   },
-  "location": "4th floor, Khasvuu Plaza, Paris street, 1st khoroo,\nSukhbaatar district, Ulaanbaatar, Mongolia"
+  "location": "4th floor, Khasvuu Plaza, Paris street, 1st khoroo,\nSukhbaatar district, Ulaanbaatar, Mongolia",
+  "home": {
+    "highlight": [
+      {
+        "title": "ҮҮРЭН ХОЛБООНЫ ДЭД БҮТЭЦ, ТОНОГ ТӨХӨӨРӨМЖ СУУРИЛУУЛАЛТ, ЗАСВАР ҮЙЛЧИЛГЭЭ",
+        "description": "Өнөөдрийн байдлаар улсын хэмжээнд хот, хөдөөгийн 200 орчим байршилд үүрэн холбооны дэд бүтцийн ажил, барилга байгууламжийг амжилттай хүлээлгэж өгөөд байна.",
+        "button": "MORE"
+      },
+      {
+        "title": "222222222222222222222222",
+        "description": "Өнөөдрийн байдлаар улсын хэмжээнд хот, хөдөөгийн 200 орчим байршилд үүрэн холбооны дэд бүтцийн ажил, барилга байгууламжийг амжилттай хүлээлгэж өгөөд байна.",
+        "button": "MORE"
+      },
+      {
+        "title": "333333333333333333333333",
+        "description": "Өнөөдрийн байдлаар улсын хэмжээнд хот, хөдөөгийн 200 орчим байршилд үүрэн холбооны дэд бүтцийн ажил, барилга байгууламжийг амжилттай хүлээлгэж өгөөд байна.",
+        "button": "MORE"
+      }
+    ]
+  }
 }
