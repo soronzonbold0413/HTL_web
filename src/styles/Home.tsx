@@ -103,29 +103,33 @@ const ImageSlide = styled.div<{ visible: boolean }>`
 
 // Slideshow & Content
 
-const ContentContainer = styled.div`
+const ContentContainer = styled.div<{ background?: string }>`
   height: auto;
   width: calc(100% - 40px);
   background-color: #fff;
   margin: 200px 0;
-  padding: 60px 20px;
-`
+  padding: 80px 20px;
+
+  background-image: url(${({ background }) => background});
+  background-size: calc(100% - 790px) auto; /* Fit image height to container */
+  background-repeat: no-repeat; /* Only show the image once */
+  background-position: calc(100% - 100px) center;
+`;
 
 const SlideContent = styled.div`
   height: auto;
-  width: 100%;
+  width: calc(100% - 200px);
   display: flex;
   padding: 20px 100px;
 `;
 
-const SlideImage = styled.img`
-  height: auto;
-  width: 380px;
+const Image = styled.img<{ isSlide?: boolean }>`
+  width: ${({ isSlide }) => (isSlide ? "380" : "550")}px;
   margin-right: 100px;
 `;
 
 const SlideText = styled.div`
-  width: calc(100% - 680px);
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -141,17 +145,33 @@ const SlideText = styled.div`
       border-bottom: 1px solid #000;
     }
   }
-  
+
   > button {
     width: 160px;
     padding: 10px 0;
-    background-color: #FFFCEA;
+    background-color: #fffcea;
     border: none;
     border-radius: 20px;
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
     font-size: 17px;
   }
 `;
+
+const ProductText = styled.div`
+  width: 100%;
+
+  > pre {
+    text-wrap: wrap;
+    font-size: 17px;
+    text-align: justify;
+
+    &:first-child {
+      font-size: 27px;
+      margin: 0;
+      padding-bottom: 10px;
+    }
+  }
+`
 
 export {
   Intro,
@@ -162,6 +182,7 @@ export {
   ImageSlide,
   ContentContainer,
   SlideContent,
-  SlideImage,
+  Image,
   SlideText,
+  ProductText,
 };

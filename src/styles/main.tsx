@@ -186,7 +186,6 @@ const FooterContainer = styled.div`
   justify-content: space-around;
   align-items: center;
   padding: 30px 0;
-  margin-top: 100px;
   border-radius: 40px 40px 0 0;
   z-index: 2;
 `;
@@ -249,7 +248,7 @@ const RowContainer = styled.div`
 const PageContainer = styled.div<{ backgroundImage?: string }>`
   width: 100%;
   min-height: 100vh;
-  padding: 100px 0 70px 0;
+  padding: 100px 0 0 0;
   margin: 0;
   z-index: 1;
 

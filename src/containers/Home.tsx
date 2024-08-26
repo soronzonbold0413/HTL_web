@@ -12,8 +12,9 @@ import {
   ImageSlide,
   ContentContainer,
   SlideContent,
-  SlideImage,
+  Image,
   SlideText,
+  ProductText,
 } from "../styles/Home";
 
 import { useLanguage } from "../LanguageContext";
@@ -54,6 +55,19 @@ function Home() {
     },
   ];
 
+  const products = [
+    {
+      img: "/images/home/product-image1.png",
+      logo: "/images/home/product-logo1.png",
+      alt: "Product 1",
+    },
+    {
+      img: "/images/home/product-image2.png",
+      logo: "/images/home/product-logo2.png",
+      alt: "Product 2",
+    },
+  ];
+
   return (
     <PageContainer backgroundImage="https://i.ibb.co/mNCm2TM/home-background.png">
       <Intro>
@@ -80,7 +94,7 @@ function Home() {
         <Slide>
           {slideImages.map((slideImage, index) => (
             <SlideContent key={index}>
-              <SlideImage src={slideImage.url} alt={slideImage.alt} />
+              <Image isSlide src={slideImage.url} alt={slideImage.alt} />
               <SlideText>
                 <div>
                   <pre>{translations.home.highlight[index].title}</pre>
@@ -92,6 +106,17 @@ function Home() {
           ))}
         </Slide>
       </ContentContainer>
+      {products.map((product, index) => (
+        <ContentContainer background={product.logo}>
+          <SlideContent>
+            <Image src={product.img} alt={product.alt} />
+            <ProductText>
+              <pre>{translations.home.product[index].title}</pre>
+              <pre>{translations.home.product[index].description}</pre>
+            </ProductText>
+          </SlideContent>
+        </ContentContainer>
+      ))}
       {/* <ContentContainer>
         <SlideContent>
           <SlideImage src="/images/home/product-image1.png" />
