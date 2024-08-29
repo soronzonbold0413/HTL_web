@@ -32,12 +32,15 @@ const NavBigContainer = styled.div<{ showBackground?: boolean }>`
   top: 0;
   left: 0;
   transition: height 0.4s ease, opacity 0.3s ease;
+  z-index: 2;
 `;
 
 const NavBackground = styled.img`
   height: 100%;
   width: 100%;
   opacity: 0.25;
+  // backdrop-filter: blur(5px);
+  // -webkit-backdrop-filter: blur(10px);
 `;
 
 const NavContent = styled.div<{ showBackground?: boolean }>`
@@ -184,7 +187,7 @@ const FooterContainer = styled.div`
   align-items: center;
   padding: 30px 0;
   border-radius: 40px 40px 0 0;
-  z-index: 1;
+  z-index: 2;
 `;
 
 const FooterSection = styled.div`
@@ -238,14 +241,31 @@ const RowContainer = styled.div`
     margin: 0 10px;
     height: 35px;
   }
-`
+`;
 
-const PageContainer = styled.div`
+// Page
+
+const PageContainer = styled.div<{ backgroundImage?: string }>`
   width: 100%;
   min-height: 100vh;
-  padding: 0;
+  padding: 100px 0 0 0;
   margin: 0;
-`
+  z-index: 1;
+
+  &:before {
+    content: "";
+    background-image: url(${({ backgroundImage }) => backgroundImage});
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    left: 0px;
+    opacity: 0.15;
+    z-index: -999;
+  }
+`;
 
 export {
   LayoutContainer,

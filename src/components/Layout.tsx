@@ -15,7 +15,6 @@ class Layout extends Component<LayoutProps> {
       <LayoutContainer>
         <Navigation />
         {this.props.children}
-        <a href="/fuckitttttt">fking testttttt</a>
         <Footer />
       </LayoutContainer>
     );
