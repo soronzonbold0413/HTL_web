@@ -3,7 +3,7 @@ import { Intro, IntroContent, IntroImage, IntroText } from "../styles/About";
 
 import { useLanguage } from "../LanguageContext";
 
-import DumbbellChart from "../components/Dumbbell-chart";
+import DumbbellChart from "../components/TimelineChart";
 
 function About() {
   const { language } = useLanguage();
