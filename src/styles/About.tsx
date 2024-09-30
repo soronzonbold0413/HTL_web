@@ -58,4 +58,12 @@ const IntroText = styled.div`
   }
 `;
 
-export { Intro, IntroContent, IntroImage, IntroText };
+const TimelineContainer = styled.div`
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+`;
+
+
+export { Intro, IntroContent, IntroImage, IntroText, TimelineContainer };
