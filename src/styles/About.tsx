@@ -61,7 +61,7 @@ const IntroText = styled.div`
 const TimelineContainer = styled.div`
   height: auto;
   width: 100%;
-  margin: 0;
+  margin-top: 20px;
   padding: 0;
 `;
 

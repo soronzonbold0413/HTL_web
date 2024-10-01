@@ -13,9 +13,12 @@ interface DumbbellChartProps {
   data: DumbbellData[];
 }
 
-// Function to sanitize metric values for use as IDs
-const sanitizeId = (text: string) =>
-  text.replace(/\s+/g, "_").replace(/[^\w-]/g, "");
+const sanitizeId = (text: string) => {
+  return text
+    .split("")
+    .map((char) => char.charCodeAt(0))
+    .join("_");
+};
 
 const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -43,8 +46,9 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
     if (width === 0) return; // Avoid rendering the chart if the width is not yet set
 
     const svg = d3.select(svgRef.current);
-    const height = 300;
-    const margin = { top: 20, right: 130, bottom: 70, left: 130 };
+    const margin = { top: 50, right: 130, bottom: 70, left: 130 };
+    const height = 700 + margin.top + margin.bottom;
+    const chartWidth = width - margin.left - margin.right;
 
     svg.attr("width", width).attr("height", height);
 
@@ -52,7 +56,7 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
     const x = d3
       .scaleLinear()
       .domain([2011, d3.max(data, (d) => Math.max(d.low, d.high)) ?? 2020])
-      .range([margin.left, width - margin.right]);
+      .range([margin.left, chartWidth + margin.left]);
 
     const y = d3
       .scaleBand()
@@ -69,7 +73,8 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
         .call((g) => g.selectAll(".tick line").style("stroke", "white"))
         .selectAll("text")
         .style("fill", "white")
-        .style("font-size", "14px");
+        .style("font-size", "16px")
+        .attr("dy", "20");
 
     const yAxis = (g: d3.Selection<SVGGElement, unknown, null, undefined>) =>
       g
@@ -80,6 +85,17 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
           g.selectAll("text").style("fill", "white").style("opacity", 0);
         });
 
+    const xAxisTop = (g: d3.Selection<SVGGElement, unknown, null, undefined>) =>
+      g
+        .attr("transform", `translate(0,${margin.top - 20})`)
+        .call(d3.axisTop(x).ticks(10).tickFormat(d3.format("d"))) // Use axisTop for the top x-axis
+        .call((g) => g.select(".domain").style("stroke", "white"))
+        .call((g) => g.selectAll(".tick line").style("stroke", "white"))
+        .selectAll("text")
+        .style("fill", "white")
+        .style("font-size", "16px")
+        .attr("dy", "-10");
+
     // Clear previous SVG content
     svg.selectAll("*").remove();
 
@@ -87,6 +103,8 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
     svg.append("g").call(xAxis);
 
     svg.append("g").call(yAxis);
+
+    svg.append("g").call(xAxisTop);
 
     // Dumbbell lines
     const lineGroup = svg.append("g");
@@ -181,14 +199,22 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
     const labelGroup = svg.append("g");
 
     data.forEach((d: DumbbellData) => {
+      const lowX = x(d.low);
       const yPos = y(d.metric)! + y.bandwidth() / 2;
       const labelYPos = yPos - 20;
+
+      const text = svg.append("text").text(d.metric);
+      var textWidth = text.node()!.getComputedTextLength();
+      text.remove();
+
+      const maxTextX = width; // The maximum allowed x-coordinate for the text
+      const xPos = textWidth + lowX > maxTextX ? maxTextX - textWidth : lowX;
 
       // Text label
       labelGroup
         .append("text")
         .attr("id", `label-${sanitizeId(d.metric)}`)
-        .attr("x", x(d.low))
+        .attr("x", xPos)
         .attr("y", labelYPos)
         .text(d.metric)
         .style("fill", "#fff")
