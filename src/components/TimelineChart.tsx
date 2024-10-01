@@ -55,7 +55,7 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
     // Define the x & y scale
     const x = d3
       .scaleLinear()
-      .domain([2011, d3.max(data, (d) => Math.max(d.low, d.high)) ?? 2020])
+      .domain([2010, d3.max(data, (d) => Math.max(d.low, d.high)) ?? 2020])
       .range([margin.left, chartWidth + margin.left]);
 
     const y = d3
@@ -70,31 +70,62 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
         .attr("transform", `translate(0,${height - margin.bottom})`)
         .call(d3.axisBottom(x).ticks(10).tickFormat(d3.format("d")))
         .call((g) => g.select(".domain").style("stroke", "white"))
-        .call((g) => g.selectAll(".tick line").style("stroke", "white"))
+        // .call((g) => g.selectAll(".tick line").style("stroke", "white"))
+        .call(
+          (g) => g.selectAll(".tick").select("line").remove() // Remove tick lines
+        )
+        .call((g) =>
+          g
+            .selectAll(".tick")
+            .append("circle") // Add circles instead of lines
+            .attr("r", 7) // Set circle radius (adjust as needed)
+            .attr("fill", "#283992") // Fill color (blue)
+            .attr("stroke", "white") // Border color (white)
+            .attr("stroke-width", 2) // Set circle color
+            .filter((d, i) => i === 0)
+            .remove()
+        )
         .selectAll("text")
         .style("fill", "white")
         .style("font-size", "16px")
-        .attr("dy", "20");
+        .attr("dy", "20")
+        .filter((d, i) => i === 0)
+        .remove();
 
     const yAxis = (g: d3.Selection<SVGGElement, unknown, null, undefined>) =>
       g
         .attr("transform", `translate(${margin.left},0)`)
         .call(d3.axisLeft(y).tickSize(0))
         .call((g) => {
-          g.selectAll(".domain").remove();
+          g.select(".domain").style("stroke", "white");
           g.selectAll("text").style("fill", "white").style("opacity", 0);
         });
 
     const xAxisTop = (g: d3.Selection<SVGGElement, unknown, null, undefined>) =>
       g
         .attr("transform", `translate(0,${margin.top - 20})`)
-        .call(d3.axisTop(x).ticks(10).tickFormat(d3.format("d"))) // Use axisTop for the top x-axis
+        .call(d3.axisTop(x).ticks(10).tickFormat(d3.format("d")))
         .call((g) => g.select(".domain").style("stroke", "white"))
-        .call((g) => g.selectAll(".tick line").style("stroke", "white"))
+        .call(
+          (g) => g.selectAll(".tick").select("line").remove() // Remove tick lines
+        )
+        .call((g) =>
+          g
+            .selectAll(".tick")
+            .append("circle") // Add circles instead of lines
+            .attr("r", 7) // Set circle radius (adjust as needed)
+            .attr("fill", "#283992") // Fill color (blue)
+            .attr("stroke", "white") // Border color (white)
+            .attr("stroke-width", 2) // Set circle color
+            .filter((d, i) => i === 0)
+            .remove()
+        )
         .selectAll("text")
         .style("fill", "white")
         .style("font-size", "16px")
-        .attr("dy", "-10");
+        .attr("dy", "-10")
+        .filter((d, i) => i === 0)
+        .remove();
 
     // Clear previous SVG content
     svg.selectAll("*").remove();
