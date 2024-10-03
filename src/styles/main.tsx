@@ -267,6 +267,12 @@ const PageContainer = styled.div<{ backgroundImage?: string }>`
   }
 `;
 
+const ContainerWithPadding = styled.div`\
+  max-width: 100%;
+  height: auto;
+  padding: 130px;
+`;
+
 export {
   LayoutContainer,
   NavBigContainer,
@@ -284,4 +290,5 @@ export {
   FooterSection,
   RowContainer,
   PageContainer,
+  ContainerWithPadding,
 };

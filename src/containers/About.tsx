@@ -1,5 +1,15 @@
-import { PageContainer } from "../styles/main";
-import { Intro, IntroContent, IntroImage, IntroText } from "../styles/About";
+import { PageContainer, ContainerWithPadding } from "../styles/main";
+import {
+  Intro,
+  IntroContent,
+  IntroImage,
+  IntroText,
+  StatisticsContainer,
+  GenerationContainer,
+  ImageContainer,
+  Generation,
+  GenderContainer,
+} from "../styles/About";
 
 import { useLanguage } from "../LanguageContext";
 
@@ -10,18 +20,70 @@ function About() {
   const translations = require(`../translations/${language}.json`);
 
   const data = [
-    { metric: "“Гэр хорооллын ус түгээх байрыг автоматжуулах тоног төхөөрөмж нийлүүлэх, суурилуулах төсөл”-н ажил | Монголын мянганы сорилын сан", low: 2023, high: 2024 },
-    { metric: "“Алслагдмал баг, аялал жуулчлалын бүс дагуу үүрэн холбооны сүлжээ оруулах” төслийн ажил | ЦХХХЯ", low: 2020, high: 2024 },
-    { metric: "Говь-Алтай аймгийн Алтай сум хүртэл шилэн кабель угсралт суурьлуулалтийн ажил | Мэдээлэл Холбоо Сүлжээний Компани", low: 2019, high: 2020 },
-    { metric: "“Хур” (одоогийнхоор “И-Монголиа”) системийн үүрэн холбооны цамхаг угсралт, суурьлуулалтын ажил | Харилцаа Холбоо Мэдээлэл Технологиийн газар", low: 2019, high: 2021 },
-    { metric: "170 км шилэн кабель суурьлуулалтын ажил | Скай нетворкс", low: 2017, high: 2018 },
-    { metric: "Улаанбаатар, Эрдэнэт хотуудын 200 орчим сум сууринд “Ухаалаг худаг” суурьлуулалтын ажил | УСУГ, Эрдэнэт ус", low: 2016, high: 2024 },
-    { metric: "УБ хот дахь үүрэн холбооны сайтын цахилгаан тасалдсан тохиолдол зөөврийн генератор эрчим хүчээр хангах | Юнител", low: 2015, high: 2016 },
-    { metric: "Дизель генератор нийлүүлэлтийн ажил / Цагдаагийн ерөнхий газар", low: 2015, high: 2016 },
-    { metric: "Дөрвөн сумын холбооны барилга угсралтын ажил / ХХМТГ", low: 2014, high: 2015 },
-    { metric: "Үүрэн холбооны дэд бүтэц, тоног төхөөрөмжийн угсралтын ажил | Unitel, G-Mobile, Skytel", low: 2012, high: 2024 },
-    { metric: "Сэргээгдэх эрчим хүчний тоног төхөөрөмж нийлүүлэлт, суурьлуулалтын ажил", low: 2011, high: 2024 },
-    { metric: "“Эйч Ти Эл ХХК\" үүсгэн байгуулагдсан", low: 2011, high: 2011 },
+    {
+      metric:
+        "“Гэр хорооллын ус түгээх байрыг автоматжуулах тоног төхөөрөмж нийлүүлэх, суурилуулах төсөл”-н ажил | Монголын мянганы сорилын сан",
+      low: 2023,
+      high: 2024,
+    },
+    {
+      metric:
+        "“Алслагдмал баг, аялал жуулчлалын бүс дагуу үүрэн холбооны сүлжээ оруулах” төслийн ажил | ЦХХХЯ",
+      low: 2020,
+      high: 2024,
+    },
+    {
+      metric:
+        "Говь-Алтай аймгийн Алтай сум хүртэл шилэн кабель угсралт суурьлуулалтийн ажил | Мэдээлэл Холбоо Сүлжээний Компани",
+      low: 2019,
+      high: 2020,
+    },
+    {
+      metric:
+        "“Хур” (одоогийнхоор “И-Монголиа”) системийн үүрэн холбооны цамхаг угсралт, суурьлуулалтын ажил | Харилцаа Холбоо Мэдээлэл Технологиийн газар",
+      low: 2019,
+      high: 2021,
+    },
+    {
+      metric: "170 км шилэн кабель суурьлуулалтын ажил | Скай нетворкс",
+      low: 2017,
+      high: 2018,
+    },
+    {
+      metric:
+        "Улаанбаатар, Эрдэнэт хотуудын 200 орчим сум сууринд “Ухаалаг худаг” суурьлуулалтын ажил | УСУГ, Эрдэнэт ус",
+      low: 2016,
+      high: 2024,
+    },
+    {
+      metric:
+        "УБ хот дахь үүрэн холбооны сайтын цахилгаан тасалдсан тохиолдол зөөврийн генератор эрчим хүчээр хангах | Юнител",
+      low: 2015,
+      high: 2016,
+    },
+    {
+      metric: "Дизель генератор нийлүүлэлтийн ажил / Цагдаагийн ерөнхий газар",
+      low: 2015,
+      high: 2016,
+    },
+    {
+      metric: "Дөрвөн сумын холбооны барилга угсралтын ажил / ХХМТГ",
+      low: 2014,
+      high: 2015,
+    },
+    {
+      metric:
+        "Үүрэн холбооны дэд бүтэц, тоног төхөөрөмжийн угсралтын ажил | Unitel, G-Mobile, Skytel",
+      low: 2012,
+      high: 2024,
+    },
+    {
+      metric:
+        "Сэргээгдэх эрчим хүчний тоног төхөөрөмж нийлүүлэлт, суурьлуулалтын ажил",
+      low: 2011,
+      high: 2024,
+    },
+    { metric: '“Эйч Ти Эл ХХК" үүсгэн байгуулагдсан', low: 2011, high: 2011 },
   ];
 
   return (
@@ -35,7 +97,43 @@ function About() {
           </IntroText>
         </IntroContent>
       </Intro>
-        <DumbbellChart data={data} />
+      <DumbbellChart data={data} />
+      <ContainerWithPadding>
+        <StatisticsContainer>
+          <img
+            src="/images/about/statistics/quotation.png"
+            alt="Quotation mark"
+          />
+          <p>
+            <pre>{translations.about.statisticsHeading}</pre>
+          </p>
+          <GenerationContainer>
+            <ImageContainer backgroundImage="/images/about/statistics/generation.png">
+              <img
+                src="/images/about/statistics/generation.png"
+                alt="Generation"
+              />
+            </ImageContainer>
+            <Generation>
+              {translations.about.generations.map(
+                (generation: string, i: number) => (
+                  <p>{generation}</p>
+                )
+              )}
+            </Generation>
+          </GenerationContainer>
+          <GenderContainer backgroundImage="/images/about/statistics/gender-background.png">
+            <pre>{translations.about.gender.female}</pre>
+            <ImageContainer isCentered backgroundImage="/images/about/statistics/gender.png">
+              <img
+                src="/images/about/statistics/gender.png"
+                alt="Generation"
+              />
+            </ImageContainer>
+            <pre>{translations.about.gender.male}</pre>
+          </GenderContainer>
+        </StatisticsContainer>
+      </ContainerWithPadding>
     </PageContainer>
   );
 }

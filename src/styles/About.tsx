@@ -65,5 +65,131 @@ const TimelineContainer = styled.div`
   padding: 0;
 `;
 
+const StatisticsContainer = styled.div`
+  background-color: rgba(234, 237, 255, 0.5);
+  max-width: 100%;
+  height: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 40px;
+  color: #00189f;
 
-export { Intro, IntroContent, IntroImage, IntroText, TimelineContainer };
+  > p {
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  > img {
+    height: 110px;
+    position: absolute;
+    left: 50px;
+    top: -50px;
+  }
+`;
+
+const GenerationContainer = styled.div`
+  height: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+`;
+
+const ImageContainer = styled.div<{
+  isCentered?: boolean;
+  backgroundImage?: string;
+}>`
+  position: relative;
+  height: 250px;
+  width: 250px;
+  margin: ${({ isCentered }) => (isCentered ? 0 : "0 50")}px;
+  display: flex;
+  justify-content: ${({ isCentered }) => (isCentered ? "center" : "end")};
+  align-items: ${({ isCentered }) => (isCentered ? "center" : "end")};
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(${({ backgroundImage }) => backgroundImage});
+    background-repeat: no-repeat;
+    background-size: 100%;
+    opacity: 0.1;
+    z-index: 1;
+  }
+
+  > img {
+    height: 150px;
+    z-index: 2;
+    opacity: 1;
+  }
+`;
+
+const Generation = styled.div`
+  height: fit-content;
+  width: calc(100% - 350px);
+
+  > p {
+    background-color: rgb(0, 24, 159, 0.2);
+    font-size: 20px;
+    font-weight: 500;
+    padding: 10px 20px;
+
+    &:first-child {
+      background-color: rgb(0, 24, 159, 0.1);
+    }
+
+    &:last-child {
+      background-color: rgb(0, 24, 159, 0.3);
+    }
+  }
+`;
+
+const GenderContainer = styled.div<{ backgroundImage?: string }>`
+  width: 100%;
+  height: fit-content;
+  position: relative;
+  margin-top: 100px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+
+  > pre {
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(${({ backgroundImage }) => backgroundImage});
+    background-size: auto 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+    z-index: 1;
+  }
+`;
+
+export {
+  Intro,
+  IntroContent,
+  IntroImage,
+  IntroText,
+  TimelineContainer,
+  StatisticsContainer,
+  GenerationContainer,
+  ImageContainer,
+  Generation,
+  GenderContainer,
+};
