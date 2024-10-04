@@ -12,6 +12,8 @@ import {
   BonusContainer,
   Bonus,
   PartnerContainer,
+  Scroll,
+  ScrollInner
 } from "../styles/About";
 
 import { useLanguage } from "../LanguageContext";
@@ -171,6 +173,21 @@ function About() {
       </ContainerWithPadding>
       <PartnerContainer>
         <h1>{translations.about.partner}</h1>
+        <Scroll className="scroller">
+          <ScrollInner className="scroller__inner">
+            <img src="/images/about/partner-logo1.png" alt="partner1"/>
+            <img src="/images/about/partner-logo2.png" alt="partner2"/>
+            <img src="/images/about/partner-logo3.png" alt="partner3"/>
+            <img src="/images/about/partner-logo4.png" alt="partner4"/>
+            <img src="/images/about/partner-logo5.png" alt="partner5"/>
+
+            <img src="/images/about/partner-logo1.png" alt="partner1"/>
+            <img src="/images/about/partner-logo2.png" alt="partner2"/>
+            <img src="/images/about/partner-logo3.png" alt="partner3"/>
+            <img src="/images/about/partner-logo4.png" alt="partner4"/>
+            <img src="/images/about/partner-logo5.png" alt="partner5"/>
+          </ScrollInner>
+        </Scroll>
       </PartnerContainer>
     </PageContainer>
   );

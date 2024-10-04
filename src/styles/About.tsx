@@ -1,4 +1,4 @@
-import styled, { css } from "styled-components";
+import styled, { keyframes } from "styled-components";
 
 const Intro = styled.div`
   width: 100%;
@@ -222,7 +222,51 @@ const PartnerContainer = styled.div`
   flex-direction: column;
   align-items: center;
   color: white;
-`
+`;
+
+const scrollAnimation = keyframes`
+  0% {
+    transform: translateX(0);  /* Start at the beginning */
+  }
+  100% {
+    transform: translateX(-50%);  /* Scroll by 50%, which is one full set of images */
+  }
+`;
+
+const Scroll = styled.div`
+  width: 100%;
+  overflow: hidden;
+  margin: 50px 0 100px 0;
+  background-color: rgba(255, 255, 255, 0.4);
+  -webkit-mask: linear-gradient(
+    90deg,
+    transparent,
+    white 10%,
+    white 90%,
+    transparent
+  );
+  mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+`;
+
+const ScrollInner = styled.ul`
+  padding-block: 1rem;
+  display: flex;
+  gap: 2rem;
+  width: fit-content;
+  flex-wrap: nowrap;
+  animation: ${scrollAnimation} 20s linear infinite;
+
+  margin: 0;
+  padding-inline: 0;
+  list-style: none;
+
+  > img {
+    height: 100px;
+    width: auto;
+    margin: 20px 100px;
+
+  }
+`;
 
 export {
   Intro,
@@ -238,4 +282,6 @@ export {
   BonusContainer,
   Bonus,
   PartnerContainer,
+  Scroll,
+  ScrollInner,
 };
