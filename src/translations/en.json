@@ -42,7 +42,7 @@
   },
   "about": {
     "intro": "ЭЙЧ ТИ ЭЛ ХХК нь 2011 онд үүсгэн байгуулагдсан бөгөөд өдгөө хүртэл нийт 20 гаруй барилга угсралт, бүтээн байгуулалт,",
-    "statisticsHeading": "HTL LLC HAS MORE THAN 30 EMPLOYEES\nPLEASE GET TO KNOW THE HUMAN RESOURCES STATISTICS",
+    "statisticsTitle": "HTL LLC HAS MORE THAN 30 EMPLOYEES\nPLEASE GET TO KNOW THE HUMAN RESOURCES STATISTICS",
     "generations": [
       "• 23% of all employees or 7 are GEN Z /1997-2003/",
       "• 67% of all employees or 20 are MILLENNIALS /1981-1996/",
@@ -51,6 +51,15 @@
     "gender": {
       "female": "23% or\n7 female employees",
       "male": "77% or\n23 male employees"
-    }
+    },
+    "education": "Нийт ажилчдын 100% нь дээд боловсрол эзэмшсэн\nбуюу мэргэжлийн хамт олон бүхий байгууллага",
+    "bonus": {
+      "title": "Та эйч ти эл ххк-н гэр бүлийн гишүүн болсноор\nдараах урамшууллыг эдэлнэ",
+      "bonuses": [
+        "Жил бүр эрүүл мэндийн үзлэгт хамрагдах урамшуулал",
+        "Тээврийн хэрэгсэл болон гэнэтийн ослын даатгал"
+      ]
+    },
+    "partner": "PARTNER COMPANIES"
   }
 }

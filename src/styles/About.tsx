@@ -66,7 +66,7 @@ const TimelineContainer = styled.div`
 `;
 
 const StatisticsContainer = styled.div`
-  background-color: rgba(234, 237, 255, 0.5);
+  background-color: rgba(234, 237, 255, 0.7);
   max-width: 100%;
   height: auto;
   position: relative;
@@ -77,9 +77,9 @@ const StatisticsContainer = styled.div`
   color: #00189f;
 
   > p {
-    font-size: 25px;
+    font-size: 30px;
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 0;
   }
 
   > img {
@@ -95,16 +95,24 @@ const GenerationContainer = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  margin-top: 100px;
+
+  > pre {
+    margin-left: 50px;
+  }
 `;
 
 const ImageContainer = styled.div<{
   isCentered?: boolean;
+  noMargin?: boolean;
   backgroundImage?: string;
 }>`
   position: relative;
   height: 250px;
   width: 250px;
-  margin: ${({ isCentered }) => (isCentered ? 0 : "0 50")}px;
+  margin: ${({ noMargin }) => (noMargin ? 0 : "0 50")}px;
   display: flex;
   justify-content: ${({ isCentered }) => (isCentered ? "center" : "end")};
   align-items: ${({ isCentered }) => (isCentered ? "center" : "end")};
@@ -136,8 +144,7 @@ const Generation = styled.div`
 
   > p {
     background-color: rgb(0, 24, 159, 0.2);
-    font-size: 20px;
-    font-weight: 500;
+    font-size: 25px;
     padding: 10px 20px;
 
     &:first-child {
@@ -160,14 +167,15 @@ const GenderContainer = styled.div<{ backgroundImage?: string }>`
   align-items: center;
 
   > pre {
-    font-size: 20px;
-    font-weight: 800;
+    font-size: 25px;
     text-align: center;
+    z-index: 2;
   }
 
   &::before {
     content: "";
     position: absolute;
+    z-index: 1;
     top: 0;
     left: 0;
     width: 100%;
@@ -181,6 +189,41 @@ const GenderContainer = styled.div<{ backgroundImage?: string }>`
   }
 `;
 
+const BonusContainer = styled.div`
+  width: 100%;
+  height: auto;
+  display: flex;
+  margin: 100px 0;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+`;
+
+const Bonus = styled.div`
+  width: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  > img {
+    height: 100px;
+  }
+
+  > p {
+    font-size: 25px;
+    width: 270px;
+    text-align: justify;
+  }
+`;
+
+const PartnerContainer = styled.div`
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+`
+
 export {
   Intro,
   IntroContent,
@@ -192,4 +235,7 @@ export {
   ImageContainer,
   Generation,
   GenderContainer,
+  BonusContainer,
+  Bonus,
+  PartnerContainer,
 };

@@ -9,6 +9,9 @@ import {
   ImageContainer,
   Generation,
   GenderContainer,
+  BonusContainer,
+  Bonus,
+  PartnerContainer,
 } from "../styles/About";
 
 import { useLanguage } from "../LanguageContext";
@@ -105,7 +108,7 @@ function About() {
             alt="Quotation mark"
           />
           <p>
-            <pre>{translations.about.statisticsHeading}</pre>
+            <pre>{translations.about.statisticsTitle}</pre>
           </p>
           <GenerationContainer>
             <ImageContainer backgroundImage="/images/about/statistics/generation.png">
@@ -124,16 +127,51 @@ function About() {
           </GenerationContainer>
           <GenderContainer backgroundImage="/images/about/statistics/gender-background.png">
             <pre>{translations.about.gender.female}</pre>
-            <ImageContainer isCentered backgroundImage="/images/about/statistics/gender.png">
-              <img
-                src="/images/about/statistics/gender.png"
-                alt="Generation"
-              />
+            <ImageContainer
+              isCentered
+              noMargin
+              backgroundImage="/images/about/statistics/gender.png"
+            >
+              <img src="/images/about/statistics/gender.png" alt="Generation" />
             </ImageContainer>
             <pre>{translations.about.gender.male}</pre>
           </GenderContainer>
+          <GenerationContainer>
+            <ImageContainer
+              noMargin
+              backgroundImage="/images/about/statistics/education.png"
+            >
+              <img
+                src="/images/about/statistics/education.png"
+                alt="Generation"
+              />
+            </ImageContainer>
+            <pre>{translations.about.education}</pre>
+          </GenerationContainer>
+          <GenerationContainer>
+            <ImageContainer
+              noMargin
+              backgroundImage="/images/about/statistics/bonus.png"
+            >
+              <img src="/images/about/statistics/bonus.png" alt="Generation" />
+            </ImageContainer>
+            <pre>{translations.about.bonus.title}</pre>
+          </GenerationContainer>
+          <BonusContainer>
+            {translations.about.bonus.bonuses.map(
+              (bonus: string, i: number) => (
+                <Bonus>
+                  <img src="/images/about/statistics/bonus1.png" alt="bonus" />
+                  <p>{bonus}</p>
+                </Bonus>
+              )
+            )}
+          </BonusContainer>
         </StatisticsContainer>
       </ContainerWithPadding>
+      <PartnerContainer>
+        <h1>{translations.about.partner}</h1>
+      </PartnerContainer>
     </PageContainer>
   );
 }
