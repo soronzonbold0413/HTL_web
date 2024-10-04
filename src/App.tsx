@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./containers/Home";
 import About from "./containers/About";
+import HR from "./containers/HR";
 
 // import Home from "./containers/Home";
 // import About from "./containers/About";
@@ -27,6 +28,14 @@ function App() {
         element={
           <Layout>
             <About />
+          </Layout>
+        }
+      />
+      <Route
+        path="/hr"
+        element={
+          <Layout>
+            <HR />
           </Layout>
         }
       />
