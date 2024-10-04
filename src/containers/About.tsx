@@ -1,0 +1,196 @@
+import { PageContainer, ContainerWithPadding } from "../styles/main";
+import {
+  Intro,
+  IntroContent,
+  IntroImage,
+  IntroText,
+  StatisticsContainer,
+  GenerationContainer,
+  ImageContainer,
+  Generation,
+  GenderContainer,
+  BonusContainer,
+  Bonus,
+  PartnerContainer,
+  Scroll,
+  ScrollInner
+} from "../styles/About";
+
+import { useLanguage } from "../LanguageContext";
+
+import DumbbellChart from "../components/TimelineChart";
+
+function About() {
+  const { language } = useLanguage();
+  const translations = require(`../translations/${language}.json`);
+
+  const data = [
+    {
+      metric:
+        "“Гэр хорооллын ус түгээх байрыг автоматжуулах тоног төхөөрөмж нийлүүлэх, суурилуулах төсөл”-н ажил | Монголын мянганы сорилын сан",
+      low: 2023,
+      high: 2024,
+    },
+    {
+      metric:
+        "“Алслагдмал баг, аялал жуулчлалын бүс дагуу үүрэн холбооны сүлжээ оруулах” төслийн ажил | ЦХХХЯ",
+      low: 2020,
+      high: 2024,
+    },
+    {
+      metric:
+        "Говь-Алтай аймгийн Алтай сум хүртэл шилэн кабель угсралт суурьлуулалтийн ажил | Мэдээлэл Холбоо Сүлжээний Компани",
+      low: 2019,
+      high: 2020,
+    },
+    {
+      metric:
+        "“Хур” (одоогийнхоор “И-Монголиа”) системийн үүрэн холбооны цамхаг угсралт, суурьлуулалтын ажил | Харилцаа Холбоо Мэдээлэл Технологиийн газар",
+      low: 2019,
+      high: 2021,
+    },
+    {
+      metric: "170 км шилэн кабель суурьлуулалтын ажил | Скай нетворкс",
+      low: 2017,
+      high: 2018,
+    },
+    {
+      metric:
+        "Улаанбаатар, Эрдэнэт хотуудын 200 орчим сум сууринд “Ухаалаг худаг” суурьлуулалтын ажил | УСУГ, Эрдэнэт ус",
+      low: 2016,
+      high: 2024,
+    },
+    {
+      metric:
+        "УБ хот дахь үүрэн холбооны сайтын цахилгаан тасалдсан тохиолдол зөөврийн генератор эрчим хүчээр хангах | Юнител",
+      low: 2015,
+      high: 2016,
+    },
+    {
+      metric: "Дизель генератор нийлүүлэлтийн ажил / Цагдаагийн ерөнхий газар",
+      low: 2015,
+      high: 2016,
+    },
+    {
+      metric: "Дөрвөн сумын холбооны барилга угсралтын ажил / ХХМТГ",
+      low: 2014,
+      high: 2015,
+    },
+    {
+      metric:
+        "Үүрэн холбооны дэд бүтэц, тоног төхөөрөмжийн угсралтын ажил | Unitel, G-Mobile, Skytel",
+      low: 2012,
+      high: 2024,
+    },
+    {
+      metric:
+        "Сэргээгдэх эрчим хүчний тоног төхөөрөмж нийлүүлэлт, суурьлуулалтын ажил",
+      low: 2011,
+      high: 2024,
+    },
+    { metric: '“Эйч Ти Эл ХХК" үүсгэн байгуулагдсан', low: 2011, high: 2011 },
+  ];
+
+  return (
+    <PageContainer backgroundImage="/images/about/background.png">
+      <Intro>
+        <h1>{translations.menu.about}</h1>
+        <IntroContent>
+          <IntroImage src="images/about/intro.png" />
+          <IntroText>
+            <pre>{translations.about.intro}</pre>
+          </IntroText>
+        </IntroContent>
+      </Intro>
+      <DumbbellChart data={data} />
+      <ContainerWithPadding>
+        <StatisticsContainer>
+          <img
+            src="/images/about/statistics/quotation.png"
+            alt="Quotation mark"
+          />
+          <p>
+            <pre>{translations.about.statisticsTitle}</pre>
+          </p>
+          <GenerationContainer>
+            <ImageContainer backgroundImage="/images/about/statistics/generation.png">
+              <img
+                src="/images/about/statistics/generation.png"
+                alt="Generation"
+              />
+            </ImageContainer>
+            <Generation>
+              {translations.about.generations.map(
+                (generation: string, i: number) => (
+                  <p>{generation}</p>
+                )
+              )}
+            </Generation>
+          </GenerationContainer>
+          <GenderContainer backgroundImage="/images/about/statistics/gender-background.png">
+            <pre>{translations.about.gender.female}</pre>
+            <ImageContainer
+              isCentered
+              noMargin
+              backgroundImage="/images/about/statistics/gender.png"
+            >
+              <img src="/images/about/statistics/gender.png" alt="Generation" />
+            </ImageContainer>
+            <pre>{translations.about.gender.male}</pre>
+          </GenderContainer>
+          <GenerationContainer>
+            <ImageContainer
+              noMargin
+              backgroundImage="/images/about/statistics/education.png"
+            >
+              <img
+                src="/images/about/statistics/education.png"
+                alt="Generation"
+              />
+            </ImageContainer>
+            <pre>{translations.about.education}</pre>
+          </GenerationContainer>
+          <GenerationContainer>
+            <ImageContainer
+              noMargin
+              backgroundImage="/images/about/statistics/bonus.png"
+            >
+              <img src="/images/about/statistics/bonus.png" alt="Generation" />
+            </ImageContainer>
+            <pre>{translations.about.bonus.title}</pre>
+          </GenerationContainer>
+          <BonusContainer>
+            {translations.about.bonus.bonuses.map(
+              (bonus: string, i: number) => (
+                <Bonus>
+                  <img src="/images/about/statistics/bonus1.png" alt="bonus" />
+                  <p>{bonus}</p>
+                </Bonus>
+              )
+            )}
+          </BonusContainer>
+        </StatisticsContainer>
+      </ContainerWithPadding>
+      <PartnerContainer>
+        <h1>{translations.about.partner}</h1>
+        <Scroll className="scroller">
+          <ScrollInner className="scroller__inner">
+            <img src="/images/about/partner-logo1.png" alt="partner1"/>
+            <img src="/images/about/partner-logo2.png" alt="partner2"/>
+            <img src="/images/about/partner-logo3.png" alt="partner3"/>
+            <img src="/images/about/partner-logo4.png" alt="partner4"/>
+            <img src="/images/about/partner-logo5.png" alt="partner5"/>
+
+            <img src="/images/about/partner-logo1.png" alt="partner1"/>
+            <img src="/images/about/partner-logo2.png" alt="partner2"/>
+            <img src="/images/about/partner-logo3.png" alt="partner3"/>
+            <img src="/images/about/partner-logo4.png" alt="partner4"/>
+            <img src="/images/about/partner-logo5.png" alt="partner5"/>
+          </ScrollInner>
+        </Scroll>
+      </PartnerContainer>
+    </PageContainer>
+  );
+}
+
+export default About;

@@ -1,0 +1,287 @@
+import styled, { keyframes } from "styled-components";
+
+const Intro = styled.div`
+  width: 100%;
+  height: calc(100vh - 100px);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+
+  > h1 {
+    margin: 50px;
+    text-transform: uppercase;
+  }
+`;
+
+const IntroContent = styled.div`
+  width: 100%;
+  height: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+const IntroImage = styled.img`
+  height: auto;
+  width: 45%;
+  margin-right: 60px;
+  -webkit-filter: drop-shadow(-30px 30px 1px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(-30px 30px 1px rgba(0, 0, 0, 0.3));
+`;
+
+const IntroText = styled.div`
+  width: 35%;
+  display: flex;
+  align-items: start;
+  padding: 0px;
+  font-size: 23px;
+  position: relative;
+
+  > pre {
+    margin: 0;
+    text-wrap: wrap;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  &:before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, white, transparent);
+  }
+`;
+
+const TimelineContainer = styled.div`
+  height: auto;
+  width: 100%;
+  margin-top: 20px;
+  padding: 0;
+`;
+
+const StatisticsContainer = styled.div`
+  background-color: rgba(234, 237, 255, 0.7);
+  max-width: 100%;
+  height: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 40px;
+  color: #00189f;
+
+  > p {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  > img {
+    height: 110px;
+    position: absolute;
+    left: 50px;
+    top: -50px;
+  }
+`;
+
+const GenerationContainer = styled.div`
+  height: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  margin-top: 100px;
+
+  > pre {
+    margin-left: 50px;
+  }
+`;
+
+const ImageContainer = styled.div<{
+  isCentered?: boolean;
+  noMargin?: boolean;
+  backgroundImage?: string;
+}>`
+  position: relative;
+  height: 250px;
+  width: 250px;
+  margin: ${({ noMargin }) => (noMargin ? 0 : "0 50")}px;
+  display: flex;
+  justify-content: ${({ isCentered }) => (isCentered ? "center" : "end")};
+  align-items: ${({ isCentered }) => (isCentered ? "center" : "end")};
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(${({ backgroundImage }) => backgroundImage});
+    background-repeat: no-repeat;
+    background-size: 100%;
+    opacity: 0.1;
+    z-index: 1;
+  }
+
+  > img {
+    height: 150px;
+    z-index: 2;
+    opacity: 1;
+  }
+`;
+
+const Generation = styled.div`
+  height: fit-content;
+  width: calc(100% - 350px);
+
+  > p {
+    background-color: rgb(0, 24, 159, 0.2);
+    font-size: 25px;
+    padding: 10px 20px;
+
+    &:first-child {
+      background-color: rgb(0, 24, 159, 0.1);
+    }
+
+    &:last-child {
+      background-color: rgb(0, 24, 159, 0.3);
+    }
+  }
+`;
+
+const GenderContainer = styled.div<{ backgroundImage?: string }>`
+  width: 100%;
+  height: fit-content;
+  position: relative;
+  margin-top: 100px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+
+  > pre {
+    font-size: 25px;
+    text-align: center;
+    z-index: 2;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(${({ backgroundImage }) => backgroundImage});
+    background-size: auto 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+    z-index: 1;
+  }
+`;
+
+const BonusContainer = styled.div`
+  width: 100%;
+  height: auto;
+  display: flex;
+  margin: 100px 0;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+`;
+
+const Bonus = styled.div`
+  width: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  > img {
+    height: 100px;
+  }
+
+  > p {
+    font-size: 25px;
+    width: 270px;
+    text-align: justify;
+  }
+`;
+
+const PartnerContainer = styled.div`
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+`;
+
+const scrollAnimation = keyframes`
+  0% {
+    transform: translateX(0);  /* Start at the beginning */
+  }
+  100% {
+    transform: translateX(-50%);  /* Scroll by 50%, which is one full set of images */
+  }
+`;
+
+const Scroll = styled.div`
+  width: 100%;
+  overflow: hidden;
+  margin: 50px 0 100px 0;
+  background-color: rgba(255, 255, 255, 0.4);
+  -webkit-mask: linear-gradient(
+    90deg,
+    transparent,
+    white 10%,
+    white 90%,
+    transparent
+  );
+  mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+`;
+
+const ScrollInner = styled.ul`
+  padding-block: 1rem;
+  display: flex;
+  gap: 2rem;
+  width: fit-content;
+  flex-wrap: nowrap;
+  animation: ${scrollAnimation} 20s linear infinite;
+
+  margin: 0;
+  padding-inline: 0;
+  list-style: none;
+
+  > img {
+    height: 100px;
+    width: auto;
+    margin: 20px 100px;
+
+  }
+`;
+
+export {
+  Intro,
+  IntroContent,
+  IntroImage,
+  IntroText,
+  TimelineContainer,
+  StatisticsContainer,
+  GenerationContainer,
+  ImageContainer,
+  Generation,
+  GenderContainer,
+  BonusContainer,
+  Bonus,
+  PartnerContainer,
+  Scroll,
+  ScrollInner,
+};
