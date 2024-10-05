@@ -20,7 +20,7 @@ const BackgroundContainer = styled.div<{ hasEvenSpace?: boolean }>`
   width: calc(100% - 160px);
   height: auto;
   margin: 80px;
-  padding: 100px 0;
+  padding-top: 100px;
   background-color: rgb(47, 47, 138, 0.5);
   border-radius: 50px;
   display: flex;
@@ -97,6 +97,7 @@ const Job = styled.div`
   width: calc(40% - 80px);
   height: auto;
   padding: 20px 40px;
+  margin-bottom: 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
