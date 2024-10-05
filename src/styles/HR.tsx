@@ -1,6 +1,6 @@
-import styled, { keyframes } from "styled-components";
+import styled from "styled-components";
 
-const ProcessContainer = styled.div`
+const BigContainer = styled.div`
   width: 100%;
   height: auto;
   margin: 0;
@@ -16,16 +16,17 @@ const ProcessContainer = styled.div`
   }
 `;
 
-const Progress = styled.div`
+const BackgroundContainer = styled.div<{ hasEvenSpace?: boolean }>`
   width: calc(100% - 160px);
   height: auto;
   margin: 80px;
-  padding-top: 100px;
+  padding: 100px 0;
   background-color: rgb(47, 47, 138, 0.5);
   border-radius: 50px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: ${({ hasEvenSpace }) =>
+    hasEvenSpace ? "space-evenly" : "center"};
   color: #00189f;
 `;
 
@@ -92,12 +93,67 @@ const Title = styled.div`
   }
 `;
 
+const Job = styled.div`
+  width: calc(40% - 80px);
+  height: auto;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #eaedff;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 50px),
+    calc(100% - 50px) 100%,
+    0 100%
+  );
+
+  > p {
+    text-align: justify;
+    margin: 10px 0;
+    width: 100%;
+  }
+
+  > p.with-border {
+    border-bottom: 1px solid #00189f;
+    margin: 30px 0;
+  }
+
+  > button {
+    width: fit-content;
+    margin: 20px 0;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    background-color: #ff7a00;
+    color: #fff;
+    box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
+      inset 3px 5px 10px rgba(0, 0, 0, 0.25);
+    transition: box-shadow 0.3s ease;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+
+    &:hover {
+      color: #00189f;
+      background-color: #fff;
+    }
+  }
+`;
+
+const Content = styled.div`
+  width: 100%;
+  height: auto;
+`;
+
 export {
-  ProcessContainer,
-  Progress,
+  BigContainer,
+  BackgroundContainer,
   StepContainer,
   Step,
   Number,
   TitleContainer,
   Title,
+  Job,
+  Content,
 };
