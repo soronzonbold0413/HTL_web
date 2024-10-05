@@ -61,5 +61,67 @@
       ]
     },
     "partner": "PARTNER COMPANIES"
+  },
+  "hr": {
+    "progress": {
+      "title": "HR RECRUITMENT AND SELECTION PROCESS",
+      "steps": [
+        {
+          "image": "/images/hr/step1.png",
+          "title": "EXAMINATION OF APPLICATION MATERIALS",
+          "description": "Applicants' resumes will be accepted, taking into account the skills, knowledge and experience required for the job."
+        },
+        {
+          "image": "/images/hr/step2.png",
+          "title": "GET INTO THE INTERVIEW",
+          "description": "For each job selection, one or more levels of education and experience-based interview will be conducted to determine the person's attitude and professional skills."
+        },
+        {
+          "image": "/images/hr/step3.png",
+          "title": "SKILL ASSESSMENT",
+          "description": "A selection process will be conducted to assess the required professional skills and attitudes for the job."
+        },
+        {
+          "image": "/images/hr/step4.png",
+          "title": "PRE-EMPLOYMENT TESTING",
+          "description": "Health and previous job descriptions will be considered."
+        },
+        {
+          "image": "/images/hr/step5.png",
+          "title": "JOB OFFER",
+          "description": "A job offer may be made after completion of the selection process, which includes positive results from pre-employment tests, exams, medical examinations, job descriptions and other tests."
+        }
+      ]
+    },
+    "openJobs": {
+      "title": "НЭЭЛТТЭЙ АЖЛЫН БАЙР",
+      "dutyTitle": "ГҮЙЦЭТГЭХ ҮНДСЭН ҮҮРЭГ",
+      "requirementTitle": "АЖЛЫН БАЙРАНД ТАВИГДАХ ШААРДЛАГА",
+      "button": "SEND CV",
+      "jobs": [
+        {
+          "title": "ЦАХИЛГААНЫ ИНЖЕНЕР",
+          "content": {
+            "duty": "Ажлын байрны тодорхойлолтонд заагдсан үүргийг гүйцэтгэнэ.",
+            "requirements": [
+              "Цахилгаан хангамжийн инженерийн чиглэлээр мэргэжлийн сургууль төгссөн, мэргэжлийн ур чадвар өндөртэй",
+              "Хариуцлагатай, шударга, хувийн зохион байгуулалт сайтай",
+              "Хөдөлмөрийн аюулгүй ажиллагааг чанд сахин мөрддөг байх",
+              "Мэргэжлээрээ ажиллаж байсан туршлагатай бол давуу тал болно"
+            ]
+          }
+        },
+        {
+          "title": "БОРЛУУЛАЛТЫН МЕНЕЖЕР",
+          "content": {
+            "duty": "Мэдээллийн технологийн тоног төхөөрөмж, бүтээгдэхүүн, үйлчилгээг байгууллагуудад борлуулах",
+            "requirements": [
+              "Худалдааны менежмент, маркетинг, бизнесийн удирдлага, мэдээллийн технологийн чиглэлээр бакалавраас дээш зэрэгтэй, мэргэжлийн ур чадвар өндөртэй",
+              "Хариуцлагатай, хувийн зохион байгуулалт сайтай"
+            ]
+          }
+        }
+      ]
+    }
   }
 }

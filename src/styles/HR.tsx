@@ -1,0 +1,159 @@
+import styled from "styled-components";
+
+const BigContainer = styled.div`
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  > h1 {
+    color: #fff;
+    margin: 50px;
+    text-transform: uppercase;
+  }
+`;
+
+const BackgroundContainer = styled.div<{ hasEvenSpace?: boolean }>`
+  width: calc(100% - 160px);
+  height: auto;
+  margin: 80px;
+  padding: 100px 0;
+  background-color: rgb(47, 47, 138, 0.5);
+  border-radius: 50px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: ${({ hasEvenSpace }) =>
+    hasEvenSpace ? "space-evenly" : "center"};
+  color: #00189f;
+`;
+
+const StepContainer = styled.div`
+  position: relative;
+  width: calc(30% - 40px);
+  height: auto;
+  margin: 0 30px 140px 30px;
+`;
+
+const Step = styled.div`
+  width: calc(100% - 40px);
+  height: 100%;
+  padding: 20px;
+  background-color: #eaedff;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 40px),
+    calc(100% - 40px) 100%,
+    0 100%
+  );
+
+  > p {
+    text-align: justify;
+    margin: 30px 0 0 0;
+  }
+`;
+
+const Number = styled.div`
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background-color: #4b37ca;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  z-index: 2;
+`;
+
+const TitleContainer = styled.div`
+  width: 100%;
+  display: flex;
+
+  > img {
+    height: 60px;
+  }
+`;
+
+const Title = styled.div`
+  height: 60px;
+  border-bottom: 1px #00189f solid;
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+
+  > p {
+    margin: 0;
+  }
+`;
+
+const Job = styled.div`
+  width: calc(40% - 80px);
+  height: auto;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #eaedff;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 50px),
+    calc(100% - 50px) 100%,
+    0 100%
+  );
+
+  > p {
+    text-align: justify;
+    margin: 10px 0;
+    width: 100%;
+  }
+
+  > p.with-border {
+    border-bottom: 1px solid #00189f;
+    margin: 30px 0;
+  }
+
+  > button {
+    width: fit-content;
+    margin: 20px 0;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    background-color: #ff7a00;
+    color: #fff;
+    box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
+      inset 3px 5px 10px rgba(0, 0, 0, 0.25);
+    transition: box-shadow 0.3s ease;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+
+    &:hover {
+      color: #00189f;
+      background-color: #fff;
+    }
+  }
+`;
+
+const Content = styled.div`
+  width: 100%;
+  height: auto;
+`;
+
+export {
+  BigContainer,
+  BackgroundContainer,
+  StepContainer,
+  Step,
+  Number,
+  TitleContainer,
+  Title,
+  Job,
+  Content,
+};
