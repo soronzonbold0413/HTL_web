@@ -15,6 +15,7 @@ const LayoutContainer = styled.div`
   background-image: linear-gradient(
     to right bottom,
     #000f42,
+    #000f42,
     #29185a,
     #4e1f6f,
     #762381,

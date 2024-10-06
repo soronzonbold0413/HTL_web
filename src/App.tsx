@@ -4,6 +4,7 @@ import Layout from "./components/Layout";
 import Home from "./containers/Home";
 import About from "./containers/About";
 import HR from "./containers/HR";
+import Services from "./containers/Service";
 
 // import Home from "./containers/Home";
 // import About from "./containers/About";
@@ -36,6 +37,14 @@ function App() {
         element={
           <Layout>
             <HR />
+          </Layout>
+        }
+      />
+      <Route
+        path="/service"
+        element={
+          <Layout>
+            <Services />
           </Layout>
         }
       />
