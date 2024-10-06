@@ -20,6 +20,15 @@ function Services() {
             </Service>
           ))}
         </ServiceContainer>
+        <h1>{translations.product.title}</h1>
+        <ServiceContainer>
+          {translations.product.products.map((product: any, i: number) => (
+            <Service>
+              <img src={product.image} alt="service" />
+              <p>{product.title}</p>
+            </Service>
+          ))}
+        </ServiceContainer>
       </BigContainer>
     </PageContainer>
   );

@@ -144,5 +144,26 @@
         "title": "ҮЙЛДВЭРИЙН АВТОМАТЖУУЛАЛТ"
       }
     ]
+  },
+  "product": {
+    "title": "БҮТЭЭГДЭХҮҮН",
+    "products": [
+      {
+        "image": "/images/product/product1.png",
+        "title": "ХУДГИЙН АВТОМАТЖУУЛАЛТ"
+      },
+      {
+        "image": "/images/product/product2.png",
+        "title": "УСАЛГААНЫ СИСТЕМ"
+      },
+      {
+        "image": "/images/product/product3.png",
+        "title": "WASH AND GO"
+      },
+      {
+        "image": "/images/product/product4.png",
+        "title": "КАМЕРЖУУЛАЛТ, ЗОГСООЛЫН СИСТЕМ"
+      }
+    ]
   }
 }

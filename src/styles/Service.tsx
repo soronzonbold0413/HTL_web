@@ -6,6 +6,7 @@ const ServiceContainer = styled.div`
   padding: 0 100px;
   display: flex;
   justify-content: space-evenly;
+  margin: 50px 0 100px 0;
 `;
 
 const Service = styled.div`
