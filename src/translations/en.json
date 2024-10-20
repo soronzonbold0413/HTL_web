@@ -167,6 +167,19 @@
     ]
   },
   "contact": {
-    "title": "CONTACT"
+    "title": "CONTACT",
+    "address": "4th floor, Khasvuu Plaza, Paris street, 1st khoroo, Sukhbaatar district, Ulaanbaatar Mongolia",
+    "message": {
+      "title": "SEND MESSAGE",
+      "name": "Name",
+      "mail": "Email address",
+      "type": "Choose the type",
+      "types": [
+        "Question",
+        "Feedback",
+        "Complaint",
+        "Open job"
+      ]
+    }
   }
 }
