@@ -5,6 +5,7 @@ import Home from "./containers/Home";
 import About from "./containers/About";
 import HR from "./containers/HR";
 import Services from "./containers/Service";
+import Contact from "./containers/Contact";
 
 // import Home from "./containers/Home";
 // import About from "./containers/About";
@@ -45,6 +46,14 @@ function App() {
         element={
           <Layout>
             <Services />
+          </Layout>
+        }
+      />
+      <Route
+        path="/contact"
+        element={
+          <Layout>
+            <Contact />
           </Layout>
         }
       />
