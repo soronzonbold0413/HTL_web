@@ -165,6 +165,20 @@ const TextArea = styled.textarea`
   }
 `;
 
+const JobInputContainer = styled.div`
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+
+  > p {
+    margin: 0 0 20px 0;
+  }
+  > Input:last-child {
+    padding: 12px 20px 0px 20px;
+  }
+`;
+
 export {
   ContactContainer,
   InfoContainer,
@@ -178,4 +192,5 @@ export {
   OptionsList,
   HiddenSelect,
   TextArea,
+  JobInputContainer,
 };

@@ -14,6 +14,7 @@ import {
   OptionsList,
   HiddenSelect,
   TextArea,
+  JobInputContainer,
 } from "../styles/Contact";
 
 import { useLanguage } from "../LanguageContext";
@@ -45,7 +46,7 @@ function Contact() {
           placeholder={translations.contact.message.types[0].question}
           required
         />
-      ); // Display Component A if selectedValue is the first type
+      );
     } else if (selectedValue === translations.contact.message.types[1].title) {
       return (
         <TextArea
@@ -53,21 +54,30 @@ function Contact() {
           placeholder={translations.contact.message.types[1].question}
           required
         />
-      ); // Display Component B if selectedValue is the second type
+      );
     } else if (selectedValue === translations.contact.message.types[2].title) {
       return (
         <TextArea
-          name="Feedback"
+          name="Complaint"
           placeholder={translations.contact.message.types[2].question}
           required
         />
-      ); // Display Component C if selectedValue is the third type
+      );
     } else if (selectedValue === translations.contact.message.types[3].title) {
       return (
-        <p>hahahahhahah</p>
-      ); // Display Component C if selectedValue is the third type
+        <JobInputContainer>
+          <Input
+            name="Open job"
+            placeholder={translations.contact.message.types[3].question}
+            type="text"
+            required
+          />
+          <p>Upload your CV:</p>
+          <Input name="attachment" type="file" accept="image/*,.pdf" required />
+        </JobInputContainer>
+      );
     } else {
-      return null; // Return null or a default component for other cases
+      return null;
     }
   };
 
@@ -105,17 +115,24 @@ function Contact() {
             <form
               action="https://formsubmit.co/zulaann22@gmail.com"
               method="POST"
+              encType="multipart/form-data"
             >
+              <input type="hidden" name="_template" value="table"></input>
+              <input
+                type="hidden"
+                name="_autoresponse"
+                value={translations.contact.message.autoResponse}
+              ></input>
               <Input
-                name="Name"
+                name="name"
                 placeholder={translations.contact.message.name}
                 type="text"
                 required
               />
               <Input
-                name="Mail"
+                name="email"
                 placeholder={translations.contact.message.mail}
-                type="mail"
+                type="email"
                 required
               />
               <SelectWrapper>
@@ -137,7 +154,9 @@ function Contact() {
                   {translations.contact.message.types.map((type: any) => (
                     <li
                       key={type.title}
-                      className={selectedValue === type.title ? "is-selected" : ""}
+                      className={
+                        selectedValue === type.title ? "is-selected" : ""
+                      }
                       onClick={() => handleSelect(type.title)}
                     >
                       {type.title}
