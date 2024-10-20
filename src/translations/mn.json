@@ -123,5 +123,47 @@
         }
       ]
     }
+  },
+  "service": {
+    "title": "ҮЙЛ АЖИЛЛАГАА",
+    "services": [
+      {
+        "image": "/images/service/service1.png",
+        "title": "ҮҮРЭН ХОЛБООНЫ ДЭД БҮТЭЦ"
+      },
+      {
+        "image": "/images/service/service2.png",
+        "title": "БАРИЛГА УГСРАЛТ, ЗАСВАР, ҮЙЛЧИЛГЭЭ"
+      },
+      {
+        "image": "/images/service/service3.png",
+        "title": "СЭРГЭЭГДЭХ ЭРЧИМ ХҮЧНИЙ УГСРАЛТ"
+      },
+      {
+        "image": "/images/service/service4.png",
+        "title": "ҮЙЛДВЭРИЙН АВТОМАТЖУУЛАЛТ"
+      }
+    ]
+  },
+  "product": {
+    "title": "БҮТЭЭГДЭХҮҮН",
+    "products": [
+      {
+        "image": "/images/product/product1.png",
+        "title": "ХУДГИЙН АВТОМАТЖУУЛАЛТ"
+      },
+      {
+        "image": "/images/product/product2.png",
+        "title": "УСАЛГААНЫ СИСТЕМ"
+      },
+      {
+        "image": "/images/product/product3.png",
+        "title": "WASH AND GO"
+      },
+      {
+        "image": "/images/product/product4.png",
+        "title": "КАМЕРЖУУЛАЛТ, ЗОГСООЛЫН СИСТЕМ"
+      }
+    ]
   }
 }
