@@ -165,5 +165,34 @@
         "title": "КАМЕРЖУУЛАЛТ, ЗОГСООЛЫН СИСТЕМ"
       }
     ]
+  },
+  "contact": {
+    "title": "CONTACT",
+    "address": "4th floor, Khasvuu Plaza, Paris street, 1st khoroo, Sukhbaatar district, Ulaanbaatar Mongolia",
+    "message": {
+      "title": "SEND MESSAGE",
+      "autoResponse": "HTL LLC has received your request. We will reply soon. Thank you.",
+      "name": "Name",
+      "mail": "Email address",
+      "type": "Choose the type",
+      "types": [
+        {
+          "title": "Question",
+          "question": "Please write your question."
+        },
+        {
+          "title": "Feedback",
+          "question": "Please write your feedback."
+        },
+        {
+          "title": "Complaint",
+          "question": "Please write your complaint."
+        },
+        {
+          "title": "Open job",
+          "question": "Please write the job you are interested in."
+        }
+      ]
+    }
   }
 }
