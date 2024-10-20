@@ -62,7 +62,7 @@ const MessageContainer = styled.div`
 const Input = styled.input`
   width: 300px;
   height: 35px;
-  padding-left: 20px;
+  padding: 0 20px;
   margin-bottom: 20px;
   border-radius: 10px;
   border: none;
@@ -73,81 +73,96 @@ const Input = styled.input`
   &::placeholder {
     color: white;
   }
-
 `;
 
 //Select
 
 const SelectWrapper = styled.div`
-cursor: pointer;
-display: inline-block;
-position: relative;
-font-size: 15px;
-color: #fff;
-width: 322px;
-height: 40px;
-margin-bottom: 20px;
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+  font-size: 15px;
+  color: #fff;
+  width: 340px;
+  height: 40px;
+  margin-bottom: 20px;
 `;
 
 const StyledSelect = styled.div`
-position: absolute;
-top: 0;
-right: 0;
-bottom: 0;
-left: 0;
-background-color: rgb(255, 255, 255, 0.3);
-border-radius: 10px;
-padding: 10px 20px;
-&:after {
-  content: "";
-  width: 0;
-  height: 0;
-  border: 6px solid transparent;
-  border-color: #fff transparent transparent transparent;
   position: absolute;
-  top: 18px;
-  right: 20px;
-}
-&.active {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgb(255, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 10px 20px;
   &:after {
-    top: 10px;
-    border-color: transparent transparent #fff transparent;
+    content: "";
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    border-color: #fff transparent transparent transparent;
+    position: absolute;
+    top: 18px;
+    right: 20px;
   }
-}
+  &.active {
+    &:after {
+      top: 10px;
+      border-color: transparent transparent #fff transparent;
+    }
+  }
 `;
 
 const OptionsList = styled.ul<{ isVisible: boolean }>`
-display: ${({ isVisible }) => (isVisible ? "block" : "none")};
-position: absolute;
-top: 100%;
-right: 0;
-left: 0;
-z-index: 999;
-margin: 0;
-padding: 0;
-list-style: none;
-background-color: rgb(255, 255, 255);
-color: #000;
-border-radius: 10px;
-li {
+  display: ${({ isVisible }) => (isVisible ? "block" : "none")};
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 999;
   margin: 0;
-  padding: 10px 20px;
-  transition: all 0.15s ease-in;
+  padding: 0;
+  list-style: none;
+  background-color: rgb(255, 255, 255);
+  color: #000;
   border-radius: 10px;
-  &:hover,
-  &.is-selected {
-    background-color: rgb(0, 0, 0, 0.1);
+  li {
+    margin: 0;
+    padding: 10px 20px;
+    transition: all 0.15s ease-in;
+    border-radius: 10px;
+    &:hover,
+    &.is-selected {
+      background-color: rgb(0, 0, 0, 0.1);
+    }
+    &[rel="hide"] {
+      display: none;
+    }
   }
-  &[rel="hide"] {
-    display: none;
-  }
-}
 `;
 
 const HiddenSelect = styled.select`
-display: none;
-visibility: hidden;
-padding-right: 20px;
+  display: none;
+  visibility: hidden;
+  padding-right: 20px;
+`;
+
+const TextArea = styled.textarea`
+  width: 300px;
+  height: 100px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: none;
+  background-color: rgb(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 15px;
+
+  &::placeholder {
+    color: white;
+  }
 `;
 
 export {
@@ -162,4 +177,5 @@ export {
   StyledSelect,
   OptionsList,
   HiddenSelect,
+  TextArea,
 };

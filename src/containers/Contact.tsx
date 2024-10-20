@@ -13,6 +13,7 @@ import {
   StyledSelect,
   OptionsList,
   HiddenSelect,
+  TextArea,
 } from "../styles/Contact";
 
 import { useLanguage } from "../LanguageContext";
@@ -34,6 +35,40 @@ function Contact() {
   const handleSelect = (type: string) => {
     setSelectedValue(type);
     setIsActive(false);
+  };
+
+  const renderSelectedComponent = () => {
+    if (selectedValue === translations.contact.message.types[0].title) {
+      return (
+        <TextArea
+          name="Question"
+          placeholder={translations.contact.message.types[0].question}
+          required
+        />
+      ); // Display Component A if selectedValue is the first type
+    } else if (selectedValue === translations.contact.message.types[1].title) {
+      return (
+        <TextArea
+          name="Feedback"
+          placeholder={translations.contact.message.types[1].question}
+          required
+        />
+      ); // Display Component B if selectedValue is the second type
+    } else if (selectedValue === translations.contact.message.types[2].title) {
+      return (
+        <TextArea
+          name="Feedback"
+          placeholder={translations.contact.message.types[2].question}
+          required
+        />
+      ); // Display Component C if selectedValue is the third type
+    } else if (selectedValue === translations.contact.message.types[3].title) {
+      return (
+        <p>hahahahhahah</p>
+      ); // Display Component C if selectedValue is the third type
+    } else {
+      return null; // Return null or a default component for other cases
+    }
   };
 
   return (
@@ -84,14 +119,12 @@ function Contact() {
                 required
               />
               <SelectWrapper>
-                <HiddenSelect name="Type" required>
+                <HiddenSelect required>
                   <option value="Not chosen">
                     {translations.contact.message.type}
                   </option>
-                  {translations.contact.message.types.map((type: string) => (
-                    <option value={type}>
-                      {type}
-                    </option>
+                  {translations.contact.message.types.map((type: any) => (
+                    <option value={type.title}>{type.title}</option>
                   ))}
                 </HiddenSelect>
                 <StyledSelect
@@ -101,17 +134,18 @@ function Contact() {
                   {selectedValue}
                 </StyledSelect>
                 <OptionsList isVisible={isActive}>
-                  {translations.contact.message.types.map((type: string) => (
+                  {translations.contact.message.types.map((type: any) => (
                     <li
-                      key={type}
-                      className={selectedValue === type ? "is-selected" : ""}
-                      onClick={() => handleSelect(type)}
+                      key={type.title}
+                      className={selectedValue === type.title ? "is-selected" : ""}
+                      onClick={() => handleSelect(type.title)}
                     >
-                      {type}
+                      {type.title}
                     </li>
                   ))}
                 </OptionsList>
               </SelectWrapper>
+              {renderSelectedComponent()}
               <button type="submit">Submit</button>
             </form>
           </MessageContainer>

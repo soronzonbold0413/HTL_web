@@ -175,10 +175,21 @@
       "mail": "Email address",
       "type": "Choose the type",
       "types": [
-        "Question",
-        "Feedback",
-        "Complaint",
-        "Open job"
+        {
+          "title": "Question",
+          "question": "Please write your question."
+        },
+        {
+          "title": "Feedback",
+          "question": "Please write your feedback."
+        },
+        {
+          "title": "Complaint",
+          "question": "Please write your complaint."
+        },
+        {
+          "title": "Open job"
+        }
       ]
     }
   }
