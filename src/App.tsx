@@ -9,6 +9,7 @@ import Cellular from "./containers/services/Cellular";
 import Automation from "./containers/services/Automation";
 import Products from "./containers/Products";
 import Kiosk from "./containers/products/Kiosk";
+import Water from "./containers/products/Water";
 import Contact from "./containers/Contact";
 
 function App() {
@@ -91,6 +92,14 @@ function App() {
         element={
           <Layout>
             <Kiosk />
+          </Layout>
+        }
+      />
+      <Route
+        path="/products/water"
+        element={
+          <Layout>
+            <Water />
           </Layout>
         }
       />

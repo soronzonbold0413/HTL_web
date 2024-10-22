@@ -35,7 +35,7 @@ const Kiosk = () => {
         </MapContainer>
         <Application src="/images/product/kiosk/app.png" alt="app" />
         <AvatarContainer>
-          <img src="/images/service/avatar.png" alt="service" />
+          <img src="/images/service/avatar.png" alt="product" />
           <AvatarTextContainer>
             <p>{product.avatarText}</p>
             <ButtonContainer>

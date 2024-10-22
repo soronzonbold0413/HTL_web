@@ -46,4 +46,76 @@ const Application = styled.img`
   margin-bottom: 200px;
 `;
 
-export { InfoContainer, MapContainer, Application };
+// Water
+
+const WaterDesc = styled.div`
+  position: relative;
+  width: calc(100% - 400px);
+  height: 500px;
+  margin: 0 200px 200px 200px;
+  display: flex;
+  justify-content: end;
+
+  > p {
+    width: 700px;
+    font-size: 25px;
+    text-align: justify;
+    margin-top: 50px;
+  }
+
+  > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+  }
+`;
+
+const AdvantageContainer = styled.div`
+  width: 100%;
+  height auto;
+  margin-bottom: 200px;
+`;
+
+const Text = styled.div`
+  width: 500px;
+  height: 100%;
+  margin; 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 35% 100%);
+  background: rgb(0, 26, 165, 0.7);
+  display: flex;
+  align-items: center;
+
+  > pre {
+    text-wrap: wrap;
+    font-size: 18px;
+    margin-left: 160px;
+    width: 290px;
+  }
+`;
+
+const Advantage = styled.div<{ background?: string }>`
+  width: 100%;
+  height: 400px;
+  background-image: url(${({ background }) => background});
+  background-repeat: no-repeat;
+  background-size: 100%;
+  display: flex;
+  justify-content: end;
+
+  &:nth-child(even) {
+    > ${Text} {
+      clip-path: polygon(35% 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+`;
+
+export {
+  InfoContainer,
+  MapContainer,
+  Application,
+  WaterDesc,
+  AdvantageContainer,
+  Advantage,
+  Text,
+};
