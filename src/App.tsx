@@ -6,6 +6,7 @@ import About from "./containers/About";
 import HR from "./containers/HR";
 import Services from "./containers/Service";
 import Cellular from "./containers/services/Cellular";
+import Automation from "./containers/services/Automation";
 import Products from "./containers/Products";
 import Contact from "./containers/Contact";
 
@@ -48,7 +49,7 @@ function App() {
         path="/services/cellular"
         element={
           <Layout>
-            <Cellular />
+            <Cellular serviceName="cellular"/>
           </Layout>
         }
       />
@@ -56,7 +57,7 @@ function App() {
         path="/services/construction"
         element={
           <Layout>
-            <Services />
+            <Cellular serviceName="construction"/>
           </Layout>
         }
       />
@@ -64,7 +65,7 @@ function App() {
         path="/services/energy"
         element={
           <Layout>
-            <Services />
+            <Cellular serviceName="energy" />
           </Layout>
         }
       />
@@ -72,7 +73,7 @@ function App() {
         path="/services/automation"
         element={
           <Layout>
-            <Services />
+            <Automation />
           </Layout>
         }
       />

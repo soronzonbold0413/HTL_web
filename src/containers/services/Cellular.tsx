@@ -13,20 +13,38 @@ import {
 
 import { useLanguage } from "../../LanguageContext";
 
-function Services() {
+interface CellularProps {
+  serviceName?: string;
+}
+
+const Cellular: React.FC<CellularProps> = ({ serviceName }) => {
   const { language } = useLanguage();
   const translations = require(`../../translations/${language}.json`);
 
+  const service =
+    serviceName === "cellular"
+      ? translations.service.services[0]
+      : serviceName === "construction"
+      ? translations.service.services[1]
+      : translations.service.services[2];
+
+  const background =
+    serviceName === "cellular"
+      ? "/images/service/cellular/background.png"
+      : serviceName === "construction"
+      ? "/images/service/construction/background.png"
+      : "/images/service/energy/background.png";
+
   return (
-    <PageContainer backgroundImage="/images/service/cellular/background.png">
+    <PageContainer backgroundImage={background}>
       <BigContainer>
         <pre>
-          <h1>{translations.service.services[0].longTitle}</h1>
+          <h1>{service.longTitle}</h1>
         </pre>
         <DescContainer>
-          <p>{translations.service.services[0].description}</p>
+          <p>{service.description}</p>
         </DescContainer>
-        {translations.service.services[0].infos.map((info: any, i: number) => (
+        {service.infos.map((info: any, i: number) => (
           <CellularContainer>
             <img src={info.image} alt="service" />
             <TextContainer>
@@ -41,16 +59,18 @@ function Services() {
         <AvatarContainer>
           <img src="/images/service/avatar.png" alt="service" />
           <AvatarTextContainer>
-            <p>{translations.service.services[0].avatarText}</p>
+            <p>{service.avatarText}</p>
             <ButtonContainer>
               <button type="button">{translations.service.infoButton}</button>
-              <button type="button">{translations.service.quotationButton}</button>
+              <button type="button">
+                {translations.service.quotationButton}
+              </button>
             </ButtonContainer>
           </AvatarTextContainer>
         </AvatarContainer>
       </BigContainer>
     </PageContainer>
   );
-}
+};
 
-export default Services;
+export default Cellular;

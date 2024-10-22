@@ -177,6 +177,88 @@ const ButtonContainer = styled.div`
   }
 `;
 
+// Automation
+
+const DescWithImage = styled.div`
+  position: relative;
+  width: 100%;
+  height: 130px;
+  display: flex;
+  align-items: center;
+
+  > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 130px;
+    width: 940px;
+    z-index: 0;
+  }
+
+  > p {
+    width: 400px;
+    z-index: 1;
+    padding: 0 150px;
+  }
+
+  &:nth-child(3) {
+    justify-content: end;
+    margin: 100px 0 150px 0;
+
+    > img {
+      transform: scaleX(-1);
+      right: 0;
+      left: unset;
+    }
+  }
+`;
+
+const AdvantageContainer = styled.div<{ background?: string }>`
+  width: 100%;
+  height: 700px;
+  margin: 50px 0 200px 0;
+  background-image: url(${({ background }) => background});
+  background-repeat: no-repeat;
+  background-size: 100%;
+  display: flex;
+`;
+
+const Text = styled.div`
+  width: 100%;
+  height: 200px;
+  clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 100%);
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #000;
+
+  > pre {
+    margin-top: 50px;
+    text-wrap: wrap;
+    width: 70%;
+    font-size: 18px;
+  }
+`;
+
+const Advantage = styled.div`
+  width: 20%;
+  height: 100%;
+  border-right: 1px solid #000;
+  display: flex;
+  align-items: end;
+
+  &:last-child {
+    border: none;
+  }
+
+  &:nth-child(even) {
+    > ${Text} {
+      clip-path: polygon(0 0, 100% 35%, 100% 100%, 0 100%);
+    }
+  }
+`;
+
 export {
   ServiceContainer,
   Service,
@@ -188,4 +270,8 @@ export {
   AvatarContainer,
   AvatarTextContainer,
   ButtonContainer,
+  DescWithImage,
+  AdvantageContainer,
+  Text,
+  Advantage,
 };
