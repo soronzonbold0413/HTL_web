@@ -48,7 +48,7 @@ function App() {
         path="/services/cellular"
         element={
           <Layout>
-            <Cellular />
+            <Cellular serviceName="cellular"/>
           </Layout>
         }
       />
@@ -56,7 +56,7 @@ function App() {
         path="/services/construction"
         element={
           <Layout>
-            <Services />
+            <Cellular serviceName="construction"/>
           </Layout>
         }
       />
@@ -64,7 +64,7 @@ function App() {
         path="/services/energy"
         element={
           <Layout>
-            <Services />
+            <Cellular serviceName="energy" />
           </Layout>
         }
       />
