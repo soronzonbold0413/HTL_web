@@ -5,14 +5,9 @@ import Home from "./containers/Home";
 import About from "./containers/About";
 import HR from "./containers/HR";
 import Services from "./containers/Service";
+import Cellular from "./containers/services/Cellular";
+import Products from "./containers/Products";
 import Contact from "./containers/Contact";
-
-// import Home from "./containers/Home";
-// import About from "./containers/About";
-// import HR from "./containers/HR";
-// import Contact from "./containers/Contact";
-// // import Blog from "./containers/Blog";
-// import AdminPage from "./containers/Admin";
 
 function App() {
   return (
@@ -42,10 +37,50 @@ function App() {
         }
       />
       <Route
-        path="/service"
+        path="/services"
         element={
           <Layout>
             <Services />
+          </Layout>
+        }
+      />
+      <Route
+        path="/services/cellular"
+        element={
+          <Layout>
+            <Cellular />
+          </Layout>
+        }
+      />
+      <Route
+        path="/services/construction"
+        element={
+          <Layout>
+            <Services />
+          </Layout>
+        }
+      />
+      <Route
+        path="/services/energy"
+        element={
+          <Layout>
+            <Services />
+          </Layout>
+        }
+      />
+      <Route
+        path="/services/automation"
+        element={
+          <Layout>
+            <Services />
+          </Layout>
+        }
+      />
+      <Route
+        path="/products"
+        element={
+          <Layout>
+            <Products />
           </Layout>
         }
       />

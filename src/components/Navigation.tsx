@@ -74,14 +74,14 @@ function Navigation() {
           <NavRight>
             <StyledNavLink
               showBackground={showBackground}
-              to="/service"
+              to="/services"
               className={({ isActive }) => (isActive ? "active" : "")}
             >
               {translations.menu.service}
             </StyledNavLink>
             <StyledNavLink
               showBackground={showBackground}
-              to="/product"
+              to="/products"
               className={({ isActive }) => (isActive ? "active" : "")}
             >
               {translations.menu.product}
