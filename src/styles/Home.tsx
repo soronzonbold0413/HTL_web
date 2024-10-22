@@ -6,7 +6,6 @@ const Intro = styled.div`
   margin: 0;
   display: flex;
   justify-content: space-between;
-  // padding-left: 50px;
   align-items: center;
 `;
 
