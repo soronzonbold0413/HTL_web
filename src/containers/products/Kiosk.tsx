@@ -1,0 +1,54 @@
+import { PageContainer } from "../../styles/main";
+import { BigContainer } from "../../styles/HR";
+import {
+  DescContainer,
+  AvatarContainer,
+  AvatarTextContainer,
+  ButtonContainer,
+} from "../../styles/Service";
+
+import { InfoContainer, MapContainer, Application } from "../../styles/Product";
+
+import { useLanguage } from "../../LanguageContext";
+
+const Kiosk = () => {
+  const { language } = useLanguage();
+  const translations = require(`../../translations/${language}.json`);
+
+  const product = translations.product.products[0];
+
+  return (
+    <PageContainer backgroundImage="/images/product/kiosk/background.png">
+      <BigContainer>
+        <pre>
+          <h1>{product.longTitle}</h1>
+        </pre>
+        <DescContainer>
+          <p>{product.description}</p>
+        </DescContainer>
+        <InfoContainer>
+          <img src="/images/product/kiosk/info.png" alt="info" />
+          <p>{product.info}</p>
+        </InfoContainer>
+        <MapContainer>
+          <img src="/images/product/kiosk/map.png" alt="map" />
+        </MapContainer>
+        <Application src="/images/product/kiosk/app.png" alt="app" />
+        <AvatarContainer>
+          <img src="/images/service/avatar.png" alt="service" />
+          <AvatarTextContainer>
+            <p>{product.avatarText}</p>
+            <ButtonContainer>
+              <button type="button">{translations.service.infoButton}</button>
+              <button type="button">
+                {translations.service.quotationButton}
+              </button>
+            </ButtonContainer>
+          </AvatarTextContainer>
+        </AvatarContainer>
+      </BigContainer>
+    </PageContainer>
+  );
+};
+
+export default Kiosk;

@@ -2,6 +2,8 @@ import { PageContainer } from "../styles/main";
 import { BigContainer } from "../styles/HR";
 import { ServiceContainer, Service } from "../styles/Service";
 
+import { NavLink } from "react-router-dom";
+
 import { useLanguage } from "../LanguageContext";
 
 function Services() {
@@ -14,10 +16,12 @@ function Services() {
         <h1>{translations.product.title}</h1>
         <ServiceContainer>
           {translations.product.products.map((product: any, i: number) => (
-            <Service>
-              <img src={product.image} alt="service" />
-              <p>{product.title}</p>
-            </Service>
+            <NavLink to={product.url}>
+              <Service>
+                <img src={product.image} alt="service" />
+                <p>{product.title}</p>
+              </Service>
+            </NavLink>
           ))}
         </ServiceContainer>
       </BigContainer>

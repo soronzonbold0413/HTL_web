@@ -8,6 +8,7 @@ import Services from "./containers/Service";
 import Cellular from "./containers/services/Cellular";
 import Automation from "./containers/services/Automation";
 import Products from "./containers/Products";
+import Kiosk from "./containers/products/Kiosk";
 import Contact from "./containers/Contact";
 
 function App() {
@@ -82,6 +83,14 @@ function App() {
         element={
           <Layout>
             <Products />
+          </Layout>
+        }
+      />
+      <Route
+        path="/products/kiosk"
+        element={
+          <Layout>
+            <Kiosk />
           </Layout>
         }
       />
