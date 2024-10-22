@@ -73,6 +73,7 @@ const MessageContainer = styled.div`
       &:hover {
         color: #00189f;
         background-color: #fff;
+        cursor: pointer;
       }
     }
   }

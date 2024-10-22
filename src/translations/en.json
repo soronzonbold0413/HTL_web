@@ -126,6 +126,8 @@
   },
   "service": {
     "title": "Operations",
+    "infoButton": "DOWNLOAD INFORMATION",
+    "quotationButton": "GET A QUOTATION",
     "services": [
       {
         "image": "/images/service/service1.png",
@@ -133,6 +135,7 @@
         "url": "/services/cellular",
         "longTitle": "ҮҮРЭН ХОЛБООНЫ ДЭД БҮТЭЦ, ТОНОГ ТӨХӨӨРӨМЖ\nСУУРИЛУУЛАЛТ, ЗАСВАР ҮЙЛЧИЛГЭЭ",
         "description": "Одоогийн байдлаар Эйч Ти Эл ХХК нь улсын хэмжээнд хот, хөдөөгийн 200 орчим байршилд үүрэн холбооны дэд бүтцийн ажил, барилга байгууламжийг амжилттай хүлээлгэж өгөөд байна.",
+        "avatarText": "ҮҮРЭН ХОЛБООНЫ ДЭД БҮТЭЦ, СУУРИЛУУЛАЛТЫН АЖЛЫН ТАЛААР ДЭЛГЭРЭНГҮЙ МЭДЭЭЛЭЛ, ҮНИЙН САНАЛ АВАХ БОЛ ДООРХ ТОВЧ ДЭЭР ТОВШИНО УУ.",
         "infos": [
           {
             "image": "/images/service/cellular/1.png",

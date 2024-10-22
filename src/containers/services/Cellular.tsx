@@ -6,6 +6,9 @@ import {
   TextContainer,
   BlurOverlay,
   InnerContainer,
+  AvatarContainer,
+  AvatarTextContainer,
+  ButtonContainer,
 } from "../../styles/Service";
 
 import { useLanguage } from "../../LanguageContext";
@@ -35,6 +38,16 @@ function Services() {
             </TextContainer>
           </CellularContainer>
         ))}
+        <AvatarContainer>
+          <img src="/images/service/avatar.png" alt="service" />
+          <AvatarTextContainer>
+            <p>{translations.service.services[0].avatarText}</p>
+            <ButtonContainer>
+              <button type="button">{translations.service.infoButton}</button>
+              <button type="button">{translations.service.quotationButton}</button>
+            </ButtonContainer>
+          </AvatarTextContainer>
+        </AvatarContainer>
       </BigContainer>
     </PageContainer>
   );

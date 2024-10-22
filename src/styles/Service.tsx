@@ -127,6 +127,56 @@ const InnerContainer = styled.div`
   filter: none;
 `;
 
+const AvatarContainer = styled.div`
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 200px;
+
+  > img {
+    height: 300px;
+    margin-right: 50px;
+  }
+`;
+
+const AvatarTextContainer = styled.div`
+  width: 450px;
+  height: auto;
+  text-align: justify;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+`;
+
+const ButtonContainer = styled.div`
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+
+  > button {
+    width: fit-content;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background-color: #ff7a00;
+    color: #fff;
+    box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
+      inset 3px 5px 10px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.3s ease;
+    transition: color 0.3s ease;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+
+    &:hover {
+      color: #00189f;
+      background-color: #fff;
+      cursor: pointer;
+    }
+  }
+`;
+
 export {
   ServiceContainer,
   Service,
@@ -135,4 +185,7 @@ export {
   TextContainer,
   BlurOverlay,
   InnerContainer,
+  AvatarContainer,
+  AvatarTextContainer,
+  ButtonContainer,
 };
