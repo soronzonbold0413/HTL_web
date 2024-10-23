@@ -72,7 +72,7 @@ function Contact() {
             type="text"
             required
           />
-          <p>Upload your CV:</p>
+          <p>{translations.contact.message.cv}</p>
           <Input name="attachment" type="file" accept="image/*,.pdf" required />
         </JobInputContainer>
       );

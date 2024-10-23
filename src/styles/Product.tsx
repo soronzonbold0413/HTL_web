@@ -110,6 +110,131 @@ const Advantage = styled.div<{ background?: string }>`
   }
 `;
 
+// Wash
+
+const WashInfo = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 200px;
+`;
+
+const Info = styled.div`
+  width: calc(26% - 20px);
+  height: auto;
+  background: #daf8ff;
+  border-radius: 20px 0 0 20px;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #00189f;
+  padding: 30px 10px;
+
+  > p {
+    width: 70%;
+    padding-bottom: 30px;
+  }
+
+  &:nth-child(2) {
+    background: #f3fffe;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0px 10px 10px 5px rgba(0, 0, 0, 0.4);
+    z-index: 1;
+
+    > p {
+      padding: 20px 0;
+    }
+  }
+
+  &:last-child {
+    border-radius: 0 20px 20px 0;
+  }
+`;
+
+const Logo = styled.img`
+  height: 70px;
+  width: fit-content;
+`;
+
+const InfoImage = styled.img`
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+`;
+
+const SlideContainer = styled.div`
+  height: auto;
+  width: calc(100% - 80px);
+  background-color: #fff;
+  margin: 100px 0;
+  padding: 30px 40px 80px 40px;
+`;
+
+const DesignContainer = styled.div`
+  width: calc(100% - 200px);
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  padding: 0 100px;
+  font-size: 22px;
+  color: #00189f;
+
+  > img {
+    height: 400px;
+    object-fit: cover;
+    margin-top: 30px;
+    border-radius: 20px;
+  }
+`;
+
+const LayoutHeader = styled.div`
+  > h1 {
+    margin-bottom: 0;
+  }
+
+  > p {
+    font-size: 25px;
+  }
+`;
+
+const LayoutContainer = styled.div`
+  width: calc(100% - 200px);
+  height: auto;
+  padding: 20px 100px;
+  display: flex;
+  justify-content: start;
+
+  > img {
+    width: 700px;
+    height: auto;
+    margin-right: 50px;
+  }
+`;
+
+const List = styled.div`
+  width: calc(100% - 750px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  > p {
+    width: 100%;
+    text-align: start;
+    padding: 3px 10px;
+    background: rgb(255, 255, 255, 0.3);
+    margin: 5px 0;
+  }
+`;
+
+const LayoutDesc = styled.p`
+  width: 800px;
+  margin-bottom: 200px;
+`;
+
 export {
   InfoContainer,
   MapContainer,
@@ -118,4 +243,14 @@ export {
   AdvantageContainer,
   Advantage,
   Text,
+  WashInfo,
+  Info,
+  Logo,
+  InfoImage,
+  SlideContainer,
+  DesignContainer,
+  LayoutHeader,
+  LayoutContainer,
+  List,
+  LayoutDesc,
 };
