@@ -26,14 +26,18 @@ const Cellular: React.FC<CellularProps> = ({ serviceName }) => {
       ? translations.service.services[0]
       : serviceName === "construction"
       ? translations.service.services[1]
-      : translations.service.services[2];
+      : serviceName === "energy"
+      ? translations.service.services[2]
+      : translations.product.products[3];
 
   const background =
     serviceName === "cellular"
       ? "/images/service/cellular/background.png"
       : serviceName === "construction"
       ? "/images/service/construction/background.png"
-      : "/images/service/energy/background.png";
+      : serviceName === "energy"
+      ? "/images/service/energy/background.png"
+      : "/images/product/camera/background.png";
 
   return (
     <PageContainer backgroundImage={background}>
