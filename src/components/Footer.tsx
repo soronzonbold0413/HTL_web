@@ -8,6 +8,7 @@ import {
   NavLogo,
   RowContainer,
 } from "../styles/main";
+import { SmallContainer, IconContainer } from "../styles/Contact";
 
 function Footer() {
   const { language } = useLanguage();
@@ -33,8 +34,18 @@ function Footer() {
         </p>
         <RowContainer>
           <FooterSection>
-            <p>+976 77118880</p>
-            <p>contact@htl.mn</p>
+            <SmallContainer isFooter>
+              <IconContainer isFooter>
+                <img src="/images/contact/phone.png" alt="yt" />
+              </IconContainer>
+              <p>+976 77118880</p>
+            </SmallContainer>
+            <SmallContainer>
+              <IconContainer isFooter>
+                <img src="/images/contact/mail.png" alt="yt" />
+              </IconContainer>
+              <p>contact@htl.mn</p>
+            </SmallContainer>
           </FooterSection>
           <RowContainer>
             <Link to="https://www.facebook.com/HiTechLabLLC" target="blank">

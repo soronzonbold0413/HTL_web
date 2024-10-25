@@ -25,24 +25,29 @@ const MapContainer = styled.div`
   }
 `;
 
-const SmallContainer = styled.div`
+const SmallContainer = styled.div<{ isFooter?: boolean }>`
   display: flex;
   align-items: center;
+  margin-top: ${({ isFooter }) => isFooter && "10px"};
 `;
 
-const IconContainer = styled.div`
+const IconContainer = styled.div<{ isFooter?: boolean }>`
   height: 40px;
   width: 40px;
   margin-right: 20px;
   // padding: 10px;
   border-radius: 50%;
-  background-color: rgb(255, 255, 255, 0.3);
+  background-color: ${({ isFooter }) =>
+    isFooter ? "rgb(0, 0, 0, 0.2)" : "rgb(255, 255, 255, 0.3)"};
   display: flex;
   justify-content: center;
   align-items: center;
 
   > img {
     height: 20px;
+    filter: ${({ isFooter }) =>
+      isFooter &&
+      "invert(100%) sepia(99%) saturate(100%) hue-rotate(215deg) brightness(95%)"};
   }
 `;
 
