@@ -14,7 +14,7 @@ import {
 } from "../styles/main";
 
 function Navigation() {
-  const [showBackground, setShowBackground] = useState(true);
+  const [showBackground, setShowBackground] = useState(false);
   const { language } = useLanguage();
 
   const translations = require(`../translations/${language}.json`);
