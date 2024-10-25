@@ -48,11 +48,13 @@ const NavContent = styled.div<{ showBackground?: boolean }>`
   position: absolute;
   top: 0;
   width: 100%;
-  height: ${({ showBackground }) => (showBackground ? "45px" : "55px")};
   height: 100%;
   display: flex;
-
+  background: rgb(255, 255, 255, 0.3);
   transition: height 0.4s ease, opacity 0.3s ease;
+
+  clip-path: url(#clipPath);
+  backdrop-filter: blur(10px);
 `;
 
 const NavList = styled.div`

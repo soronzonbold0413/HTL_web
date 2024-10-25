@@ -5,7 +5,6 @@ import LanguageSwitcher from "./LanguageSwitcher";
 
 import {
   NavBigContainer,
-  NavBackground,
   NavContent,
   NavLogo,
   StyledNavLink,
@@ -40,7 +39,13 @@ function Navigation() {
 
   return (
     <NavBigContainer showBackground={showBackground}>
-      <NavBackground src="https://i.ibb.co/7Y0zVtQ/navigation-background.png" />
+      <svg width="0" height="0">
+        <defs>
+          <clipPath id="clipPath" clipPathUnits="objectBoundingBox">
+            <path d="M0 0.323C0 0.145 0.0116 0.002 0.0259 0.002H0.974C0.988 0.002 1 0.145 1 0.323C1 0.502 0.988 0.645 0.974 0.645H0.603C0.594 0.645 0.585 0.694 0.578 0.77L0.57 0.87C0.562 0.946 0.554 1 0.545 1H0.456C0.447 1 0.438 0.946 0.43 0.87L0.422 0.77C0.415 0.694 0.406 0.645 0.397 0.645H0.0259C0.0116 0.645 0 0.502 0 0.323Z" />
+          </clipPath>
+        </defs>
+      </svg>
       <NavContent showBackground={showBackground}>
         <NavList>
           <NavLeft>
