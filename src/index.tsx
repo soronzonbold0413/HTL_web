@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import { BrowserRouter } from "react-router-dom";
 import { LanguageProvider } from "./LanguageContext";
+import ScrollToTop from "./components/ScrollToTop";
 
 import "./index.css";
 
@@ -14,6 +15,7 @@ if (rootElement) {
     <React.StrictMode>
       <BrowserRouter>
         <LanguageProvider>
+          <ScrollToTop />
           <App />
         </LanguageProvider>
       </BrowserRouter>

@@ -48,11 +48,13 @@ const NavContent = styled.div<{ showBackground?: boolean }>`
   position: absolute;
   top: 0;
   width: 100%;
-  height: ${({ showBackground }) => (showBackground ? "45px" : "55px")};
   height: 100%;
   display: flex;
-
+  background: rgb(255, 255, 255, 0.3);
   transition: height 0.4s ease, opacity 0.3s ease;
+
+  clip-path: url(#clipPath);
+  backdrop-filter: blur(10px);
 `;
 
 const NavList = styled.div`
@@ -274,6 +276,30 @@ const ContainerWithPadding = styled.div`\
   padding: 130px;
 `;
 
+//Button
+
+const Button = styled.button<{ margin?: string }>`
+  width: fit-content;
+  padding: 10px 20px;
+  margin: ${({ margin }) => (margin ? margin : "0")};
+  background-color: #ff7a00;
+  border: none;
+  border-radius: 20px;
+  font-size: 17px;
+  color: #fff;
+  box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
+    inset 3px 5px 10px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.3s ease;
+  transition: color 0.3s ease;
+  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+
+  &:hover {
+    color: #00189f;
+    background-color: #fff;
+    cursor: pointer;
+  }
+`;
+
 export {
   LayoutContainer,
   NavBigContainer,
@@ -292,4 +318,5 @@ export {
   RowContainer,
   PageContainer,
   ContainerWithPadding,
+  Button,
 };
