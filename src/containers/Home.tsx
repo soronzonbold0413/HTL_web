@@ -28,15 +28,15 @@ function Home() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prevSlide) => (prevSlide + 1) % images.length);
-    }, 4000); // Change image every 3 seconds
+    }, 3000);
 
-    return () => clearInterval(interval); // Cleanup interval on component unmount
+    return () => clearInterval(interval);
   });
 
   const images = [
     "/images/home/gallery-image1.png",
     "/images/home/gallery-image2.jpg",
-    "/images/home/gallery-image3.jpeg",
+    "/images/home/gallery-image3.jpg",
     "/images/home/gallery-image4.jpg",
   ];
 
@@ -117,25 +117,6 @@ function Home() {
           </SlideContent>
         </ContentContainer>
       ))}
-      {/* <ContentContainer>
-        <SlideContent>
-          <SlideImage src="/images/home/product-image1.png" />
-          <SlideText>
-            <div>
-              <pre>УХААЛАГ ХУДАГ</pre>
-              <pre>
-                Ухаалаг худаг төсөл нь нийслэлийн болон орон нутгийн гэр
-                хорооллын иргэдэд цэвэр ундны усны түгээлтийг хэрэгцээндээ
-                нийцүүлэн цагийн хязгаарлалтгүй, хүртээмжтэйгээр, технологийн
-                хялбар шийдэл ашиглан хэрэглэх бололцоог хангасан.
-              </pre>
-              <pre>Одоогийн байдлаар Монгол улсын хэмжээнд нийт 500 орчим ус түгээх
-              худгийг “Эйч Ти Эл” ХХК УХААЛАГ ХУДАГ - НЭГДСЭН СИСТЕМД холбогдсон
-              байна.</pre>
-            </div>
-          </SlideText>
-        </SlideContent>
-      </ContentContainer> */}
     </PageContainer>
   );
 }
