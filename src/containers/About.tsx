@@ -9,6 +9,7 @@ import {
   ImageContainer,
   Generation,
   GenderContainer,
+  GenderText,
   BonusContainer,
   Bonus,
   PartnerContainer,
@@ -143,7 +144,10 @@ function About() {
             </Generation>
           </GenerationContainer>
           <GenderContainer backgroundImage="/images/about/statistics/gender-background.png">
-            <pre>{translations.about.gender.female}</pre>
+            <GenderText>
+              <p>{translations.about.gender.female}</p>
+              <b>23%</b>
+            </GenderText>
             <ImageContainer
               isCentered
               noMargin
@@ -151,7 +155,10 @@ function About() {
             >
               <img src="/images/about/statistics/gender.png" alt="Generation" />
             </ImageContainer>
-            <pre>{translations.about.gender.male}</pre>
+            <GenderText>
+              <p>{translations.about.gender.male}</p>
+              <b>77%</b>
+            </GenderText>
           </GenderContainer>
           <GenerationContainer>
             <ImageContainer
