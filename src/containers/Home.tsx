@@ -40,21 +40,6 @@ function Home() {
     "/images/home/gallery-image4.jpg",
   ];
 
-  const slideImages = [
-    {
-      url: "/images/home/slideshow-image.png",
-      alt: "Slide 1",
-    },
-    {
-      url: "/images/home/slideshow-image.png",
-      alt: "Slide 2",
-    },
-    {
-      url: "/images/home/slideshow-image.png",
-      alt: "Slide 3",
-    },
-  ];
-
   const products = [
     {
       img: "/images/home/product-image1.png",
@@ -92,18 +77,49 @@ function Home() {
       </Gallery>
       <ContentContainer>
         <Slide>
-          {slideImages.map((slideImage, index) => (
-            <SlideContent key={index}>
-              <Image isSlide src={slideImage.url} alt={slideImage.alt} />
-              <SlideText>
-                <div>
-                  <pre>{translations.home.highlight[index].title}</pre>
-                  <pre>{translations.home.highlight[index].description}</pre>
-                </div>
-                <Button margin="20px 0 0 0">{translations.home.highlight[index].button}</Button>
-              </SlideText>
-            </SlideContent>
-          ))}
+          {translations.service.services.map(
+            (
+              service: {
+                title: string;
+                longTitle: string;
+                description: string;
+                image: string;
+                descriptions: string[];
+                url: string;
+              },
+              index: number
+            ) => (
+              <SlideContent key={index}>
+                <Image
+                  isSlide
+                  src="/images/home/slideshow-image.png"
+                  alt="service"
+                />
+                <SlideText>
+                  <div>
+                    <pre>
+                      {service.longTitle ? service.longTitle : service.title}
+                    </pre>
+                    <pre>
+                      {service.description
+                        ? service.description
+                        : service.descriptions.map(
+                            (desc: string, i: number) => <p>{desc}</p>
+                          )}
+                    </pre>
+                  </div>
+                  <Button
+                    margin="20px 0 0 0"
+                    onClick={() => {
+                      window.location.href = service.url;
+                    }}
+                  >
+                    {translations.home.button}
+                  </Button>
+                </SlideText>
+              </SlideContent>
+            )
+          )}
         </Slide>
       </ContentContainer>
       {products.map((product, index) => (
