@@ -92,7 +92,6 @@ const ImageSlide = styled.div<{ visible: boolean }>`
   opacity: 0;
   transition: opacity 1s ease-in-out;
 
-  /* Show the slide when it's the visible one */
   ${({ visible }) =>
     visible &&
     css`
@@ -105,13 +104,14 @@ const ImageSlide = styled.div<{ visible: boolean }>`
 const ContentContainer = styled.div<{ background?: string }>`
   height: auto;
   width: calc(100% - 40px);
-  background-color: #fff;
+  background-color: #f8f8ff;
   margin: 200px 0;
-  padding: 80px 20px;
+  padding: 50px 20px;
+  box-shadow: rgba(14, 30, 37, 0.4) 0px 0px 30px 10px;
 
   background-image: url(${({ background }) => background});
-  background-size: calc(100% - 790px) auto; /* Fit image height to container */
-  background-repeat: no-repeat; /* Only show the image once */
+  background-size: calc(100% - 790px) auto;
+  background-repeat: no-repeat;
   background-position: calc(100% - 100px) center;
 `;
 
@@ -119,23 +119,26 @@ const SlideContent = styled.div`
   height: auto;
   width: calc(100% - 200px);
   display: flex;
-  padding: 20px 100px;
+  padding: 30px 100px;
 `;
 
 const Image = styled.img<{ isSlide?: boolean }>`
   width: ${({ isSlide }) => (isSlide ? "380" : "550")}px;
   margin-right: 100px;
+  border-radius: 20px;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 5px 10px, rgba(0, 0, 0, 0.23) 0px 5px 10px;
 `;
 
 const SlideText = styled.div`
   width: 100%;
+  height: auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 
   > div pre {
     text-wrap: wrap;
     font-size: 17px;
+    text-align: justify;
 
     &:first-child {
       font-size: 27px;
@@ -143,16 +146,6 @@ const SlideText = styled.div`
       padding-bottom: 10px;
       border-bottom: 1px solid #000;
     }
-  }
-
-  > button {
-    width: 160px;
-    padding: 10px 0;
-    background-color: #fffcea;
-    border: none;
-    border-radius: 20px;
-    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
-    font-size: 17px;
   }
 `;
 
@@ -170,7 +163,7 @@ const ProductText = styled.div`
       padding-bottom: 10px;
     }
   }
-`
+`;
 
 export {
   Intro,

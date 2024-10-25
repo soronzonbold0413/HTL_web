@@ -276,6 +276,30 @@ const ContainerWithPadding = styled.div`\
   padding: 130px;
 `;
 
+//Button
+
+const Button = styled.button<{ margin?: string }>`
+  width: fit-content;
+  padding: 10px 20px;
+  margin: ${({ margin }) => (margin ? margin : "0")};
+  background-color: #ff7a00;
+  border: none;
+  border-radius: 20px;
+  font-size: 17px;
+  color: #fff;
+  box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
+    inset 3px 5px 10px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.3s ease;
+  transition: color 0.3s ease;
+  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+
+  &:hover {
+    color: #00189f;
+    background-color: #fff;
+    cursor: pointer;
+  }
+`;
+
 export {
   LayoutContainer,
   NavBigContainer,
@@ -294,4 +318,5 @@ export {
   RowContainer,
   PageContainer,
   ContainerWithPadding,
+  Button,
 };

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Slide } from "react-slideshow-image";
 import "react-slideshow-image/dist/styles.css";
 
-import { PageContainer } from "../styles/main";
+import { PageContainer, Button } from "../styles/main";
 import {
   Intro,
   IntroContent,
@@ -100,7 +100,7 @@ function Home() {
                   <pre>{translations.home.highlight[index].title}</pre>
                   <pre>{translations.home.highlight[index].description}</pre>
                 </div>
-                <button>{translations.home.highlight[index].button}</button>
+                <Button margin="20px 0 0 0">{translations.home.highlight[index].button}</Button>
               </SlideText>
             </SlideContent>
           ))}
