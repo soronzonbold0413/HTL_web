@@ -214,6 +214,7 @@ const Bonus = styled.div`
 
   > img {
     height: 100px;
+    margin-right: 30px;
   }
 
   > p {

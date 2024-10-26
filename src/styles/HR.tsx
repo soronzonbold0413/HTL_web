@@ -11,7 +11,8 @@ const BigContainer = styled.div`
   text-align: center;
   color: #fff;
 
-  > pre h1, h1 {
+  > pre h1,
+  h1 {
     margin: 50px;
     text-transform: uppercase;
   }
@@ -42,7 +43,7 @@ const Step = styled.div`
   width: calc(100% - 40px);
   height: 100%;
   padding: 20px;
-  background-color: #eaedff;
+  background-color: #f8f8ff;
   clip-path: polygon(
     0 0,
     100% 0,
@@ -66,6 +67,7 @@ const Number = styled.div`
   justify-content: center;
   align-items: center;
   color: #fff;
+  font-weight: bold;
 
   position: absolute;
   right: -20px;
@@ -84,14 +86,25 @@ const TitleContainer = styled.div`
 
 const Title = styled.div`
   height: 60px;
+  width: 100%;
   border-bottom: 1px #00189f solid;
   display: flex;
   align-items: center;
   margin-left: 10px;
+  text-align: start;
 
   > p {
     margin: 0;
   }
+`;
+
+const Content = styled.div`
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: justify;
 `;
 
 const Job = styled.div`
@@ -103,7 +116,7 @@ const Job = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  background-color: #eaedff;
+  background-color: #f8f8ff;
   clip-path: polygon(
     0 0,
     100% 0,
@@ -112,40 +125,20 @@ const Job = styled.div`
     0 100%
   );
 
-  > p {
-    text-align: justify;
-    margin: 10px 0;
-    width: 100%;
+  > ${Content} ul {
+    padding-left: 15px;
   }
 
-  > p.with-border {
+  > ${Content} p.with-border {
     border-bottom: 1px solid #00189f;
-    margin: 30px 0;
-  }
-
-  > button {
-    width: fit-content;
-    margin: 20px 0;
-    padding: 10px 15px;
-    border-radius: 20px;
-    border: none;
-    background-color: #ff7a00;
-    color: #fff;
-    box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
-      inset 3px 5px 10px rgba(0, 0, 0, 0.25);
-    transition: box-shadow 0.3s ease;
-    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
-
-    &:hover {
-      color: #00189f;
-      background-color: #fff;
-    }
+    margin: 10px 0;
+    line-height: 30px;
   }
 `;
 
-const Content = styled.div`
-  width: 100%;
-  height: auto;
+const EmptyText = styled.p`
+  color: #fff;
+  margin: 0 0 100px 0;
 `;
 
 export {
@@ -158,4 +151,5 @@ export {
   Title,
   Job,
   Content,
+  EmptyText,
 };

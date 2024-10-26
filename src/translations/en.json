@@ -26,15 +26,15 @@
   },
   "about": {
     "intro": "ЭЙЧ ТИ ЭЛ ХХК нь 2011 онд үүсгэн байгуулагдсан бөгөөд өдгөө хүртэл нийт 20 гаруй барилга угсралт, бүтээн байгуулалт,",
-    "statisticsTitle": "HTL LLC HAS MORE THAN 30 EMPLOYEES\nPLEASE GET TO KNOW THE HUMAN RESOURCES STATISTICS",
+    "statisticsTitle": "HUMAN RESOURCE STATISTICS AND ADVANTAGES",
     "generation": "Насны ангилал:",
     "gender": {
       "female": "Female",
       "male": "Male"
     },
-    "education": "Нийт ажилчдын 100% нь дээд боловсрол эзэмшсэн\nбуюу мэргэжлийн хамт олон бүхий байгууллага",
+    "education": "Бүх ажилчид дээд боловсрол эзэмшсэн буюу\nмэргэжлийн хамт олон бүхий байгууллага",
     "bonus": {
-      "title": "Та эйч ти эл ххк-н гэр бүлийн гишүүн болсноор\nдараах урамшууллыг эдэлнэ",
+      "title": "Та эйч ти эл ххк-н гэр бүлийн гишүүн\nболсноор дараах урамшууллыг эдэлнэ",
       "bonuses": [
         "Жил бүр эрүүл мэндийн үзлэгт хамрагдах урамшуулал",
         "Тээврийн хэрэгсэл болон гэнэтийн ослын даатгал"
@@ -74,10 +74,11 @@
       ]
     },
     "openJobs": {
-      "title": "НЭЭЛТТЭЙ АЖЛЫН БАЙР",
+      "title": "OPEN JOB",
       "dutyTitle": "ГҮЙЦЭТГЭХ ҮНДСЭН ҮҮРЭГ",
       "requirementTitle": "АЖЛЫН БАЙРАНД ТАВИГДАХ ШААРДЛАГА",
       "button": "SEND CV",
+      "empty": "There are currently no open positions.",
       "jobs": [
         {
           "title": "ЦАХИЛГААНЫ ИНЖЕНЕР",
