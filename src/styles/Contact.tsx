@@ -52,6 +52,8 @@ const IconContainer = styled.div<{ isFooter?: boolean }>`
 `;
 
 const MessageContainer = styled.div`
+  color: #fff;
+
   > p {
     font-size: 20px;
     font-weight: bold;
@@ -61,26 +63,6 @@ const MessageContainer = styled.div`
   > form {
     display: flex;
     flex-direction: column;
-
-    > button {
-      width: fit-content;
-      padding: 10px 20px;
-      border-radius: 20px;
-      border: none;
-      background-color: #ff7a00;
-      color: #fff;
-      box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
-        inset 3px 5px 10px rgba(0, 0, 0, 0.25);
-      transition: background-color 0.3s ease;
-      transition: color 0.3s ease;
-      text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
-
-      &:hover {
-        color: #00189f;
-        background-color: #fff;
-        cursor: pointer;
-      }
-    }
   }
 `;
 
@@ -96,7 +78,7 @@ const Input = styled.input`
   font-size: 15px;
 
   &::placeholder {
-    color: white;
+    color: #fff;
   }
 `;
 

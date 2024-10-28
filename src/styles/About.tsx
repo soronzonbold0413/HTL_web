@@ -166,12 +166,6 @@ const GenderContainer = styled.div<{ backgroundImage?: string }>`
   justify-content: space-evenly;
   align-items: center;
 
-  > pre {
-    font-size: 25px;
-    text-align: center;
-    z-index: 2;
-  }
-
   &::before {
     content: "";
     position: absolute;
@@ -186,6 +180,20 @@ const GenderContainer = styled.div<{ backgroundImage?: string }>`
     background-repeat: no-repeat;
     opacity: 0.7;
     z-index: 1;
+  }
+`;
+
+const GenderText = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+  font-size: 40px;
+
+  > p {
+    font-size: 30px;
+    margin-top: 0;
   }
 `;
 
@@ -206,6 +214,7 @@ const Bonus = styled.div`
 
   > img {
     height: 100px;
+    margin-right: 30px;
   }
 
   > p {
@@ -264,7 +273,6 @@ const ScrollInner = styled.ul`
     height: 100px;
     width: auto;
     margin: 20px 100px;
-
   }
 `;
 
@@ -279,6 +287,7 @@ export {
   ImageContainer,
   Generation,
   GenderContainer,
+  GenderText,
   BonusContainer,
   Bonus,
   PartnerContainer,

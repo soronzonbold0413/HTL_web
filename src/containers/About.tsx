@@ -9,11 +9,12 @@ import {
   ImageContainer,
   Generation,
   GenderContainer,
+  GenderText,
   BonusContainer,
   Bonus,
   PartnerContainer,
   Scroll,
-  ScrollInner
+  ScrollInner,
 } from "../styles/About";
 
 import { useLanguage } from "../LanguageContext";
@@ -91,6 +92,21 @@ function About() {
     { metric: '“Эйч Ти Эл ХХК" үүсгэн байгуулагдсан', low: 2011, high: 2011 },
   ];
 
+  const generations = [
+    {
+      gen: "• GEN Z /1997-2003/",
+      stat: "23%",
+    },
+    {
+      gen: "• MILLENNIALS /1981-1996/",
+      stat: "67%",
+    },
+    {
+      gen: "• GEN X /1965-1980/",
+      stat: "10%",
+    },
+  ];
+
   return (
     <PageContainer backgroundImage="/images/about/background.png">
       <Intro>
@@ -120,15 +136,18 @@ function About() {
               />
             </ImageContainer>
             <Generation>
-              {translations.about.generations.map(
-                (generation: string, i: number) => (
-                  <p>{generation}</p>
-                )
-              )}
+              {generations.map((generation: { gen: string; stat: string }) => (
+                <p>
+                  {generation.gen} - <b>{generation.stat}</b>
+                </p>
+              ))}
             </Generation>
           </GenerationContainer>
           <GenderContainer backgroundImage="/images/about/statistics/gender-background.png">
-            <pre>{translations.about.gender.female}</pre>
+            <GenderText>
+              <p>{translations.about.gender.female}</p>
+              <b>23%</b>
+            </GenderText>
             <ImageContainer
               isCentered
               noMargin
@@ -136,7 +155,10 @@ function About() {
             >
               <img src="/images/about/statistics/gender.png" alt="Generation" />
             </ImageContainer>
-            <pre>{translations.about.gender.male}</pre>
+            <GenderText>
+              <p>{translations.about.gender.male}</p>
+              <b>77%</b>
+            </GenderText>
           </GenderContainer>
           <GenerationContainer>
             <ImageContainer
@@ -175,17 +197,17 @@ function About() {
         <h1>{translations.about.partner}</h1>
         <Scroll className="scroller">
           <ScrollInner className="scroller__inner">
-            <img src="/images/about/partner-logo1.png" alt="partner1"/>
-            <img src="/images/about/partner-logo2.png" alt="partner2"/>
-            <img src="/images/about/partner-logo3.png" alt="partner3"/>
-            <img src="/images/about/partner-logo4.png" alt="partner4"/>
-            <img src="/images/about/partner-logo5.png" alt="partner5"/>
+            <img src="/images/about/partner-logo1.png" alt="partner1" />
+            <img src="/images/about/partner-logo2.png" alt="partner2" />
+            <img src="/images/about/partner-logo3.png" alt="partner3" />
+            <img src="/images/about/partner-logo4.png" alt="partner4" />
+            <img src="/images/about/partner-logo5.png" alt="partner5" />
 
-            <img src="/images/about/partner-logo1.png" alt="partner1"/>
-            <img src="/images/about/partner-logo2.png" alt="partner2"/>
-            <img src="/images/about/partner-logo3.png" alt="partner3"/>
-            <img src="/images/about/partner-logo4.png" alt="partner4"/>
-            <img src="/images/about/partner-logo5.png" alt="partner5"/>
+            <img src="/images/about/partner-logo1.png" alt="partner1" />
+            <img src="/images/about/partner-logo2.png" alt="partner2" />
+            <img src="/images/about/partner-logo3.png" alt="partner3" />
+            <img src="/images/about/partner-logo4.png" alt="partner4" />
+            <img src="/images/about/partner-logo5.png" alt="partner5" />
           </ScrollInner>
         </Scroll>
       </PartnerContainer>

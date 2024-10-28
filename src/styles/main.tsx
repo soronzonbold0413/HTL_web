@@ -184,7 +184,7 @@ const Input = styled.input`
 const FooterContainer = styled.div`
   height: auto;
   width; 100%;
-  background-color: #fff;
+  background-color: #f8f8ff;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -285,7 +285,7 @@ const Button = styled.button<{ margin?: string }>`
   background-color: #ff7a00;
   border: none;
   border-radius: 20px;
-  font-size: 17px;
+  font-size: 15px;
   color: #fff;
   box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
     inset 3px 5px 10px rgba(0, 0, 0, 0.25);

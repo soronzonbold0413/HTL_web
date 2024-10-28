@@ -1,4 +1,5 @@
-import { PageContainer } from "../styles/main";
+import { useState } from "react";
+import { PageContainer, Button } from "../styles/main";
 import {
   BigContainer,
   BackgroundContainer,
@@ -8,14 +9,26 @@ import {
   TitleContainer,
   Title,
   Job,
-  Content
+  Content,
+  EmptyText,
 } from "../styles/HR";
 
+import PopUp from "../components/PopUp";
+import Form from "../components/Form";
 import { useLanguage } from "../LanguageContext";
 
 function HR() {
   const { language } = useLanguage();
   const translations = require(`../translations/${language}.json`);
+
+  const [isPopUpOpen, setIsPopUpOpen] = useState(false);
+  const [jobTitle, setJobTitle] = useState("");
+
+  const openPopUp = (title: string) => {
+    setJobTitle(title);
+    setIsPopUpOpen(true);
+  };
+  const closePopUp = () => setIsPopUpOpen(false);
 
   return (
     <PageContainer backgroundImage="/images/hr/background.png">
@@ -28,9 +41,7 @@ function HR() {
               <Step>
                 <TitleContainer>
                   <img src={step.image} alt="step logo" />
-                  <TitleContainer>
-                    <Title>{step.title}</Title>
-                  </TitleContainer>
+                  <Title>{step.title}</Title>
                 </TitleContainer>
                 <p>{step.description}</p>
               </Step>
@@ -41,31 +52,44 @@ function HR() {
       <BigContainer>
         <h1>{translations.hr.openJobs.title}</h1>
         <BackgroundContainer hasEvenSpace>
-          {translations.hr.openJobs.jobs.map((job: any, i: number) => (
-            <Job>
-              <Content>
-                <TitleContainer>
-                  <img src="/images/hr/open-job.png" alt="open job logo" />
+          {translations.hr.openJobs.jobs.length !== 0 ? (
+            translations.hr.openJobs.jobs.map((job: any, index: number) => (
+              <Job>
+                <Content>
                   <TitleContainer>
+                    <img src="/images/hr/open-job.png" alt="open job logo" />
                     <Title>{job.title}</Title>
                   </TitleContainer>
-                </TitleContainer>
-                <p className="with-border">
-                  {translations.hr.openJobs.dutyTitle}
-                </p>
-                <p>{job.content.duty}</p>
-                <p className="with-border">
-                  {translations.hr.openJobs.requirementTitle}
-                </p>
-                {job.content.requirements.map((requirement: any, i: number) => (
-                  <p>• {requirement}</p>
-                ))}
-              </Content>
-              <button>{translations.hr.openJobs.button}</button>
-            </Job>
-          ))}
+                  <p className="with-border">
+                    {translations.hr.openJobs.dutyTitle}
+                  </p>
+                  <p>{job.content.duty}</p>
+                  <p className="with-border">
+                    {translations.hr.openJobs.requirementTitle}
+                  </p>
+                  <ul>
+                    {job.content.requirements.map((requirement: any) => (
+                      <li>{requirement}</li>
+                    ))}
+                  </ul>
+                </Content>
+                <Button
+                  onClick={() =>
+                    openPopUp(job.title)
+                  }
+                >
+                  {translations.hr.openJobs.button}
+                </Button>
+              </Job>
+            ))
+          ) : (
+            <EmptyText>{translations.hr.openJobs.empty}</EmptyText>
+          )}
         </BackgroundContainer>
       </BigContainer>
+      <PopUp isOpen={isPopUpOpen} onClose={closePopUp}>
+        <Form selected={translations.contact.message.types[3].title} job={jobTitle} />
+      </PopUp>
     </PageContainer>
   );
 }
