@@ -29,6 +29,10 @@ const SmallContainer = styled.div<{ isFooter?: boolean }>`
   display: flex;
   align-items: center;
   margin-top: ${({ isFooter }) => isFooter && "10px"};
+
+  &:first-child {
+    margin-right: 50px;
+  }
 `;
 
 const IconContainer = styled.div<{ isFooter?: boolean }>`

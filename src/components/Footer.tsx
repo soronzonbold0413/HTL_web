@@ -33,31 +33,29 @@ function Footer() {
           <pre>{translations.location}</pre>
         </p>
         <RowContainer>
-          <FooterSection>
-            <SmallContainer isFooter>
-              <IconContainer isFooter>
-                <img src="/images/contact/phone.png" alt="yt" />
-              </IconContainer>
-              <p>+976 77118880</p>
-            </SmallContainer>
-            <SmallContainer>
-              <IconContainer isFooter>
-                <img src="/images/contact/mail.png" alt="yt" />
-              </IconContainer>
-              <p>contact@htl.mn</p>
-            </SmallContainer>
-          </FooterSection>
-          <RowContainer>
-            <Link to="https://www.facebook.com/HiTechLabLLC" target="blank">
-              <img src="/images/logos/facebook.png" alt="fb" />
-            </Link>
-            <Link to="https://www.instagram.com" target="blank">
-              <img src="/images/logos/instagram.png" alt="ig" />
-            </Link>
-            <Link to="https://www.youtube.com/@HTLLLC" target="blank">
-              <img src="/images/logos/youtube.png" alt="yt" />
-            </Link>
-          </RowContainer>
+          <SmallContainer isFooter>
+            <IconContainer isFooter>
+              <img src="/images/contact/phone.png" alt="yt" />
+            </IconContainer>
+            <p>+976 77118880</p>
+          </SmallContainer>
+          <SmallContainer isFooter>
+            <IconContainer isFooter>
+              <img src="/images/contact/mail.png" alt="yt" />
+            </IconContainer>
+            <p>contact@htl.mn</p>
+          </SmallContainer>
+        </RowContainer>
+        <RowContainer>
+          <Link to="https://www.facebook.com/HiTechLabLLC" target="blank">
+            <img src="/images/logos/facebook.png" alt="fb" />
+          </Link>
+          <Link to="https://www.instagram.com" target="blank">
+            <img src="/images/logos/instagram.png" alt="ig" />
+          </Link>
+          <Link to="https://www.youtube.com/@HTLLLC" target="blank">
+            <img src="/images/logos/youtube.png" alt="yt" />
+          </Link>
         </RowContainer>
       </FooterSection>
       <FooterSection>
