@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { PageContainer, Button } from "../styles/main";
 import {
   BigContainer,
@@ -12,11 +13,22 @@ import {
   EmptyText,
 } from "../styles/HR";
 
+import PopUp from "../components/PopUp";
+import Form from "../components/Form";
 import { useLanguage } from "../LanguageContext";
 
 function HR() {
   const { language } = useLanguage();
   const translations = require(`../translations/${language}.json`);
+
+  const [isPopUpOpen, setIsPopUpOpen] = useState(false);
+  const [jobTitle, setJobTitle] = useState("");
+
+  const openPopUp = (title: string) => {
+    setJobTitle(title);
+    setIsPopUpOpen(true);
+  };
+  const closePopUp = () => setIsPopUpOpen(false);
 
   return (
     <PageContainer backgroundImage="/images/hr/background.png">
@@ -41,7 +53,7 @@ function HR() {
         <h1>{translations.hr.openJobs.title}</h1>
         <BackgroundContainer hasEvenSpace>
           {translations.hr.openJobs.jobs.length !== 0 ? (
-            translations.hr.openJobs.jobs.map((job: any, i: number) => (
+            translations.hr.openJobs.jobs.map((job: any, index: number) => (
               <Job>
                 <Content>
                   <TitleContainer>
@@ -56,14 +68,18 @@ function HR() {
                     {translations.hr.openJobs.requirementTitle}
                   </p>
                   <ul>
-                    {job.content.requirements.map(
-                      (requirement: any, i: number) => (
-                        <li>{requirement}</li>
-                      )
-                    )}
+                    {job.content.requirements.map((requirement: any) => (
+                      <li>{requirement}</li>
+                    ))}
                   </ul>
                 </Content>
-                <Button>{translations.hr.openJobs.button}</Button>
+                <Button
+                  onClick={() =>
+                    openPopUp(job.title)
+                  }
+                >
+                  {translations.hr.openJobs.button}
+                </Button>
               </Job>
             ))
           ) : (
@@ -71,6 +87,9 @@ function HR() {
           )}
         </BackgroundContainer>
       </BigContainer>
+      <PopUp isOpen={isPopUpOpen} onClose={closePopUp}>
+        <Form selected={translations.contact.message.types[3].title} job={jobTitle} />
+      </PopUp>
     </PageContainer>
   );
 }

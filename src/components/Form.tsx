@@ -9,22 +9,28 @@ import {
   TextArea,
   JobInputContainer,
 } from "../styles/Contact";
+import { Button } from "../styles/main";
 
 import { useLanguage } from "../LanguageContext";
 
-function Form() {
+interface FormProps {
+  selected?: string;
+  job?: string;
+}
+
+function Form({ selected, job }: FormProps) {
   const { language } = useLanguage();
   const translations = require(`../translations/${language}.json`);
 
   const [selectedValue, setSelectedValue] = useState(
-    translations.contact.message.type
+    selected || translations.contact.message.type
   );
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
     const newTranslations = require(`../translations/${language}.json`);
-    setSelectedValue(newTranslations.contact.message.type);
-  }, [language]);
+    setSelectedValue(selected || newTranslations.contact.message.type);
+  }, [language, selected]);
 
   const handleSelect = (type: string) => {
     setSelectedValue(type);
@@ -63,6 +69,7 @@ function Form() {
             name="Open job"
             placeholder={translations.contact.message.types[3].question}
             type="text"
+            defaultValue={job}
             required
           />
           <p>{translations.contact.message.cv}</p>
@@ -100,35 +107,37 @@ function Form() {
           type="email"
           required
         />
-        <SelectWrapper>
-          <HiddenSelect required>
-            <option value="Not chosen">
-              {translations.contact.message.type}
-            </option>
-            {translations.contact.message.types.map((type: any) => (
-              <option value={type.title}>{type.title}</option>
-            ))}
-          </HiddenSelect>
-          <StyledSelect
-            onClick={() => setIsActive(!isActive)}
-            className={isActive ? "active" : ""}
-          >
-            {selectedValue}
-          </StyledSelect>
-          <OptionsList isVisible={isActive}>
-            {translations.contact.message.types.map((type: any) => (
-              <li
-                key={type.title}
-                className={selectedValue === type.title ? "is-selected" : ""}
-                onClick={() => handleSelect(type.title)}
-              >
-                {type.title}
-              </li>
-            ))}
-          </OptionsList>
-        </SelectWrapper>
+        {!selected && (
+          <SelectWrapper>
+            <HiddenSelect required>
+              <option value="Not chosen">
+                {translations.contact.message.type}
+              </option>
+              {translations.contact.message.types.map((type: any) => (
+                <option value={type.title}>{type.title}</option>
+              ))}
+            </HiddenSelect>
+            <StyledSelect
+              onClick={() => setIsActive(!isActive)}
+              className={isActive ? "active" : ""}
+            >
+              {selectedValue}
+            </StyledSelect>
+            <OptionsList isVisible={isActive}>
+              {translations.contact.message.types.map((type: any) => (
+                <li
+                  key={type.title}
+                  className={selectedValue === type.title ? "is-selected" : ""}
+                  onClick={() => handleSelect(type.title)}
+                >
+                  {type.title}
+                </li>
+              ))}
+            </OptionsList>
+          </SelectWrapper>
+        )}
         {renderSelectedComponent()}
-        <button type="submit">Submit</button>
+        <Button type="submit">Submit</Button>
       </form>
     </MessageContainer>
   );
