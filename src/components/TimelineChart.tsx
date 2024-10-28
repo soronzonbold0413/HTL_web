@@ -22,28 +22,25 @@ const sanitizeId = (text: string) => {
 
 const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
   const svgRef = useRef<SVGSVGElement | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null); // Ref to the container div
-  const [width, setWidth] = useState<number>(0); // State for the width
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [width, setWidth] = useState<number>(0);
 
   useEffect(() => {
-    // Function to update the width dynamically based on container size
     const updateWidth = () => {
       if (containerRef.current) {
-        setWidth(containerRef.current.clientWidth); // Set the width to the container's width
+        setWidth(containerRef.current.clientWidth);
       }
     };
 
     updateWidth();
 
-    // Add a resize event listener to update the chart on window resize
     window.addEventListener("resize", updateWidth);
 
-    // Clean up the event listener on component unmount
     return () => window.removeEventListener("resize", updateWidth);
   }, []);
 
   useEffect(() => {
-    if (width === 0) return; // Avoid rendering the chart if the width is not yet set
+    if (width === 0) return;
 
     const svg = d3.select(svgRef.current);
     const margin = { top: 50, right: 130, bottom: 70, left: 130 };
@@ -52,7 +49,6 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
 
     svg.attr("width", width).attr("height", height);
 
-    // Define the x & y scale
     const x = d3
       .scaleLinear()
       .domain([2010, d3.max(data, (d) => Math.max(d.low, d.high)) ?? 2020])
@@ -64,24 +60,20 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
       .range([height - margin.bottom, margin.top])
       .padding(0.1);
 
-    // Define the x & y axis
     const xAxis = (g: d3.Selection<SVGGElement, unknown, null, undefined>) =>
       g
         .attr("transform", `translate(0,${height - margin.bottom})`)
         .call(d3.axisBottom(x).ticks(10).tickFormat(d3.format("d")))
         .call((g) => g.select(".domain").style("stroke", "white"))
-        // .call((g) => g.selectAll(".tick line").style("stroke", "white"))
-        .call(
-          (g) => g.selectAll(".tick").select("line").remove() // Remove tick lines
-        )
+        .call((g) => g.selectAll(".tick").select("line").remove())
         .call((g) =>
           g
             .selectAll(".tick")
-            .append("circle") // Add circles instead of lines
-            .attr("r", 7) // Set circle radius (adjust as needed)
-            .attr("fill", "#283992") // Fill color (blue)
-            .attr("stroke", "white") // Border color (white)
-            .attr("stroke-width", 2) // Set circle color
+            .append("circle")
+            .attr("r", 7)
+            .attr("fill", "#283992")
+            .attr("stroke", "white")
+            .attr("stroke-width", 2)
             .filter((d, i) => i === 0)
             .remove()
         )
@@ -106,17 +98,15 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
         .attr("transform", `translate(0,${margin.top - 20})`)
         .call(d3.axisTop(x).ticks(10).tickFormat(d3.format("d")))
         .call((g) => g.select(".domain").style("stroke", "white"))
-        .call(
-          (g) => g.selectAll(".tick").select("line").remove() // Remove tick lines
-        )
+        .call((g) => g.selectAll(".tick").select("line").remove())
         .call((g) =>
           g
             .selectAll(".tick")
-            .append("circle") // Add circles instead of lines
-            .attr("r", 7) // Set circle radius (adjust as needed)
-            .attr("fill", "#283992") // Fill color (blue)
-            .attr("stroke", "white") // Border color (white)
-            .attr("stroke-width", 2) // Set circle color
+            .append("circle")
+            .attr("r", 7)
+            .attr("fill", "#283992")
+            .attr("stroke", "white")
+            .attr("stroke-width", 2)
             .filter((d, i) => i === 0)
             .remove()
         )
@@ -127,17 +117,14 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
         .filter((d, i) => i === 0)
         .remove();
 
-    // Clear previous SVG content
     svg.selectAll("*").remove();
 
-    // Append the x & y axis to the SVG
     svg.append("g").call(xAxis);
 
     svg.append("g").call(yAxis);
 
     svg.append("g").call(xAxisTop);
 
-    // Dumbbell lines
     const lineGroup = svg.append("g");
 
     lineGroup
@@ -151,7 +138,6 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
       .attr("stroke", "white")
       .attr("stroke-width", 1);
 
-    // Hover area
     const hoverGroup = svg.append("g");
 
     hoverGroup
@@ -182,7 +168,6 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
         d3.selectAll("text.y-axis-label").style("opacity", 0);
       });
 
-    // Low value circles
     svg
       .append("g")
       .selectAll("circle.low")
@@ -194,7 +179,6 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
       .attr("r", 5)
       .attr("fill", "#EF4839");
 
-    // High value circles and arrows
     svg
       .append("g")
       .selectAll("high-point")
@@ -226,7 +210,6 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
         }
       });
 
-    // Labels of each line
     const labelGroup = svg.append("g");
 
     data.forEach((d: DumbbellData) => {
@@ -238,10 +221,9 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
       var textWidth = text.node()!.getComputedTextLength();
       text.remove();
 
-      const maxTextX = width; // The maximum allowed x-coordinate for the text
+      const maxTextX = width;
       const xPos = textWidth + lowX > maxTextX ? maxTextX - textWidth : lowX;
 
-      // Text label
       labelGroup
         .append("text")
         .attr("id", `label-${sanitizeId(d.metric)}`)
