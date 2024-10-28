@@ -20,7 +20,7 @@ const sanitizeId = (text: string) => {
     .join("_");
 };
 
-const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
+const TimelineChart: React.FC<DumbbellChartProps> = ({ data }) => {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [width, setWidth] = useState<number>(0);
@@ -245,4 +245,4 @@ const DumbbellChart: React.FC<DumbbellChartProps> = ({ data }) => {
   );
 };
 
-export default DumbbellChart;
+export default TimelineChart;

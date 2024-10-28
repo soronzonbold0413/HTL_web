@@ -4,6 +4,10 @@ import {
   IntroContent,
   IntroImage,
   IntroText,
+  Legend,
+  Start,
+  End,
+  Continue,
   StatisticsContainer,
   GenerationContainer,
   ImageContainer,
@@ -16,10 +20,11 @@ import {
   Scroll,
   ScrollInner,
 } from "../styles/About";
+import { BigContainer } from "../styles/HR";
 
 import { useLanguage } from "../LanguageContext";
 
-import DumbbellChart from "../components/TimelineChart";
+import TimelineChart from "../components/TimelineChart";
 
 function About() {
   const { language } = useLanguage();
@@ -118,7 +123,20 @@ function About() {
           </IntroText>
         </IntroContent>
       </Intro>
-      <DumbbellChart data={data} />
+      <BigContainer>
+        <h1>{translations.about.timeline}</h1>
+      </BigContainer>
+      <TimelineChart data={data} />
+      <BigContainer>
+        <Legend>
+          <Start />
+          <p>{translations.about.start}</p>
+          <End />
+          <p>{translations.about.end}</p>
+          <Continue />
+          <p>{translations.about.continue}</p>
+        </Legend>
+      </BigContainer>
       <ContainerWithPadding>
         <StatisticsContainer>
           <img

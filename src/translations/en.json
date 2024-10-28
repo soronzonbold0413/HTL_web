@@ -26,6 +26,10 @@
   },
   "about": {
     "intro": "ЭЙЧ ТИ ЭЛ ХХК нь 2011 онд үүсгэн байгуулагдсан бөгөөд өдгөө хүртэл нийт 20 гаруй барилга угсралт, бүтээн байгуулалт,",
+    "timeline": "TIMELINE",
+    "start": "Work commencement year",
+    "end": "Work completion year",
+    "continue": "Unfinished work",
     "statisticsTitle": "HUMAN RESOURCE STATISTICS AND ADVANTAGES",
     "generation": "Насны ангилал:",
     "gender": {
