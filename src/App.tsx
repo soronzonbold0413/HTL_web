@@ -52,7 +52,11 @@ function App() {
         path="/services/cellular"
         element={
           <Layout>
-            <Cellular serviceName="cellular"/>
+            <Cellular
+              serviceName="cellular"
+              fileUrl="/files/sample1.pdf"
+              background="/images/service/cellular/background.png"
+            />
           </Layout>
         }
       />
@@ -60,7 +64,11 @@ function App() {
         path="/services/construction"
         element={
           <Layout>
-            <Cellular serviceName="construction"/>
+            <Cellular
+              serviceName="construction"
+              fileUrl="/files/sample1.pdf"
+              background="/images/service/construction/background.png"
+            />
           </Layout>
         }
       />
@@ -68,7 +76,11 @@ function App() {
         path="/services/energy"
         element={
           <Layout>
-            <Cellular serviceName="energy" />
+            <Cellular
+              serviceName="energy"
+              fileUrl="/files/sample1.pdf"
+              background="/images/service/energy/background.png"
+            />
           </Layout>
         }
       />
@@ -116,7 +128,11 @@ function App() {
         path="/products/camera"
         element={
           <Layout>
-            <Cellular serviceName="camera" />
+            <Cellular
+              serviceName="camera"
+              fileUrl="/files/sample1.pdf"
+              background="/images/product/camera/background.png"
+            />
           </Layout>
         }
       />

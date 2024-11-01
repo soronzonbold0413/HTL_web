@@ -29,6 +29,19 @@ const Wash = () => {
 
   const product = translations.product.products[2];
 
+  const handleDownload = () => {
+    const fileName = `WashAndGo.pdf`;
+
+    const link = document.createElement("a");
+    link.href = "/files/sample1.pdf";
+    link.download = fileName;
+
+    document.body.appendChild(link);
+    link.click();
+
+    document.body.removeChild(link);
+  };
+
   return (
     <PageContainer backgroundImage="/images/product/wash/background.png">
       <BigContainer>
@@ -82,7 +95,9 @@ const Wash = () => {
           <AvatarTextContainer>
             <p>{product.avatarText}</p>
             <ButtonContainer>
-              <button type="button">{translations.service.infoButton}</button>
+              <button type="button" onClick={handleDownload}>
+                {translations.service.infoButton}
+              </button>
               <button type="button">
                 {translations.service.quotationButton}
               </button>

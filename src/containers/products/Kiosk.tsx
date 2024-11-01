@@ -17,6 +17,19 @@ const Kiosk = () => {
 
   const product = translations.product.products[0];
 
+  const handleDownload = () => {
+    const fileName = `Kiosk.pdf`;
+
+    const link = document.createElement("a");
+    link.href = "/files/sample1.pdf";
+    link.download = fileName;
+
+    document.body.appendChild(link);
+    link.click();
+
+    document.body.removeChild(link);
+  };
+
   return (
     <PageContainer backgroundImage="/images/product/kiosk/background.png">
       <BigContainer>
@@ -39,7 +52,9 @@ const Kiosk = () => {
           <AvatarTextContainer>
             <p>{product.avatarText}</p>
             <ButtonContainer>
-              <button type="button">{translations.service.infoButton}</button>
+              <button type="button" onClick={handleDownload}>
+                {translations.service.infoButton}
+              </button>
               <button type="button">
                 {translations.service.quotationButton}
               </button>
