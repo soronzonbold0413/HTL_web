@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { PageContainer } from "../../styles/main";
 import { BigContainer } from "../../styles/HR";
 import {
@@ -9,6 +10,9 @@ import {
 
 import { InfoContainer, MapContainer, Application } from "../../styles/Product";
 
+import PopUp from "../../components/PopUp";
+import Form from "../../components/Form";
+
 import { useLanguage } from "../../LanguageContext";
 
 const Kiosk = () => {
@@ -16,6 +20,26 @@ const Kiosk = () => {
   const translations = require(`../../translations/${language}.json`);
 
   const product = translations.product.products[0];
+
+  const handleDownload = () => {
+    const fileName = `Kiosk.pdf`;
+
+    const link = document.createElement("a");
+    link.href = "/files/sample1.pdf";
+    link.download = fileName;
+
+    document.body.appendChild(link);
+    link.click();
+
+    document.body.removeChild(link);
+  };
+
+  const [isPopUpOpen, setIsPopUpOpen] = useState(false);
+
+  const openPopUp = () => {
+    setIsPopUpOpen(true);
+  };
+  const closePopUp = () => setIsPopUpOpen(false);
 
   return (
     <PageContainer backgroundImage="/images/product/kiosk/background.png">
@@ -39,14 +63,22 @@ const Kiosk = () => {
           <AvatarTextContainer>
             <p>{product.avatarText}</p>
             <ButtonContainer>
-              <button type="button">{translations.service.infoButton}</button>
-              <button type="button">
+              <button type="button" onClick={handleDownload}>
+                {translations.service.infoButton}
+              </button>
+              <button type="button" onClick={() => openPopUp()}>
                 {translations.service.quotationButton}
               </button>
             </ButtonContainer>
           </AvatarTextContainer>
         </AvatarContainer>
       </BigContainer>
+      <PopUp isOpen={isPopUpOpen} onClose={closePopUp}>
+        <Form
+          selected={translations.contact.message.types[3].title}
+          service={product.title}
+        />
+      </PopUp>
     </PageContainer>
   );
 };

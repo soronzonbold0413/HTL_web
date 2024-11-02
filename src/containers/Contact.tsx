@@ -1,4 +1,4 @@
-import { PageContainer } from "../styles/main";
+import { PageContainer, RowContainer } from "../styles/main";
 import { BigContainer } from "../styles/HR";
 import {
   ContactContainer,
@@ -31,18 +31,20 @@ function Contact() {
               />
             </MapContainer>
             <p>{translations.location}</p>
-            <SmallContainer>
-              <IconContainer>
-                <img src="/images/contact/phone.png" alt="yt" />
-              </IconContainer>
-              <p>+976 77118880</p>
-            </SmallContainer>
-            <SmallContainer>
-              <IconContainer>
-                <img src="/images/contact/mail.png" alt="yt" />
-              </IconContainer>
-              <p>contact@htl.mn</p>
-            </SmallContainer>
+            <RowContainer>
+              <SmallContainer>
+                <IconContainer>
+                  <img src="/images/contact/phone.png" alt="yt" />
+                </IconContainer>
+                <p>+976 77118880</p>
+              </SmallContainer>
+              <SmallContainer>
+                <IconContainer>
+                  <img src="/images/contact/mail.png" alt="yt" />
+                </IconContainer>
+                <p>contact@htl.mn</p>
+              </SmallContainer>
+            </RowContainer>
           </InfoContainer>
           <Form />
         </ContactContainer>

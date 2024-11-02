@@ -16,9 +16,10 @@ import { useLanguage } from "../LanguageContext";
 interface FormProps {
   selected?: string;
   job?: string;
+  service?: string;
 }
 
-function Form({ selected, job }: FormProps) {
+function Form({ selected, job, service }: FormProps) {
   const { language } = useLanguage();
   const translations = require(`../translations/${language}.json`);
 
@@ -65,14 +66,30 @@ function Form({ selected, job }: FormProps) {
     } else if (selectedValue === translations.contact.message.types[3].title) {
       return (
         <JobInputContainer>
+          <TextArea
+            name="Quotation"
+            placeholder={translations.contact.message.types[3].question}
+            defaultValue={service}
+            required
+          />
+          <TextArea
+            name="Quotation detail"
+            placeholder={translations.contact.message.types[3].more}
+            required
+          />
+        </JobInputContainer>
+      );
+    } else if (selectedValue === translations.contact.message.types[4].title) {
+      return (
+        <JobInputContainer>
           <Input
             name="Open job"
-            placeholder={translations.contact.message.types[3].question}
+            placeholder={translations.contact.message.types[4].question}
             type="text"
             defaultValue={job}
             required
           />
-          <p>{translations.contact.message.cv}</p>
+          <p>{translations.contact.message.types[4].cv}</p>
           <Input name="attachment" type="file" accept="image/*,.pdf" required />
         </JobInputContainer>
       );

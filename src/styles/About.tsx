@@ -58,6 +58,37 @@ const IntroText = styled.div`
   }
 `;
 
+const Legend = styled.div`
+  margin-bottom: 50px;
+  padding-left: 50px;
+  display: flex;
+  align-items: center;
+  border: 0.5px solid #fff;
+  border-radius: 20px;
+
+  > p {
+    margin-right: 50px;
+  }
+`;
+
+const Start = styled.div`
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ef4839;
+  margin: 0 10px;
+`;
+
+const End = styled(Start)`
+  background-color: #57c9dc;
+`;
+
+const Continue = styled(Start)`
+  border-radius: 0;
+  background-color: #57c9dc;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+`;
+
 const TimelineContainer = styled.div`
   height: auto;
   width: 100%;
@@ -281,6 +312,10 @@ export {
   IntroContent,
   IntroImage,
   IntroText,
+  Legend,
+  Start,
+  End,
+  Continue,
   TimelineContainer,
   StatisticsContainer,
   GenerationContainer,

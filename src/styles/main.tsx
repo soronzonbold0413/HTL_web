@@ -199,10 +199,10 @@ const FooterSection = styled.div`
   color: #000;
   display: flex;
   flex-direction: column;
+  align-items: center;
 
   > p {
     margin: 20px 0 0 0;
-    // font-style: lato";
 
     &#location {
       margin: 0;
@@ -237,11 +237,10 @@ const RowContainer = styled.div`
   height: auto;
   width: auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
 
   > a > img {
-    margin: 0 10px;
+    margin: 20px 20px 10px 0;
     height: 35px;
   }
 `;
