@@ -334,11 +334,16 @@
           "question": "Please write your complaint."
         },
         {
+          "title": "Quotation",
+          "question": "Please write the service / product for which you would like to receive a quote.",
+          "more": "Write a detailed description."
+        },
+        {
           "title": "Open job",
-          "question": "Please write the job you are interested in."
+          "question": "Please write the job you are interested in.",
+          "cv": "Upload your CV:"
         }
-      ],
-      "cv": "Upload your CV:"
+      ]
     }
   }
 }

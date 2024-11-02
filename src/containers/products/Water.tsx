@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { PageContainer } from "../../styles/main";
 import { BigContainer } from "../../styles/HR";
 import {
@@ -12,6 +13,9 @@ import {
   Advantage,
   Text,
 } from "../../styles/Product";
+
+import PopUp from "../../components/PopUp";
+import Form from "../../components/Form";
 
 import { useLanguage } from "../../LanguageContext";
 
@@ -33,6 +37,13 @@ const Water = () => {
 
     document.body.removeChild(link);
   };
+
+  const [isPopUpOpen, setIsPopUpOpen] = useState(false);
+
+  const openPopUp = () => {
+    setIsPopUpOpen(true);
+  };
+  const closePopUp = () => setIsPopUpOpen(false);
 
   return (
     <PageContainer backgroundImage="/images/product/water/background.png">
@@ -61,13 +72,19 @@ const Water = () => {
               <button type="button" onClick={handleDownload}>
                 {translations.service.infoButton}
               </button>
-              <button type="button">
+              <button type="button" onClick={() => openPopUp()}>
                 {translations.service.quotationButton}
               </button>
             </ButtonContainer>
           </AvatarTextContainer>
         </AvatarContainer>
       </BigContainer>
+      <PopUp isOpen={isPopUpOpen} onClose={closePopUp}>
+        <Form
+          selected={translations.contact.message.types[3].title}
+          service={product.title}
+        />
+      </PopUp>
     </PageContainer>
   );
 };
