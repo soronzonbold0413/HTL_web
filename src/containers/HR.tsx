@@ -88,7 +88,7 @@ function HR() {
         </BackgroundContainer>
       </BigContainer>
       <PopUp isOpen={isPopUpOpen} onClose={closePopUp}>
-        <Form selected={translations.contact.message.types[3].title} job={jobTitle} />
+        <Form selected={translations.contact.message.types[4].title} job={jobTitle} />
       </PopUp>
     </PageContainer>
   );

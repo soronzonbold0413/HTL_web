@@ -132,7 +132,8 @@ const Job = styled.div`
   > ${Content} p.with-border {
     border-bottom: 1px solid #00189f;
     margin: 10px 0;
-    line-height: 30px;
+    padding: 10px 0;
+    text-align: left;
   }
 `;
 

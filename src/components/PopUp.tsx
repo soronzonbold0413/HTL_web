@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import {Overlay, Pop, CloseButton} from "../styles/main";
 
 interface PopUpProps {
   isOpen: boolean;
@@ -36,14 +37,14 @@ const PopUp: React.FC<PopUpProps> = ({ isOpen, onClose, children }) => {
   if (!isOpen) return null;
 
   return (
-    <div style={styles.overlay}>
-      <div style={styles.popup} ref={popupRef}>
-        <button style={styles.closeButton} onClick={onClose}>
+    <Overlay>
+      <Pop ref={popupRef}>
+        <CloseButton onClick={onClose}>
           X
-        </button>
+        </CloseButton>
         {children}
-      </div>
-    </div>
+      </Pop>
+    </Overlay>
   );
 };
 

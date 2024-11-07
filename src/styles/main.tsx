@@ -33,7 +33,7 @@ const NavBigContainer = styled.div<{ showBackground?: boolean }>`
   top: 0;
   left: 0;
   transition: height 0.4s ease, opacity 0.3s ease;
-  z-index: 2;
+  z-index: 9999;
 `;
 
 const NavBackground = styled.img`
@@ -199,7 +199,6 @@ const FooterSection = styled.div`
   color: #000;
   display: flex;
   flex-direction: column;
-  align-items: center;
 
   > p {
     margin: 20px 0 0 0;
@@ -299,6 +298,50 @@ const Button = styled.button<{ margin?: string }>`
   }
 `;
 
+// PopUp
+
+const Overlay = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+`;
+
+const Pop = styled.div`
+  background-image: linear-gradient(
+    to right bottom,
+    #012087,
+    #012087,
+    #42288f,
+    #6f2c9e,
+    #9c2eab,
+    #bf2eac
+  );
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 500px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+`;
+
+const CloseButton = styled.button`
+  position: absolute;
+  color: #fff;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+`;
+
 export {
   LayoutContainer,
   NavBigContainer,
@@ -318,4 +361,7 @@ export {
   PageContainer,
   ContainerWithPadding,
   Button,
+  Overlay,
+  Pop,
+  CloseButton,
 };

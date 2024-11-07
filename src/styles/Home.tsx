@@ -1,16 +1,14 @@
 import styled, { css } from "styled-components";
+import { media } from "./utils";
 
 const Intro = styled.div`
   width: 100%;
-  height: calc(100vh - 100px);
-  margin: 0;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  margin-top: 80px;
 `;
 
 const IntroContent = styled.div`
-  width: auto;
+  width: calc(60% - 50px);
   height: 350px;
   margin-left: 50px;
   display: flex;
@@ -31,7 +29,8 @@ const IntroContent = styled.div`
 
 const IntroShape = styled.img`
   height: auto;
-  max-width: 40%;
+  width: 40%;
+  object-fit: contain;
 `;
 
 const IntroText = styled.div`
@@ -124,6 +123,7 @@ const SlideContent = styled.div`
 
 const Image = styled.img<{ isSlide?: boolean }>`
   width: ${({ isSlide }) => (isSlide ? "380" : "550")}px;
+  object-fit: cover;
   margin-right: 100px;
   border-radius: 20px;
   box-shadow: rgba(0, 0, 0, 0.16) 0px 5px 10px, rgba(0, 0, 0, 0.23) 0px 5px 10px;
@@ -138,13 +138,16 @@ const SlideText = styled.div`
   > div pre {
     text-wrap: wrap;
     font-size: 17px;
-    text-align: justify;
 
     &:first-child {
       font-size: 27px;
       margin: 0;
       padding-bottom: 10px;
       border-bottom: 1px solid #000;
+    }
+
+    &:last-child {
+      text-align: justify;
     }
   }
 `;

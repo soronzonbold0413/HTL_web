@@ -50,24 +50,21 @@ const Application = styled.img`
 
 const WaterDesc = styled.div`
   position: relative;
-  width: calc(100% - 400px);
-  height: 500px;
-  margin: 0 200px 200px 200px;
+  width: calc(100% - 200px);
+  margin-bottom: 200px;
   display: flex;
-  justify-content: end;
 
   > p {
-    width: 700px;
     font-size: 25px;
     text-align: justify;
     margin-top: 50px;
   }
 
   > img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
+    width: 50%;
+    height: auto;
+    object-fit: contain;
+    margin-right: -100px;
   }
 `;
 
@@ -99,7 +96,8 @@ const Advantage = styled.div<{ background?: string }>`
   height: 400px;
   background-image: url(${({ background }) => background});
   background-repeat: no-repeat;
-  background-size: 100%;
+  background-size: auto;
+
   display: flex;
   justify-content: end;
 
