@@ -21,7 +21,7 @@ import { useLanguage } from "../LanguageContext";
 
 function Home() {
   const { language } = useLanguage();
-  const translations = require(`../translations/${language}.json`);
+  const translations = require(`../../translations/${language}.json`);
 
   const [currentSlide, setCurrentSlide] = useState(0);
 

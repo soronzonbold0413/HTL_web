@@ -8,7 +8,7 @@ import { useLanguage } from "../LanguageContext";
 
 function Services() {
   const { language } = useLanguage();
-  const translations = require(`../translations/${language}.json`);
+  const translations = require(`../../translations/${language}.json`);
 
   return (
     <PageContainer backgroundImage="/images/service/background.png">

@@ -84,6 +84,10 @@ const Input = styled.input`
   &::placeholder {
     color: #fff;
   }
+
+  &:focus-visible {
+    outline: none;
+  }
 `;
 
 //Select

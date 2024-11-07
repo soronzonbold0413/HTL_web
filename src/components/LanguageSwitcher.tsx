@@ -21,7 +21,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
     setLanguage(checked ? "en" : "mn");
   };
 
-  const translations = require(`../translations/${language}.json`);
+  const translations = require(`../../translations/${language}.json`);
   //   const showBackground = this.props.showBackground;
 
   return (
