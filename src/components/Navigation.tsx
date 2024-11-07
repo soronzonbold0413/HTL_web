@@ -17,7 +17,7 @@ function Navigation() {
   const [showBackground, setShowBackground] = useState(false);
   const { language } = useLanguage();
 
-  const translations = require(`../translations/${language}.json`);
+  const translations = require(`../../translations/${language}.json`);
 
   useEffect(() => {
     const handleScroll = () => {

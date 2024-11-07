@@ -21,7 +21,7 @@ import { useLanguage } from "../../LanguageContext";
 
 const Water = () => {
   const { language } = useLanguage();
-  const translations = require(`../../translations/${language}.json`);
+  const translations = require(`../../../translations/${language}.json`);
 
   const product = translations.product.products[1];
 

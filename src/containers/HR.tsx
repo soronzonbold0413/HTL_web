@@ -19,7 +19,7 @@ import { useLanguage } from "../LanguageContext";
 
 function HR() {
   const { language } = useLanguage();
-  const translations = require(`../translations/${language}.json`);
+  const translations = require(`../../translations/${language}.json`);
 
   const [isPopUpOpen, setIsPopUpOpen] = useState(false);
   const [jobTitle, setJobTitle] = useState("");

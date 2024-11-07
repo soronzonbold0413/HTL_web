@@ -21,7 +21,7 @@ interface FormProps {
 
 function Form({ selected, job, service }: FormProps) {
   const { language } = useLanguage();
-  const translations = require(`../translations/${language}.json`);
+  const translations = require(`../../translations/${language}.json`);
 
   const [selectedValue, setSelectedValue] = useState(
     selected || translations.contact.message.type
@@ -29,7 +29,7 @@ function Form({ selected, job, service }: FormProps) {
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
-    const newTranslations = require(`../translations/${language}.json`);
+    const newTranslations = require(`../../translations/${language}.json`);
     setSelectedValue(selected || newTranslations.contact.message.type);
   }, [language, selected]);
 

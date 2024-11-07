@@ -13,7 +13,7 @@ import { SmallContainer, IconContainer } from "../styles/Contact";
 function Footer() {
   const { language } = useLanguage();
 
-  const translations = require(`../translations/${language}.json`);
+  const translations = require(`../../translations/${language}.json`);
 
   return (
     <FooterContainer>
