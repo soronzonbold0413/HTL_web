@@ -50,7 +50,7 @@ const NavContent = styled.div<{ showBackground?: boolean }>`
   width: 100%;
   height: 100%;
   display: flex;
-  background: rgb(255, 255, 255, 0.3);
+  background: rgb(255, 255, 255, 0.4);
   transition: height 0.4s ease, opacity 0.3s ease;
 
   clip-path: url(#clipPath);
