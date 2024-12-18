@@ -206,7 +206,7 @@ const GenderContainer = styled.div<{ backgroundImage?: string }>`
     width: 100%;
     height: 100%;
     background-image: url(${({ backgroundImage }) => backgroundImage});
-    background-size: auto 100%;
+    background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
     opacity: 0.7;

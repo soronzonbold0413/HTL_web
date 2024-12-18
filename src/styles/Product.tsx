@@ -96,7 +96,7 @@ const Advantage = styled.div<{ background?: string }>`
   height: 400px;
   background-image: url(${({ background }) => background});
   background-repeat: no-repeat;
-  background-size: auto;
+  background-size: 100%;
 
   display: flex;
   justify-content: end;
