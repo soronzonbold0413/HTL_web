@@ -119,6 +119,12 @@ function Form({ selected, job, service }: FormProps) {
           required
         />
         <Input
+          name="phone"
+          placeholder={translations.contact.message.phone}
+          type="tel"
+          required
+        />
+        <Input
           name="email"
           placeholder={translations.contact.message.mail}
           type="email"

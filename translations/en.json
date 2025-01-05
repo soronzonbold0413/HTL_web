@@ -318,6 +318,7 @@
       "title": "SEND MESSAGE",
       "autoResponse": "HTL LLC has received your request. We will reply soon. Thank you.",
       "name": "Name",
+      "phone": "Phone number",
       "mail": "Email address",
       "type": "Choose the type",
       "types": [
