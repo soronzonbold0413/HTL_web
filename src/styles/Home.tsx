@@ -3,8 +3,11 @@ import { media } from "./utils";
 
 const Intro = styled.div`
   width: 100%;
+  height: calc(100vh - 100px);
+  margin: 0;
   display: flex;
-  margin-top: 80px;
+  justify-content: space-between;
+  align-items: center;
 `;
 
 const IntroContent = styled.div`
@@ -43,6 +46,7 @@ const IntroText = styled.div`
 
   > pre {
     margin: 0;
+    letter-spacing: 0.1em;
   }
 
   &:first-child {
