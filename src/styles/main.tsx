@@ -271,7 +271,7 @@ const PageContainer = styled.div<{ backgroundImage?: string }>`
 const ContainerWithPadding = styled.div`\
   max-width: 100%;
   height: auto;
-  padding: 130px;
+  padding: 50px 130px;
 `;
 
 //Button

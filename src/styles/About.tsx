@@ -128,7 +128,7 @@ const GenerationContainer = styled.div`
   align-items: center;
   justify-content: center;
   font-size: 25px;
-  margin-top: 100px;
+  margin-top: 50px;
 
   > pre {
     margin-left: 50px;
@@ -141,8 +141,8 @@ const ImageContainer = styled.div<{
   backgroundImage?: string;
 }>`
   position: relative;
-  height: 250px;
-  width: 250px;
+  height: 200px;
+  width: 200px;
   margin: ${({ noMargin }) => (noMargin ? 0 : "0 50")}px;
   display: flex;
   justify-content: ${({ isCentered }) => (isCentered ? "center" : "end")};
@@ -163,7 +163,7 @@ const ImageContainer = styled.div<{
   }
 
   > img {
-    height: 150px;
+    height: 130px;
     z-index: 2;
     opacity: 1;
   }
@@ -232,7 +232,7 @@ const BonusContainer = styled.div`
   width: 100%;
   height: auto;
   display: flex;
-  margin: 100px 0;
+  margin: 50px 0;
   justify-content: space-evenly;
   flex-wrap: wrap;
 `;

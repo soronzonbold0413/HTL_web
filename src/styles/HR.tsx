@@ -114,7 +114,6 @@ const Job = styled.div`
   margin-bottom: 100px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: space-between;
   background-color: #f8f8ff;
   clip-path: polygon(
