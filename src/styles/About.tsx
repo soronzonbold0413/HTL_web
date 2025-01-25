@@ -299,12 +299,13 @@ const ScrollInner = styled.ul`
   margin: 0;
   padding-inline: 0;
   list-style: none;
+`;
 
-  > img {
-    height: 100px;
-    width: auto;
-    margin: 20px 100px;
-  }
+const PartnerImage = styled.img<{ isLong?: boolean }>`
+  width: ${({ isLong }) => (isLong ? "150" : "100")}px;
+  height: auto;
+  object-fit: contain;
+  margin: 20px 100px;
 `;
 
 export {
@@ -328,4 +329,5 @@ export {
   PartnerContainer,
   Scroll,
   ScrollInner,
+  PartnerImage,
 };

@@ -19,6 +19,7 @@ import {
   PartnerContainer,
   Scroll,
   ScrollInner,
+  PartnerImage,
 } from "../styles/About";
 import { BigContainer } from "../styles/HR";
 
@@ -29,6 +30,10 @@ import TimelineChart from "../components/TimelineChart";
 function About() {
   const { language } = useLanguage();
   const translations = require(`../../translations/${language}.json`);
+  const partnerImages = 17;
+  const imagePath = "/images/about/partners/";
+  const imageBaseName = "partner-logo";
+  const imageExtension = ".png";
 
   const data = [
     {
@@ -215,17 +220,34 @@ function About() {
         <h1>{translations.about.partner}</h1>
         <Scroll className="scroller">
           <ScrollInner className="scroller__inner">
-            <img src="/images/about/partner-logo1.png" alt="partner1" />
-            <img src="/images/about/partner-logo2.png" alt="partner2" />
-            <img src="/images/about/partner-logo3.png" alt="partner3" />
-            <img src="/images/about/partner-logo4.png" alt="partner4" />
-            <img src="/images/about/partner-logo5.png" alt="partner5" />
+            {Array.from({ length: partnerImages }, (_, index) => {
+              const imageNumber = index + 1;
+              const imageName = `${imageBaseName}${imageNumber}${imageExtension}`;
+              const isLong = [1, 2, 3, 4, 5, 9, 10, 16].includes(imageNumber);
+              return (
+                <PartnerImage
+                  key={imageNumber}
+                  isLong={isLong}
+                  src={`${imagePath}${imageName}`}
+                  alt={`partner${imageNumber}`}
+                />
+              );
+            })}
 
-            <img src="/images/about/partner-logo1.png" alt="partner1" />
-            <img src="/images/about/partner-logo2.png" alt="partner2" />
-            <img src="/images/about/partner-logo3.png" alt="partner3" />
-            <img src="/images/about/partner-logo4.png" alt="partner4" />
-            <img src="/images/about/partner-logo5.png" alt="partner5" />
+            {Array.from({ length: partnerImages }, (_, index) => {
+              const imageNumber = index + 1; // Start from 1
+              const imageName = `${imageBaseName}${imageNumber}${imageExtension}`;
+              const isLong = [1, 2, 3, 4, 5, 9, 10, 16].includes(imageNumber);
+
+              return (
+                <PartnerImage
+                  key={imageNumber}
+                  isLong={isLong}
+                  src={`${imagePath}${imageName}`}
+                  alt={`partner${imageNumber}`}
+                />
+              );
+            })}
           </ScrollInner>
         </Scroll>
       </PartnerContainer>
