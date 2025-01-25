@@ -233,7 +233,7 @@ function About() {
             })}
 
             {Array.from({ length: partnerImages }, (_, index) => {
-              const imageNumber = index + 1; // Start from 1
+              const imageNumber = index + 1;
               const imageName = `${imageBaseName}${imageNumber}${imageExtension}`;
 
               return (
