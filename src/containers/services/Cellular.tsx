@@ -18,13 +18,15 @@ import { useLanguage } from "../../LanguageContext";
 
 interface CellularProps {
   serviceName: string;
-  fileUrl: string;
+  fileUrlMon: string;
+  fileUrlEng: string;
   background: string;
 }
 
 const Cellular: React.FC<CellularProps> = ({
   serviceName,
-  fileUrl,
+  fileUrlMon,
+  fileUrlEng,
   background,
 }) => {
   const { language } = useLanguage();
@@ -50,7 +52,7 @@ const Cellular: React.FC<CellularProps> = ({
     const fileName = `${serviceName}.pdf`;
 
     const link = document.createElement("a");
-    link.href = fileUrl;
+    link.href = translations.language === "MN" ? fileUrlMon : fileUrlEng;
     link.download = fileName;
 
     document.body.appendChild(link);

@@ -54,7 +54,8 @@ function App() {
           <Layout>
             <Cellular
               serviceName="cellular"
-              fileUrl="/files/sample1.pdf"
+              fileUrlMon="/files/introduction-mon.pdf"
+              fileUrlEng="/files/introduction-eng.pdf"
               background="/images/service/cellular/background.png"
             />
           </Layout>
@@ -66,7 +67,8 @@ function App() {
           <Layout>
             <Cellular
               serviceName="construction"
-              fileUrl="/files/sample1.pdf"
+              fileUrlMon="/files/introduction-mon.pdf"
+              fileUrlEng="/files/introduction-eng.pdf"
               background="/images/service/construction/background.png"
             />
           </Layout>
@@ -78,7 +80,8 @@ function App() {
           <Layout>
             <Cellular
               serviceName="energy"
-              fileUrl="/files/sample1.pdf"
+              fileUrlMon="/files/introduction-mon.pdf"
+              fileUrlEng="/files/introduction-eng.pdf"
               background="/images/service/energy/background.png"
             />
           </Layout>
@@ -130,7 +133,8 @@ function App() {
           <Layout>
             <Cellular
               serviceName="camera"
-              fileUrl="/files/sample1.pdf"
+              fileUrlMon="/files/introduction-mon.pdf"
+              fileUrlEng="/files/introduction-eng.pdf"
               background="/images/product/camera/background.png"
             />
           </Layout>
