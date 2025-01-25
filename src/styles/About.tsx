@@ -301,9 +301,9 @@ const ScrollInner = styled.ul`
   list-style: none;
 `;
 
-const PartnerImage = styled.img<{ isLong?: boolean }>`
-  width: ${({ isLong }) => (isLong ? "150" : "100")}px;
-  height: auto;
+const PartnerImage = styled.img`
+  height: 100px;
+  max-width: 150px;
   object-fit: contain;
   margin: 20px 100px;
 `;

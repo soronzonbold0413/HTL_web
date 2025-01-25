@@ -223,11 +223,9 @@ function About() {
             {Array.from({ length: partnerImages }, (_, index) => {
               const imageNumber = index + 1;
               const imageName = `${imageBaseName}${imageNumber}${imageExtension}`;
-              const isLong = [1, 2, 3, 4, 5, 9, 10, 16].includes(imageNumber);
               return (
                 <PartnerImage
                   key={imageNumber}
-                  isLong={isLong}
                   src={`${imagePath}${imageName}`}
                   alt={`partner${imageNumber}`}
                 />
@@ -237,12 +235,10 @@ function About() {
             {Array.from({ length: partnerImages }, (_, index) => {
               const imageNumber = index + 1; // Start from 1
               const imageName = `${imageBaseName}${imageNumber}${imageExtension}`;
-              const isLong = [1, 2, 3, 4, 5, 9, 10, 16].includes(imageNumber);
 
               return (
                 <PartnerImage
                   key={imageNumber}
-                  isLong={isLong}
                   src={`${imagePath}${imageName}`}
                   alt={`partner${imageNumber}`}
                 />
