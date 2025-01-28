@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import { useLanguage } from "../LanguageContext";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -11,11 +11,43 @@ import {
   NavLeft,
   NavRight,
   NavList,
+  MobileMenuIcon,
+  MobileMenuContainer,
+  MobileNavLink,
 } from "../styles/main";
 
 function Navigation() {
   const [showBackground, setShowBackground] = useState(false);
   const { language } = useLanguage();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null); // Ref for the menu
+
+  const toggleMenu = () => {
+    setMenuOpen((prev) => !prev);
+  };
+
+  const handleClickOutside = (event: MouseEvent) => {
+    // Close the menu if the click is outside of the menu
+    if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+      setMenuOpen(false);
+    }
+  };
+
+  const handleNavItemClick = () => {
+    setMenuOpen(false);
+  };
+
+  useEffect(() => {
+    if (menuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    } else {
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside); // Cleanup
+    };
+  }, [menuOpen]);
 
   const translations = require(`../../translations/${language}.json`);
 
@@ -75,7 +107,64 @@ function Navigation() {
             showBackground={showBackground}
             src="https://i.ibb.co/18qXQKb/color-logo.png"
             alt="HTL logo"
+            noMargin
           ></NavLogo>
+          {/* Mobile menu */}
+          <MobileMenuIcon
+            showBackground={showBackground}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            src="/images/more.png"
+          />
+          <MobileMenuContainer isOpen={menuOpen} ref={menuRef}>
+            <MobileNavLink
+              showBackground={showBackground}
+              to="/"
+              className={({ isActive }) => (isActive ? "active" : "")}
+              onClick={handleNavItemClick}
+            >
+              {translations.menu.home}
+            </MobileNavLink>
+            <MobileNavLink
+              showBackground={showBackground}
+              to="/about"
+              className={({ isActive }) => (isActive ? "active" : "")}
+              onClick={handleNavItemClick}
+            >
+              {translations.menu.about}
+            </MobileNavLink>
+            <MobileNavLink
+              showBackground={showBackground}
+              to="/hr"
+              className={({ isActive }) => (isActive ? "active" : "")}
+              onClick={handleNavItemClick}
+            >
+              {translations.menu.hr}
+            </MobileNavLink>
+            <MobileNavLink
+              showBackground={showBackground}
+              to="/services"
+              className={({ isActive }) => (isActive ? "active" : "")}
+              onClick={handleNavItemClick}
+            >
+              {translations.menu.service}
+            </MobileNavLink>
+            <MobileNavLink
+              showBackground={showBackground}
+              to="/products"
+              className={({ isActive }) => (isActive ? "active" : "")}
+              onClick={handleNavItemClick}
+            >
+              {translations.menu.product}
+            </MobileNavLink>
+            <MobileNavLink
+              showBackground={showBackground}
+              to="/contact"
+              className={({ isActive }) => (isActive ? "active" : "")}
+              onClick={handleNavItemClick}
+            >
+              {translations.menu.contact}
+            </MobileNavLink>
+          </MobileMenuContainer>
           <NavRight>
             <StyledNavLink
               showBackground={showBackground}

@@ -1,5 +1,6 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 import { NavLink as RouterNavLink } from "react-router-dom";
+import { media } from "./utils";
 
 // Layout
 
@@ -55,6 +56,11 @@ const NavContent = styled.div<{ showBackground?: boolean }>`
 
   clip-path: url(#clipPath);
   backdrop-filter: blur(10px);
+
+  ${media.tablet`
+    clip-path: none;
+    border-radius: 30px;
+  `}
 `;
 
 const NavList = styled.div`
@@ -63,6 +69,7 @@ const NavList = styled.div`
   display: flex;
   align-items: center;
   padding: 0 40px;
+  justify-content: space-between;
 `;
 
 const StyledNavLink = styled(RouterNavLink)<{ showBackground?: boolean }>`
@@ -114,6 +121,10 @@ const NavLeft = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-around;
+
+  ${media.tablet`
+    display: none;
+  `}
 `;
 
 const NavRight = styled.div`
@@ -123,7 +134,70 @@ const NavRight = styled.div`
   justify-content: flex-end;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
+
+  ${media.tablet`
+    display: none;
+  `}
+`;
+
+const MobileMenuIcon = styled.img<{ showBackground?: boolean }>`
+  height: ${({ showBackground }) => (showBackground ? "35px" : "45px")};
+  width: auto;
+  display: none;
+  cursor: pointer;
+  transition: height 0.4s ease, opacity 0.3s ease;
+  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+
+  ${media.tablet`
+    display: block;
+  `}
+`;
+
+const slideIn = keyframes`
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+`;
+
+const slideOut = keyframes`
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+`;
+
+const MobileMenuContainer = styled.div<{ isOpen: boolean }>`
+  position: fixed;
+  top: -10px;
+  right: -10px;
+  height: 100vh;
+  width: 30%;
+  padding-top: 100px;
+  background-color: #262262;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  transform: ${({ isOpen }) => (isOpen ? "translateX(0)" : "translateX(100%)")};
+  animation: ${({ isOpen }) => (isOpen ? slideIn : slideOut)} 0.3s forwards;
+  z-index: 999;
+  display: none;
+
+  ${media.tablet`
+    display: block;
+  `}
+`;
+
+const MobileNavLink = styled(StyledNavLink)`
+  height: auto;
+  margin-bottom: 30px;
 `;
 
 // Language toggle switch
@@ -352,6 +426,9 @@ export {
   NavLogo,
   NavLeft,
   NavRight,
+  MobileMenuIcon,
+  MobileMenuContainer,
+  MobileNavLink,
   Label,
   Switch,
   Input,
