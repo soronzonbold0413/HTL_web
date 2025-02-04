@@ -1,4 +1,5 @@
 import styled, { keyframes } from "styled-components";
+import { media } from "./utils";
 
 const Intro = styled.div`
   width: 100%;
@@ -14,6 +15,11 @@ const Intro = styled.div`
     margin: 50px;
     text-transform: uppercase;
   }
+
+  ${media.tablet`
+    height: auto;
+    margin-bottom: 100px;
+  `}
 `;
 
 const IntroContent = styled.div`
@@ -22,6 +28,10 @@ const IntroContent = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+
+  ${media.tablet`
+    flex-direction: column;
+  `}
 `;
 
 const IntroImage = styled.img`
@@ -40,11 +50,18 @@ const IntroText = styled.div`
   font-size: 23px;
   position: relative;
 
+  ${media.tablet`
+    width: auto;
+    padding: 50px 100px 0 100px;
+  `}
+
   > pre {
     margin: 0;
     text-wrap: wrap;
     text-align: center;
     margin-bottom: 40px;
+    text-align: justify;
+    text-align-last: center;
   }
 
   &:before {

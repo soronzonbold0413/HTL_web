@@ -25,6 +25,9 @@ import { BigContainer } from "../styles/HR";
 
 import { useLanguage } from "../LanguageContext";
 
+import { useMediaQuery } from "../useMediaQuery";
+import { breakpoints } from "../styles/utils";
+
 import TimelineChart from "../components/TimelineChart";
 
 function About() {
@@ -34,6 +37,7 @@ function About() {
   const imagePath = "/images/about/partners/";
   const imageBaseName = "partner-logo";
   const imageExtension = ".png";
+  const isTablet = useMediaQuery(`(max-width: ${breakpoints.tablet})`);
 
   const data = [
     {
@@ -131,7 +135,7 @@ function About() {
       <BigContainer>
         <h1>{translations.about.timeline}</h1>
       </BigContainer>
-      <TimelineChart data={data} />
+      {isTablet || <TimelineChart data={data} />}
       <BigContainer>
         <Legend>
           <Start />
