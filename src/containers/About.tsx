@@ -187,11 +187,8 @@ function About() {
               <b>77%</b>
             </GenderText>
           </GenderContainer>
-          <GenerationContainer>
-            <ImageContainer
-              noMargin
-              backgroundImage="/images/about/statistics/education.png"
-            >
+          <GenerationContainer center>
+            <ImageContainer noMargin backgroundImage="/images/about/statistics/education.png">
               <img
                 src="/images/about/statistics/education.png"
                 alt="Generation"
@@ -199,11 +196,8 @@ function About() {
             </ImageContainer>
             <pre>{translations.about.education}</pre>
           </GenerationContainer>
-          <GenerationContainer>
-            <ImageContainer
-              noMargin
-              backgroundImage="/images/about/statistics/bonus.png"
-            >
+          <GenerationContainer center>
+            <ImageContainer noMargin backgroundImage="/images/about/statistics/bonus.png">
               <img src="/images/about/statistics/bonus.png" alt="Generation" />
             </ImageContainer>
             <pre>{translations.about.bonus.title}</pre>

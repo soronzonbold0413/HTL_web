@@ -346,6 +346,10 @@ const ContainerWithPadding = styled.div`\
   max-width: 100%;
   height: auto;
   padding: 50px 130px;
+
+  ${media.tablet`
+    padding: 50px;
+  `}
 `;
 
 //Button

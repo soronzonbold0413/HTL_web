@@ -18,7 +18,7 @@ const Intro = styled.div`
 
   ${media.tablet`
     height: auto;
-    margin-bottom: 100px;
+    margin-bottom: 50px;
   `}
 `;
 
@@ -52,7 +52,7 @@ const IntroText = styled.div`
 
   ${media.tablet`
     width: auto;
-    padding: 50px 100px 0 100px;
+    padding: 100px 50px 0 50px;
   `}
 
   > pre {
@@ -69,14 +69,15 @@ const IntroText = styled.div`
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 100%;
+    width: calc(100% - 100px);
     height: 1px;
+    margin: 0 50px;
     background: linear-gradient(to right, transparent, white, transparent);
   }
 `;
 
 const Legend = styled.div`
-  margin-bottom: 50px;
+  margin-bottom: 100px;
   padding-left: 50px;
   display: flex;
   align-items: center;
@@ -138,17 +139,20 @@ const StatisticsContainer = styled.div`
   }
 `;
 
-const GenerationContainer = styled.div`
+const GenerationContainer = styled.div<{ center?: boolean }>`
   height: auto;
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: ${({ center }) => (center ? "center" : "end")};
   font-size: 25px;
-  margin-top: 50px;
+  margin-top: ${({ center }) => (center && "50")}px;
 
   > pre {
     margin-left: 50px;
+    text-wrap: wrap;
+    text-align: justify;
+    width: 50%;
   }
 `;
 
@@ -209,7 +213,7 @@ const GenderContainer = styled.div<{ backgroundImage?: string }>`
   width: 100%;
   height: fit-content;
   position: relative;
-  margin-top: 100px;
+  margin-top: 50px;
   display: flex;
   justify-content: space-evenly;
   align-items: center;
