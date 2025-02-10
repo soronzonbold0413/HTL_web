@@ -29,6 +29,7 @@ import { useMediaQuery } from "../useMediaQuery";
 import { breakpoints } from "../styles/utils";
 
 import TimelineChart from "../components/TimelineChart";
+import TimelineList from "../components/TimelineList";
 
 function About() {
   const { language } = useLanguage();
@@ -50,7 +51,7 @@ function About() {
       metric:
         "“Алслагдмал баг, аялал жуулчлалын бүс дагуу үүрэн холбооны сүлжээ оруулах” төслийн ажил | ЦХХХЯ",
       low: 2020,
-      high: 2024,
+      high: 2025,
     },
     {
       metric:
@@ -73,7 +74,7 @@ function About() {
       metric:
         "Улаанбаатар, Эрдэнэт хотуудын 200 орчим сум сууринд “Ухаалаг худаг” суурьлуулалтын ажил | УСУГ, Эрдэнэт ус",
       low: 2016,
-      high: 2024,
+      high: 2025,
     },
     {
       metric:
@@ -95,13 +96,13 @@ function About() {
       metric:
         "Үүрэн холбооны дэд бүтэц, тоног төхөөрөмжийн угсралтын ажил | Unitel, G-Mobile, Skytel",
       low: 2012,
-      high: 2024,
+      high: 2025,
     },
     {
       metric:
         "Сэргээгдэх эрчим хүчний тоног төхөөрөмж нийлүүлэлт, суурьлуулалтын ажил",
       low: 2011,
-      high: 2024,
+      high: 2025,
     },
     { metric: '“Эйч Ти Эл ХХК" үүсгэн байгуулагдсан', low: 2011, high: 2011 },
   ];
@@ -135,7 +136,7 @@ function About() {
       <BigContainer>
         <h1>{translations.about.timeline}</h1>
       </BigContainer>
-      {isTablet || <TimelineChart data={data} />}
+      {isTablet ? <TimelineList data={data} /> : <TimelineChart data={data} />}
       <BigContainer>
         <Legend>
           <Start />
@@ -188,7 +189,10 @@ function About() {
             </GenderText>
           </GenderContainer>
           <GenerationContainer center>
-            <ImageContainer noMargin backgroundImage="/images/about/statistics/education.png">
+            <ImageContainer
+              noMargin
+              backgroundImage="/images/about/statistics/education.png"
+            >
               <img
                 src="/images/about/statistics/education.png"
                 alt="Generation"
@@ -197,7 +201,10 @@ function About() {
             <pre>{translations.about.education}</pre>
           </GenerationContainer>
           <GenerationContainer center>
-            <ImageContainer noMargin backgroundImage="/images/about/statistics/bonus.png">
+            <ImageContainer
+              noMargin
+              backgroundImage="/images/about/statistics/bonus.png"
+            >
               <img src="/images/about/statistics/bonus.png" alt="Generation" />
             </ImageContainer>
             <pre>{translations.about.bonus.title}</pre>

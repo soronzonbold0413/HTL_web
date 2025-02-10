@@ -85,7 +85,7 @@ const Legend = styled.div`
   border-radius: 20px;
 
   > p {
-    margin-right: 50px;
+    margin: 15px 50px 15px 20px;
   }
 `;
 
@@ -94,7 +94,7 @@ const Start = styled.div`
   height: 10px;
   border-radius: 50%;
   background-color: #ef4839;
-  margin: 0 10px;
+  z-index: 2;
 `;
 
 const End = styled(Start)`
@@ -110,8 +110,42 @@ const Continue = styled(Start)`
 const TimelineContainer = styled.div`
   height: auto;
   width: 100%;
-  margin-top: 20px;
   padding: 0;
+`;
+
+// Timeline List
+
+const ListContainer = styled.div`
+  width: calc(100% - 100px);
+  height: auto;
+  margin: 0 50px 50px 50px;
+`;
+
+const ListItem = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+
+  > h3,
+  p {
+    margin: 20px 20px;
+    color: #fff;
+    text-align: justify;
+  }
+`;
+
+const StatusShape = styled.div`
+  display: flex;
+  align-items: center;
+`;
+
+const Line = styled.div`
+  height: 1px;
+  width: 40px;
+  background-color: #fff;
+  flex: 1;
+  margin: 0 -1px;
+  z-index: 1;
 `;
 
 const StatisticsContainer = styled.div`
@@ -146,7 +180,7 @@ const GenerationContainer = styled.div<{ center?: boolean }>`
   align-items: center;
   justify-content: ${({ center }) => (center ? "center" : "end")};
   font-size: 25px;
-  margin-top: ${({ center }) => (center && "50")}px;
+  margin-top: ${({ center }) => center && "50"}px;
 
   > pre {
     margin-left: 50px;
@@ -339,6 +373,10 @@ export {
   End,
   Continue,
   TimelineContainer,
+  ListContainer,
+  ListItem,
+  StatusShape,
+  Line,
   StatisticsContainer,
   GenerationContainer,
   ImageContainer,
