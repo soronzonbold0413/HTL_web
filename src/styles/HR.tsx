@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { media } from "./utils";
 
 const BigContainer = styled.div`
   width: 100%;
@@ -30,13 +31,24 @@ const BackgroundContainer = styled.div<{ hasEvenSpace?: boolean }>`
   justify-content: ${({ hasEvenSpace }) =>
     hasEvenSpace ? "space-evenly" : "center"};
   color: #00189f;
+
+  ${media.tablet`
+    width: calc(100% - 100px);
+    margin: 0 50px 50px 50px;
+    padding-top: 50px;
+  `}
 `;
 
 const StepContainer = styled.div`
   position: relative;
-  width: calc(30% - 40px);
+  width: calc(33% - 60px);
   height: auto;
   margin: 0 30px 140px 30px;
+
+  ${media.tablet`
+    width: calc(50% - 60px);
+    margin: 0 30px 100px 30px;
+  `}
 `;
 
 const Step = styled.div`
@@ -134,11 +146,20 @@ const Job = styled.div`
     padding: 10px 0;
     text-align: left;
   }
+
+  ${media.tablet`
+    width: calc(100% - 180px);
+    margin-bottom: 50px;
+  `}
 `;
 
 const EmptyText = styled.p`
   color: #fff;
   margin: 0 0 100px 0;
+
+  ${media.tablet`
+    margin-bottom: 50px;
+  `}
 `;
 
 export {

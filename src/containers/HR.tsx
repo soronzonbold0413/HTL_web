@@ -54,7 +54,9 @@ function HR() {
       <BigContainer>
         <h1>{translations.hr.openJobs.title}</h1>
         <BackgroundContainer hasEvenSpace>
-          {translations.hr.openJobs.jobs.length !== 0 ? (
+          {translations.hr.openJobs.jobs.filter(
+            (job: any) => currentDate <= new Date(job.date)
+          ).length !== 0 ? (
             translations.hr.openJobs.jobs
               .filter((job: any) => currentDate <= new Date(job.date))
               .map((job: any, index: number) => (
