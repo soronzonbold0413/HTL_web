@@ -7,6 +7,7 @@ const ServiceContainer = styled.div`
   display: flex;
   justify-content: space-evenly;
   margin: 50px 0 100px 0;
+  flex-wrap: wrap;
 
   > a {
     text-decoration: none;
@@ -24,6 +25,7 @@ const Service = styled.div`
   border-radius: 20px;
   border: 1px solid rgb(255, 255, 255, 0);
   transition: all 0.5s ease;
+  margin: 0 10px;
 
   > img {
     width: 150px;
