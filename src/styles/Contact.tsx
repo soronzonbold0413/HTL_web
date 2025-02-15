@@ -1,4 +1,20 @@
 import styled from "styled-components";
+import { media } from "./utils";
+
+const MessageContainer = styled.div`
+  color: #fff;
+
+  > p {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 0 30px 0;
+  }
+
+  > form {
+    display: flex;
+    flex-direction: column;
+  }
+`;
 
 const ContactContainer = styled.div`
   width: calc(100% - 200px);
@@ -7,11 +23,27 @@ const ContactContainer = styled.div`
   justify-content: space-around;
   padding: 0 100px;
   color: #fff;
+
+  ${media.tablet`
+    flex-direction: column;
+    align-items: center;
+  `}
+
+  ${MessageContainer} {
+    ${media.tablet`
+      margin-bottom: 50px;
+    `}
+  }
 `;
 
 const InfoContainer = styled.div`
-  width: 600px;
-  margin-bottom: 100px;
+  width: 50%;
+  margin: 0 30px 100px 0;
+
+  ${media.tablet`
+    width: 100%;
+    margin: 0 0 100px 0;
+  `}
 `;
 
 const MapContainer = styled.div`
@@ -52,21 +84,6 @@ const IconContainer = styled.div<{ isFooter?: boolean }>`
     filter: ${({ isFooter }) =>
       isFooter &&
       "invert(100%) sepia(99%) saturate(100%) hue-rotate(215deg) brightness(95%)"};
-  }
-`;
-
-const MessageContainer = styled.div`
-  color: #fff;
-
-  > p {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 0 0 30px 0;
-  }
-
-  > form {
-    display: flex;
-    flex-direction: column;
   }
 `;
 
