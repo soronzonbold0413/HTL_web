@@ -73,7 +73,8 @@ const DescContainer = styled.div`
 
   ${media.tablet`
     width: calc(100% - 100px);
-    padding: 0 50px 200px 50px;
+    padding: 0 50px 100px 50px;
+    font-size: 25px;
   `}
 `;
 
@@ -100,11 +101,16 @@ const CellularContainer = styled.div`
 
   > img {
     height: 600px;
+    width: 500px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
     filter: drop-shadow(-10px 5px 4px rgb(0, 0, 0, 0.3));
     border-radius: 20px;
 
     ${media.tablet`
       height: 400px;
+      width: 300px;
     `}
   }
 
