@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { media } from "./utils";
 
 const ServiceContainer = styled.div`
   width: calc(100% - 200px);
@@ -69,6 +70,11 @@ const DescContainer = styled.div`
   height: auto;
   padding: 50px 200px 300px 200px;
   font-size: 32px;
+
+  ${media.tablet`
+    width: calc(100% - 100px);
+    padding: 0 50px 200px 50px;
+  `}
 `;
 
 const TextContainer = styled.div`
@@ -88,10 +94,18 @@ const CellularContainer = styled.div`
   justify-content: start;
   align-items: center;
 
+  ${media.tablet`
+    margin-bottom: 100px;
+  `}
+
   > img {
     height: 600px;
     filter: drop-shadow(-10px 5px 4px rgb(0, 0, 0, 0.3));
     border-radius: 20px;
+
+    ${media.tablet`
+      height: 400px;
+    `}
   }
 
   &:nth-child(even) {
@@ -136,9 +150,16 @@ const AvatarContainer = styled.div`
   justify-content: center;
   margin-bottom: 200px;
 
+  ${media.tablet`
+    margin-bottom: 100px;
+  `}
   > img {
     height: 300px;
     margin-right: 50px;
+
+    ${media.tablet`
+      height: 200px;
+    `}
   }
 `;
 
