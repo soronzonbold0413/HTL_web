@@ -3,21 +3,26 @@ import { PageContainer } from "../../styles/main";
 import { BigContainer } from "../../styles/HR";
 import {
   DescWithImage,
+  DescTextContainer,
   AdvantageContainer,
   Advantage,
   Text,
   AvatarContainer,
   AvatarTextContainer,
   ButtonContainer,
+  Border,
 } from "../../styles/Service";
 import PopUp from "../../components/PopUp";
 import Form from "../../components/Form";
 
 import { useLanguage } from "../../LanguageContext";
+import { useMediaQuery } from "../../useMediaQuery";
+import { breakpoints } from "../../styles/utils";
 
 const Automation = () => {
   const { language } = useLanguage();
   const translations = require(`../../../translations/${language}.json`);
+  const isTablet = useMediaQuery(`(max-width: ${breakpoints.tablet})`);
 
   const service = translations.service.services[3];
 
@@ -25,7 +30,10 @@ const Automation = () => {
     const fileName = `automation.pdf`;
 
     const link = document.createElement("a");
-    link.href = translations.language === "MN" ? "/files/introduction-mon.pdf" : "/files/introduction-eng.pdf";
+    link.href =
+      translations.language === "MN"
+        ? "/files/introduction-mon.pdf"
+        : "/files/introduction-eng.pdf";
     link.download = fileName;
 
     document.body.appendChild(link);
@@ -47,21 +55,35 @@ const Automation = () => {
         <h1>{service.title}</h1>
         <DescWithImage>
           <img src="/images/service/automation/shape.png" alt="description" />
-          <p>{service.descriptions[0]}</p>
+          <DescTextContainer>
+            <p>{service.descriptions[0]}</p>
+          </DescTextContainer>
         </DescWithImage>
         <DescWithImage>
           <img src="/images/service/automation/shape.png" alt="description" />
-          <p>{service.descriptions[1]}</p>
+          <DescTextContainer isRight>
+            <p>{service.descriptions[1]}</p>
+          </DescTextContainer>
         </DescWithImage>
         <h1>{service.advantage.title}</h1>
         <AdvantageContainer background="/images/service/automation/advantage.png">
-          {service.advantage.pros.map((pro: any, i: number) => (
-            <Advantage>
-              <Text>
-                <pre>{pro}</pre>
-              </Text>
-            </Advantage>
-          ))}
+          {service.advantage.pros.map((pro: any, i: number) =>
+            isTablet ? (
+              <Border key={i}>
+                <Advantage>
+                  <Text>
+                    <pre>{pro}</pre>
+                  </Text>
+                </Advantage>
+              </Border>
+            ) : (
+              <Advantage>
+                <Text>
+                  <pre>{pro}</pre>
+                </Text>
+              </Advantage>
+            )
+          )}
         </AdvantageContainer>
         <AvatarContainer>
           <img src="/images/service/avatar.png" alt="service" />

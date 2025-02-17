@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { media } from "./utils";
 
 const InfoContainer = styled.div`
   width: calc(100% - 300px);
@@ -96,10 +97,14 @@ const Advantage = styled.div<{ background?: string }>`
   height: 400px;
   background-image: url(${({ background }) => background});
   background-repeat: no-repeat;
-  background-size: 100%;
+  background-size: cover;
 
   display: flex;
   justify-content: end;
+
+  ${media.tablet`
+    height: 300px;
+  `}
 
   &:nth-child(even) {
     > ${Text} {

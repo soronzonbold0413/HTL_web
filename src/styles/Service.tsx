@@ -214,25 +214,20 @@ const DescWithImage = styled.div`
   height: 130px;
   display: flex;
   align-items: center;
+  margin: 50px 0;
 
   > img {
     position: absolute;
     top: 0;
     left: 0;
     height: 130px;
-    width: 940px;
+    width: 80%;
     z-index: 0;
-  }
-
-  > p {
-    width: 400px;
-    z-index: 1;
-    padding: 0 150px;
   }
 
   &:nth-child(3) {
     justify-content: end;
-    margin: 100px 0 150px 0;
+    margin: 50px 0 150px 0;
 
     > img {
       transform: scaleX(-1);
@@ -242,14 +237,34 @@ const DescWithImage = styled.div`
   }
 `;
 
+const DescTextContainer = styled.div<{ isRight?: boolean }>`
+  width: 80%;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  > P {
+    width: 70%;
+    margin: ${({ isRight }) => (isRight ? "0 50px 0 350px" : "0 350px 0 50px")};
+  }
+`;
+
 const AdvantageContainer = styled.div<{ background?: string }>`
   width: 100%;
-  height: 700px;
+  height: 650px;
   margin: 50px 0 200px 0;
   background-image: url(${({ background }) => background});
   background-repeat: no-repeat;
-  background-size: 100%;
+  background-size: cover;
   display: flex;
+  align-items: end;
+
+  ${media.tablet`
+    flex-direction: column;
+    height: auto;
+    margin: 50px 0 100px 0;
+  `}
 `;
 
 const Text = styled.div`
@@ -262,11 +277,20 @@ const Text = styled.div`
   align-items: center;
   color: #000;
 
+  ${media.tablet`
+    height: 150px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 35% 100%);
+  `}
+
   > pre {
     margin-top: 50px;
     text-wrap: wrap;
     width: 70%;
     font-size: 18px;
+
+    ${media.tablet`
+      margin: 0 50px 0 100px;
+    `}
   }
 `;
 
@@ -277,6 +301,12 @@ const Advantage = styled.div`
   display: flex;
   align-items: end;
 
+  ${media.tablet`
+    width: 350px;
+    height: 20%;
+    border-right: none;
+  `}
+
   &:last-child {
     border: none;
   }
@@ -284,6 +314,32 @@ const Advantage = styled.div`
   &:nth-child(even) {
     > ${Text} {
       clip-path: polygon(0 0, 100% 35%, 100% 100%, 0 100%);
+
+      ${media.tablet`
+        clip-path: polygon(35% 0, 100% 0, 100% 100%, 0 100%);
+      `}
+    }
+  }
+`;
+
+const Border = styled.div`
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid #000;
+  display: flex;
+  justify-content: end;
+
+  &:last-child {
+    border: none;
+  }
+
+  &:nth-child(even) {
+    > ${Advantage} ${Text} {
+      clip-path: polygon(0 0, 100% 35%, 100% 100%, 0 100%);
+
+      ${media.tablet`
+        clip-path: polygon(35% 0, 100% 0, 100% 100%, 0 100%);
+      `}
     }
   }
 `;
@@ -300,7 +356,9 @@ export {
   AvatarTextContainer,
   ButtonContainer,
   DescWithImage,
+  DescTextContainer,
   AdvantageContainer,
   Text,
   Advantage,
+  Border,
 };
