@@ -74,6 +74,10 @@ const WaterDesc = styled.div`
   margin-bottom: 200px;
   display: flex;
 
+  ${media.tablet`
+    margin-bottom: 100px;
+  `}
+
   > p {
     font-size: 25px;
     text-align: justify;
@@ -92,6 +96,10 @@ const AdvantageContainer = styled.div`
   width: 100%;
   height auto;
   margin-bottom: 200px;
+
+  ${media.tablet`
+    margin-bottom: 100px;
+  `}
 `;
 
 const Text = styled.div`
