@@ -7,6 +7,7 @@ import {
   NavBigContainer,
   NavContent,
   NavLogo,
+  NavLink,
   StyledNavLink,
   NavLeft,
   NavRight,
@@ -103,12 +104,14 @@ function Navigation() {
               {translations.menu.hr}
             </StyledNavLink>
           </NavLeft>
-          <NavLogo
-            showBackground={showBackground}
-            src="https://i.ibb.co/18qXQKb/color-logo.png"
-            alt="HTL logo"
-            noMargin
-          ></NavLogo>
+          <NavLink to="/">
+            <NavLogo
+              showBackground={showBackground}
+              src="https://i.ibb.co/18qXQKb/color-logo.png"
+              alt="HTL logo"
+              noMargin
+            ></NavLogo>
+          </NavLink>
           {/* Mobile menu */}
           <MobileMenuIcon
             showBackground={showBackground}

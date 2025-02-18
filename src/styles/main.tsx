@@ -72,7 +72,11 @@ const NavList = styled.div`
   justify-content: space-between;
 `;
 
-const StyledNavLink = styled(RouterNavLink)<{ showBackground?: boolean }>`
+const NavLink = styled(RouterNavLink)`
+  -webkit-tap-highlight-color: transparent;
+`;
+
+const StyledNavLink = styled(NavLink)<{ showBackground?: boolean }>`
   margin-right: 0px;
   color: white;
   text-decoration: none;
@@ -428,6 +432,7 @@ export {
   NavBackground,
   NavContent,
   NavList,
+  NavLink,
   StyledNavLink,
   NavLogo,
   NavLeft,
