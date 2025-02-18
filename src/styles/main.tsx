@@ -210,6 +210,8 @@ const Label = styled.label<{ showBackground?: boolean }>`
   color: #fff;
 
   margin-bottom: ${({ showBackground }) => (showBackground ? "25px" : "30px")};
+
+  -webkit-tap-highlight-color: transparent;
 `;
 
 const Switch = styled.div<{ checked?: boolean }>`

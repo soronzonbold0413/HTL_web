@@ -164,6 +164,7 @@ function Navigation() {
             >
               {translations.menu.contact}
             </MobileNavLink>
+            <LanguageSwitcher showBackground={showBackground} />
           </MobileMenuContainer>
           <NavRight>
             <StyledNavLink

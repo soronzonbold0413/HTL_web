@@ -14,8 +14,10 @@ const BigContainer = styled.div`
 
   > pre h1,
   h1 {
+    max-width: 900px;
     margin: 50px;
     text-transform: uppercase;
+    text-wrap: wrap;
   }
 `;
 
