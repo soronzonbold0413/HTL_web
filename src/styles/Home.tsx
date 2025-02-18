@@ -11,7 +11,7 @@ const Intro = styled.div`
 
   ${media.tablet`
     height: auto;
-    margin: 100px 0 200px 0;
+    margin: 100px 0 100px 0;
   `}
 `;
 
@@ -47,7 +47,7 @@ const IntroText = styled.div`
   display: flex;
   align-items: start;
   padding: 20px;
-  font-size: 27px;
+  font-size: clamp(15px, 2vw, 27px);
 
   > pre {
     margin: 0;
@@ -56,7 +56,7 @@ const IntroText = styled.div`
 
   &:first-child {
     align-items: end;
-    font-size: 70px;
+    font-size: clamp(40px, 4vw, 70px);
     line-height: 70px;
     position: relative;
 
@@ -88,6 +88,10 @@ const Gallery = styled.div`
   );
   overflow: hidden;
   position: relative;
+
+  ${media.tablet`
+    height: 500px;
+  `}
 `;
 
 const ImageSlide = styled.div<{ visible: boolean }>`
@@ -119,6 +123,10 @@ const ContentContainer = styled.div<{ background?: string }>`
   background-image: url(${({ background }) => background});
   background-repeat: no-repeat;
   background-position: calc(100% - 100px) center;
+  
+  ${media.tablet`
+    margin: 100px 0;
+  `}
 `;
 
 const SlideContent = styled.div`
@@ -126,6 +134,11 @@ const SlideContent = styled.div`
   width: calc(100% - 200px);
   display: flex;
   padding: 30px 100px;
+
+  ${media.tablet`
+    width: calc(100% - 100px);
+    padding: 0px 50px;
+  `}
 `;
 
 const Image = styled.img<{ isSlide?: boolean }>`
@@ -137,6 +150,7 @@ const Image = styled.img<{ isSlide?: boolean }>`
 
   ${media.tablet`
     width: 300px;
+    margin-right: 50px;
   `}
 `;
 
