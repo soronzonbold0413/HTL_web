@@ -61,8 +61,8 @@ function Footer() {
       <FooterSection>
         <Link to="/about">{translations.menu.about}</Link>
         <Link to="/hr">{translations.menu.hr}</Link>
-        <Link to="/service">{translations.menu.service}</Link>
-        <Link to="/product">{translations.menu.product}</Link>
+        <Link to="/services">{translations.menu.service}</Link>
+        <Link to="/products">{translations.menu.product}</Link>
         <Link to="/contact">{translations.menu.contact}</Link>
       </FooterSection>
     </FooterContainer>

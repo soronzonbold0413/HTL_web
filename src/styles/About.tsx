@@ -59,7 +59,7 @@ const IntroText = styled.div`
     margin: 0;
     text-wrap: wrap;
     text-align: center;
-    margin-bottom: 40px;
+    margin: 40px 0;
     text-align: justify;
     text-align-last: center;
   }
