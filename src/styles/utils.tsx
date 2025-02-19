@@ -4,7 +4,7 @@ import { css } from "styled-components";
 // Breakpoint
 export const breakpoints = {
   tablet: "1027px",
-  phone: "600px",
+  phone: "800px",
 };
 
 export const media = {

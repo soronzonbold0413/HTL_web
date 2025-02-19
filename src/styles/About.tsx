@@ -40,6 +40,10 @@ const IntroImage = styled.img`
   margin-right: 60px;
   -webkit-filter: drop-shadow(-30px 30px 1px rgba(0, 0, 0, 0.3));
   filter: drop-shadow(-30px 30px 1px rgba(0, 0, 0, 0.3));
+
+  ${media.tablet`
+    margin: 0;
+  `}
 `;
 
 const IntroText = styled.div`
@@ -47,12 +51,12 @@ const IntroText = styled.div`
   display: flex;
   align-items: start;
   padding: 0px;
-  font-size: 23px;
+  font-size: clamp(16px, 2vw, 23px);
   position: relative;
 
   ${media.tablet`
     width: auto;
-    padding: 100px 50px 0 50px;
+    padding: 50px 50px 0 50px;
   `}
 
   > pre {
@@ -160,9 +164,14 @@ const StatisticsContainer = styled.div`
   color: #00189f;
 
   > p {
-    font-size: 30px;
+    font-size: clamp(20px, 2vw, 36px);
     text-align: center;
     margin-bottom: 0;
+
+    > pre {
+      text-wrap: wrap;
+      margin: 20px;
+    }
   }
 
   > img {
@@ -179,7 +188,7 @@ const GenerationContainer = styled.div<{ center?: boolean }>`
   display: flex;
   align-items: center;
   justify-content: ${({ center }) => (center ? "center" : "end")};
-  font-size: 25px;
+  font-size: clamp(16px, 2vw, 23px);
   margin-top: ${({ center }) => center && "50"}px;
 
   > pre {
@@ -228,9 +237,13 @@ const Generation = styled.div`
   height: fit-content;
   width: calc(100% - 350px);
 
+  ${media.tablet`
+    width: calc(100% - 300px);
+  `}
+
   > p {
     background-color: rgb(0, 24, 159, 0.2);
-    font-size: 25px;
+    font-size: clamp(16px, 2vw, 23px);
     padding: 10px 20px;
 
     &:first-child {
@@ -275,10 +288,10 @@ const GenderText = styled.div`
   align-items: center;
   text-align: center;
   z-index: 2;
-  font-size: 40px;
+  font-size: clamp(20px, 4vw, 40px);
 
   > p {
-    font-size: 30px;
+    font-size: clamp(16px, 2vw, 23px);
     margin-top: 0;
   }
 `;
@@ -304,7 +317,7 @@ const Bonus = styled.div`
   }
 
   > p {
-    font-size: 25px;
+    font-size: clamp(16px, 2vw, 23px);
     width: 270px;
     text-align: justify;
   }
@@ -361,6 +374,12 @@ const PartnerImage = styled.img`
   max-width: 150px;
   object-fit: contain;
   margin: 20px 100px;
+
+  ${media.tablet`
+    height: 70px;
+    max-width: 100px;
+    margin: 20px 50px;
+  `}
 `;
 
 export {
