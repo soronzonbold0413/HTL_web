@@ -268,9 +268,13 @@ const FooterContainer = styled.div`
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 30px 0;
+  padding: 30px;
   border-radius: 40px 40px 0 0;
   z-index: 2;
+
+  ${media.phone`
+    flex-direction: column;
+  `}
 `;
 
 const FooterSection = styled.div`
@@ -286,6 +290,15 @@ const FooterSection = styled.div`
     &#location {
       margin: 0;
       border-bottom: 1px solid #000;
+
+      > pre {
+        text-wrap: wrap;
+        max-width: 500px;
+
+        ${media.phone`
+          max-width: 100%;
+        `}
+      }
     }
   }
 
@@ -322,6 +335,13 @@ const RowContainer = styled.div`
     margin: 20px 20px 10px 0;
     height: 35px;
   }
+`;
+
+const Container = styled.div`
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: space-between;
 `;
 
 // Page
@@ -446,6 +466,7 @@ export {
   FooterContainer,
   FooterSection,
   RowContainer,
+  Container,
   PageContainer,
   ContainerWithPadding,
   Button,
