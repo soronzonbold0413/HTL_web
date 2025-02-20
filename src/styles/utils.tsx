@@ -1,4 +1,3 @@
-// styles/media.ts
 import { css } from "styled-components";
 
 // Breakpoint

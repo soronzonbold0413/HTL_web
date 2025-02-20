@@ -13,6 +13,10 @@ const Intro = styled.div`
     height: auto;
     margin: 100px 0 100px 0;
   `}
+
+  ${media.tablet`
+    margin: 50px 0 50px 0;
+  `}
 `;
 
 const IntroContent = styled.div`
@@ -23,6 +27,15 @@ const IntroContent = styled.div`
   flex-direction: column;
   justify-content: center;
   position: relative;
+
+  ${media.tablet`
+    height: 250px;
+  `}
+
+  ${media.phone`
+    margin-left: 20px;
+    height: 200px;
+  `}
 
   &:before {
     content: "";
@@ -47,7 +60,8 @@ const IntroText = styled.div`
   display: flex;
   align-items: start;
   padding: 20px;
-  font-size: clamp(15px, 2vw, 27px);
+  font-size: clamp(16px, 2vw, 30px);
+  max-width: 833px;
 
   > pre {
     margin: 0;
@@ -56,9 +70,9 @@ const IntroText = styled.div`
 
   &:first-child {
     align-items: end;
-    font-size: clamp(40px, 4vw, 70px);
-    line-height: 70px;
+    font-size: clamp(23px, 5vw, 70px);
     position: relative;
+    max-width: 100%;
 
     &:before {
       content: "";
@@ -92,6 +106,11 @@ const Gallery = styled.div`
   ${media.tablet`
     height: 500px;
   `}
+
+  ${media.phone`
+    height: 300px;
+    margin: 50px 0;
+  `}
 `;
 
 const ImageSlide = styled.div<{ visible: boolean }>`
@@ -123,9 +142,16 @@ const ContentContainer = styled.div<{ background?: string }>`
   background-image: url(${({ background }) => background});
   background-repeat: no-repeat;
   background-position: calc(100% - 100px) center;
-  
+  background-size: auto 90%;
+
   ${media.tablet`
     margin: 100px 0;
+    background-position: calc(100% - 50px) center;
+  `}
+
+  ${media.phone`
+    padding: 30px 20px;
+    background-position: center;
   `}
 `;
 
@@ -139,10 +165,15 @@ const SlideContent = styled.div`
     width: calc(100% - 100px);
     padding: 0px 50px;
   `}
+
+  ${media.phone`
+    flex-direction: column;
+    align-items: center;
+  `}
 `;
 
-const Image = styled.img<{ isSlide?: boolean }>`
-  width: ${({ isSlide }) => (isSlide ? "380" : "550")}px;
+const SlideImage = styled.img`
+  width: 380px;
   object-fit: cover;
   margin-right: 100px;
   border-radius: 20px;
@@ -151,6 +182,25 @@ const Image = styled.img<{ isSlide?: boolean }>`
   ${media.tablet`
     width: 300px;
     margin-right: 50px;
+  `}
+
+  ${media.phone`
+    width: 200px;
+    margin-right: 0;
+    margin-bottom: 50px;
+  `}
+`;
+
+const Image = styled(SlideImage)`
+  width: 450px;
+
+  ${media.tablet`
+    width: 350px;
+  `}
+
+  ${media.phone`
+    width: 90%;
+    margin-bottom: 50px;
   `}
 `;
 
@@ -162,17 +212,13 @@ const SlideText = styled.div`
 
   > div pre {
     text-wrap: wrap;
-    font-size: 17px;
+    font-size: clamp(16px, 2vw, 23px);
 
     &:first-child {
-      font-size: 27px;
+      font-size: clamp(16px, 3vw, 30px);
       margin: 0;
       padding-bottom: 10px;
       border-bottom: 1px solid #000;
-
-      ${media.tablet`
-        font-size: 23px;
-      `}
     }
 
     &:last-child {
@@ -186,17 +232,13 @@ const ProductText = styled.div`
 
   > pre {
     text-wrap: wrap;
-    font-size: 17px;
+    font-size: clamp(16px, 2vw, 23px);
     text-align: justify;
 
     &:first-child {
-      font-size: 27px;
+      font-size: clamp(16px, 3vw, 30px);
       margin: 0;
       padding-bottom: 10px;
-
-      ${media.tablet`
-        font-size: 23px;
-      `}
     }
   }
 `;
@@ -210,6 +252,7 @@ export {
   ImageSlide,
   ContentContainer,
   SlideContent,
+  SlideImage,
   Image,
   SlideText,
   ProductText,

@@ -7,7 +7,7 @@ import { breakpoints } from "../styles/utils";
 import {
   FooterContainer,
   FooterSection,
-  NavLogo,
+  FooterLogo,
   RowContainer,
   Container,
 } from "../styles/main";
@@ -15,17 +15,15 @@ import { SmallContainer, IconContainer } from "../styles/Contact";
 
 function Footer() {
   const { language } = useLanguage();
-  const isMobile = useMediaQuery(`(max-width: ${breakpoints.phone})`);
+  const isPhone = useMediaQuery(`(max-width: ${breakpoints.phone})`);
 
   const translations = require(`../../translations/${language}.json`);
 
-  return isMobile ? (
+  return isPhone ? (
     <FooterContainer>
       <Container>
         <FooterSection>
-          <NavLogo
-            showBackground={false}
-            noMargin
+          <FooterLogo
             src="https://i.ibb.co/18qXQKb/color-logo.png"
             alt="HTL logo"
           />
@@ -75,9 +73,7 @@ function Footer() {
   ) : (
     <FooterContainer>
       <FooterSection>
-        <NavLogo
-          showBackground={false}
-          noMargin
+        <FooterLogo
           src="https://i.ibb.co/18qXQKb/color-logo.png"
           alt="HTL logo"
         />

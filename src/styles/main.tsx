@@ -1,4 +1,4 @@
-import styled, { keyframes } from "styled-components";
+import styled, { css, keyframes } from "styled-components";
 import { NavLink as RouterNavLink } from "react-router-dom";
 import { media } from "./utils";
 
@@ -35,14 +35,16 @@ const NavBigContainer = styled.div<{ showBackground?: boolean }>`
   left: 0;
   transition: height 0.4s ease, opacity 0.3s ease;
   z-index: 9999;
+
+  ${media.phone`
+    height: 60px;
+  `}
 `;
 
 const NavBackground = styled.img`
   height: 100%;
   width: 100%;
   opacity: 0.25;
-  // backdrop-filter: blur(5px);
-  // -webkit-backdrop-filter: blur(10px);
 `;
 
 const NavContent = styled.div<{ showBackground?: boolean }>`
@@ -61,6 +63,10 @@ const NavContent = styled.div<{ showBackground?: boolean }>`
     clip-path: none;
     border-radius: 30px;
   `}
+
+  ${media.phone`
+    border-radius: 20px;
+  `}
 `;
 
 const NavList = styled.div`
@@ -70,6 +76,10 @@ const NavList = styled.div`
   align-items: center;
   padding: 0 40px;
   justify-content: space-between;
+
+  ${media.phone`
+    padding: 0 20px;
+  `}
 `;
 
 const NavLink = styled(RouterNavLink)`
@@ -109,12 +119,15 @@ const NavLogo = styled.img<{ showBackground?: boolean; noMargin?: boolean }>`
   transition: height 0.4s ease, opacity 0.3s ease;
   height: ${({ showBackground }) => (showBackground ? "45px" : "55px")};
   margin: ${({ noMargin }) => (noMargin ? 0 : "0 70px")};
-  width: auto;
   filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
   flex: 0 1 auto;
   display: flex;
   justify-content: center;
   align-items: center;
+  
+  ${media.phone`
+    height: 40px;
+  `}
 `;
 
 const NavLeft = styled.div`
@@ -155,6 +168,10 @@ const MobileMenuIcon = styled.img<{ showBackground?: boolean }>`
 
   ${media.tablet`
     display: block;
+  `}
+
+  ${media.phone`
+    height: 35px;
   `}
 `;
 
@@ -330,6 +347,7 @@ const RowContainer = styled.div`
   width: auto;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
 
   > a > img {
     margin: 20px 20px 10px 0;
@@ -337,11 +355,27 @@ const RowContainer = styled.div`
   }
 `;
 
+const FooterLogo = styled.img`
+  left; 50%;
+  height: 65px;
+  margin: 0;
+  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+  flex: 0 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  ${media.phone`
+    height: 60px;
+  `}
+`;
+
 const Container = styled.div`
   width: 100%;
   height: auto;
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
 `;
 
 // Page
@@ -387,7 +421,7 @@ const Button = styled.button<{ margin?: string }>`
   background-color: #ff7a00;
   border: none;
   border-radius: 20px;
-  font-size: 15px;
+  font-size: clamp(13px, 2vw, 16px);
   color: #fff;
   box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
     inset 3px 5px 10px rgba(0, 0, 0, 0.25);
@@ -466,6 +500,7 @@ export {
   FooterContainer,
   FooterSection,
   RowContainer,
+  FooterLogo,
   Container,
   PageContainer,
   ContainerWithPadding,

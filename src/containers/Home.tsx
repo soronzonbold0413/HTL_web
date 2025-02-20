@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Slide } from "react-slideshow-image";
 import "react-slideshow-image/dist/styles.css";
+import { useMediaQuery } from "../useMediaQuery";
+import { breakpoints } from "../styles/utils";
 
 import { PageContainer, Button } from "../styles/main";
 import {
@@ -12,6 +14,7 @@ import {
   ImageSlide,
   ContentContainer,
   SlideContent,
+  SlideImage,
   Image,
   SlideText,
   ProductText,
@@ -22,6 +25,7 @@ import { useLanguage } from "../LanguageContext";
 function Home() {
   const { language } = useLanguage();
   const translations = require(`../../translations/${language}.json`);
+  const isPhone = useMediaQuery(`(max-width: ${breakpoints.phone})`);
 
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -61,7 +65,11 @@ function Home() {
             <pre>{translations.mission}</pre>
           </IntroText>
           <IntroText>
-            <pre>{translations.vision}</pre>
+            {isPhone ? (
+              <pre>{translations.vision2}</pre>
+            ) : (
+              <pre>{translations.vision}</pre>
+            )}
           </IntroText>
         </IntroContent>
         <IntroShape src="/images/home/home-shape.png"></IntroShape>
@@ -90,8 +98,7 @@ function Home() {
               index: number
             ) => (
               <SlideContent key={index}>
-                <Image
-                  isSlide
+                <SlideImage
                   src="/images/home/slideshow-image.png"
                   alt="service"
                 />
