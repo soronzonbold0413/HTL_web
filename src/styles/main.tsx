@@ -210,9 +210,13 @@ const MobileMenuContainer = styled.div<{ isOpen: boolean }>`
   animation: ${({ isOpen }) => (isOpen ? slideIn : slideOut)} 0.3s forwards;
   z-index: 999;
   display: none;
-
+clear
   ${media.tablet`
     display: block;
+  `}
+
+  ${media.phone`
+    width: 40%;
   `}
 `;
 
