@@ -250,6 +250,11 @@ const DescWithImage = styled.div`
   align-items: center;
   margin: 50px 0;
 
+  ${media.phone`
+    height: 150px;
+    margin: 20px;
+  `}
+
   > img {
     position: absolute;
     top: 0;
@@ -257,11 +262,20 @@ const DescWithImage = styled.div`
     height: 130px;
     width: 80%;
     z-index: 0;
+
+    ${media.phone`
+      width: 90%;
+      height: 150px;
+    `}
   }
 
   &:nth-child(3) {
     justify-content: end;
     margin: 50px 0 150px 0;
+
+    ${media.phone`
+      margin: 30px 0;
+    `}
 
     > img {
       transform: scaleX(-1);
@@ -271,16 +285,38 @@ const DescWithImage = styled.div`
   }
 `;
 
-const DescTextContainer = styled.div<{ isRight?: boolean }>`
+const DescTextContainer = styled.div`
   width: 80%;
+  height: auto;
   z-index: 1;
   display: flex;
   justify-content: center;
   align-items: center;
 
-  > P {
+  > p {
     width: 70%;
-    margin: ${({ isRight }) => (isRight ? "0 50px 0 350px" : "0 350px 0 50px")};
+    margin: 0 350px 0 50px;
+
+    ${media.tablet`
+      margin: 0 250px 0 50px;
+    `}
+
+    ${media.phone`
+      margin: 0 60px 0 0px;
+    `}
+  }
+`;
+
+const RightDescTextContainer = styled(DescTextContainer)`
+  > p {
+    margin: 0 50px 0 350px;
+
+    ${media.tablet`
+      margin: 0 50px 0 250px;
+    `}
+    ${media.phone`
+      margin: 0 0px 0 60px;
+    `}
   }
 `;
 
@@ -320,7 +356,7 @@ const Text = styled.div`
     margin-top: 50px;
     text-wrap: wrap;
     width: 70%;
-    font-size: 18px;
+    font-size: clamp(16px, 2vw, 20px);
 
     ${media.tablet`
       margin: 0 50px 0 100px;
@@ -339,6 +375,10 @@ const Advantage = styled.div`
     width: 350px;
     height: 20%;
     border-right: none;
+  `}
+
+  ${media.phone`
+    width: 250px;
   `}
 
   &:last-child {
@@ -391,6 +431,7 @@ export {
   ButtonContainer,
   DescWithImage,
   DescTextContainer,
+  RightDescTextContainer,
   AdvantageContainer,
   Text,
   Advantage,

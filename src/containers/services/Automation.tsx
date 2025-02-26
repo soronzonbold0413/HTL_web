@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { PageContainer } from "../../styles/main";
+import { Button, PageContainer } from "../../styles/main";
 import { BigContainer } from "../../styles/HR";
 import {
   DescWithImage,
   DescTextContainer,
+  RightDescTextContainer,
   AdvantageContainer,
   Advantage,
   Text,
@@ -61,9 +62,9 @@ const Automation = () => {
         </DescWithImage>
         <DescWithImage>
           <img src="/images/service/automation/shape.png" alt="description" />
-          <DescTextContainer isRight>
+          <RightDescTextContainer>
             <p>{service.descriptions[1]}</p>
-          </DescTextContainer>
+          </RightDescTextContainer>
         </DescWithImage>
         <h1>{service.advantage.title}</h1>
         <AdvantageContainer background="/images/service/automation/advantage.png">
@@ -90,12 +91,12 @@ const Automation = () => {
           <AvatarTextContainer>
             <p>{service.avatarText}</p>
             <ButtonContainer>
-              <button type="button" onClick={handleDownload}>
+              <Button type="button" onClick={handleDownload}>
                 {translations.service.infoButton}
-              </button>
-              <button type="button" onClick={() => openPopUp()}>
+              </Button>
+              <Button type="button" onClick={() => openPopUp()}>
                 {translations.service.quotationButton}
-              </button>
+              </Button>
             </ButtonContainer>
           </AvatarTextContainer>
         </AvatarContainer>
