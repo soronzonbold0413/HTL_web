@@ -5,7 +5,7 @@ const MessageContainer = styled.div`
   color: #fff;
 
   > p {
-    font-size: 20px;
+    font-size: clamp(16px, 2vw, 23px);
     font-weight: bold;
     margin: 0 0 30px 0;
   }
@@ -27,6 +27,11 @@ const ContactContainer = styled.div`
   ${media.tablet`
     flex-direction: column;
     align-items: center;
+  `}
+
+  ${media.phone`
+    width: calc(100% - 80px);
+    padding: 0 40px;
   `}
 
   ${MessageContainer} {
@@ -96,7 +101,6 @@ const Input = styled.input`
   border: none;
   background-color: rgb(255, 255, 255, 0.3);
   color: #fff;
-  font-size: 15px;
 
   &::placeholder {
     color: #fff;
@@ -113,7 +117,6 @@ const SelectWrapper = styled.div`
   cursor: pointer;
   display: inline-block;
   position: relative;
-  font-size: 15px;
   color: #fff;
   width: 340px;
   height: 40px;
@@ -190,7 +193,6 @@ const TextArea = styled.textarea`
   border: none;
   background-color: rgb(255, 255, 255, 0.3);
   color: #fff;
-  font-size: 15px;
 
   &::placeholder {
     color: white;
