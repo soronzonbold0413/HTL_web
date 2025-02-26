@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PageContainer } from "../../styles/main";
+import { Button, PageContainer } from "../../styles/main";
 import { BigContainer } from "../../styles/HR";
 import {
   DescContainer,
@@ -87,12 +87,12 @@ const Cellular: React.FC<CellularProps> = ({
           <AvatarTextContainer>
             <p>{service.avatarText}</p>
             <ButtonContainer>
-              <button type="button" onClick={handleDownload}>
+              <Button type="button" onClick={handleDownload}>
                 {translations.service.infoButton}
-              </button>
-              <button type="button" onClick={() => openPopUp()}>
+              </Button>
+              <Button type="button" onClick={() => openPopUp()}>
                 {translations.service.quotationButton}
-              </button>
+              </Button>
             </ButtonContainer>
           </AvatarTextContainer>
         </AvatarContainer>

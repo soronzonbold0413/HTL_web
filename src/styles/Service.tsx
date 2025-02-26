@@ -83,12 +83,11 @@ const DescContainer = styled.div`
   width: calc(100% - 400px);
   height: auto;
   padding: 50px 200px 300px 200px;
-  font-size: 32px;
+  font-size: clamp(16px, 2vw, 23px);
 
   ${media.tablet`
     width: calc(100% - 100px);
-    padding: 0 50px 100px 50px;
-    font-size: 25px;
+    padding: 0 50px 50px 50px;
   `}
 `;
 
@@ -98,6 +97,10 @@ const TextContainer = styled.div`
   height: fit-content;
   margin: 100px 0 0 -50px;
   z-index: 99;
+
+  ${media.phone`
+    margin: 50px 0 0 -30px;
+  `}
 `;
 
 const CellularContainer = styled.div`
@@ -110,7 +113,15 @@ const CellularContainer = styled.div`
   align-items: center;
 
   ${media.tablet`
+    width: calc(100% - 200px);
     margin-bottom: 100px;
+    padding: 0 100px;
+  `}
+
+  ${media.phone`
+    width: calc(100% - 100px);
+    margin-bottom: 50px;
+    padding: 0 50px;
   `}
 
   > img {
@@ -125,6 +136,11 @@ const CellularContainer = styled.div`
     ${media.tablet`
       height: 400px;
       width: 300px;
+    `}
+
+    ${media.phone`
+      height: 200px;
+      width: 150px;
     `}
   }
 
@@ -155,12 +171,17 @@ const BlurOverlay = styled.div`
 
 const InnerContainer = styled.div`
   position: relative;
-  z-index: 1; /* Place the content above the blur */
+  z-index: 1;
   width: calc(100% - 60px);
   height: 100%;
   padding: 30px;
-  border-radius: 10px; /* Match the border-radius of the blur */
+  border-radius: 10px;
   filter: none;
+
+  ${media.phone`
+    width: calc(100% - 30px);
+    padding: 15px;
+  `}
 `;
 
 const AvatarContainer = styled.div`
@@ -169,16 +190,29 @@ const AvatarContainer = styled.div`
   display: flex;
   justify-content: center;
   margin-bottom: 200px;
+  flex-wrap: wrap;
 
   ${media.tablet`
     margin-bottom: 100px;
+    width: calc(100% - 100px);
+    padding: 0 50px;
   `}
+
+  ${media.phone`
+    margin-bottom: 50px;
+  `}
+
   > img {
     height: 300px;
     margin-right: 50px;
 
     ${media.tablet`
       height: 200px;
+    `}
+
+    ${media.phone`
+      height: 150px;
+      margin: 0 20px 20px 20px;
     `}
   }
 `;
@@ -200,22 +234,8 @@ const ButtonContainer = styled.div`
   margin-top: 20px;
 
   > button {
-    width: fit-content;
-    padding: 10px 20px;
-    border-radius: 20px;
-    border: none;
-    background-color: #ff7a00;
-    color: #fff;
-    box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
-      inset 3px 5px 10px rgba(0, 0, 0, 0.25);
-    transition: background-color 0.3s ease;
-    transition: color 0.3s ease;
-    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
-
-    &:hover {
-      color: #00189f;
-      background-color: #fff;
-      cursor: pointer;
+    &:first-child {
+      margin-right: 10px;
     }
   }
 `;
