@@ -13,6 +13,12 @@ const ServiceContainer = styled.div`
   > a {
     text-decoration: none;
   }
+
+  ${media.phone`
+    width: calc(100% - 40px);
+    padding: 0 20px;
+    margin: 0;
+  `}
 `;
 
 const Service = styled.div`
@@ -28,17 +34,25 @@ const Service = styled.div`
   transition: all 0.5s ease;
   margin: 0 10px;
 
+  ${media.phone`
+    width: 160px;
+  `}
+
   > img {
     width: 150px;
     height: auto;
     margin-bottom: 20px;
+
+    ${media.phone`
+      width: 80px;
+    `}
   }
 
   > p {
     width: calc(100% - 20px);
     text-align: center;
     position: relative;
-    padding: 20px 10px;
+    padding: 20px 0px;
     margin: 0;
 
     &:before {
