@@ -3,6 +3,7 @@ import {
   TimelineContainer,
   ListContainer,
   ListItem,
+  ListYear,
   StatusShape,
   Start,
   End,
@@ -27,19 +28,21 @@ class TimelineList extends Component<TimelineProps> {
         <ListContainer>
           {this.props.data.reverse().map((work, index) => (
             <ListItem key={index}>
-              <h3>{work.low}</h3>
-              <StatusShape>
-                <Start />
-                {work.low !== work.high && (
-                  <>
-                    <Line></Line>
-                    {work.high !== 2025 ? <End /> : <Continue />}
-                  </>
+              <ListYear>
+                <h3>{work.low}</h3>
+                <StatusShape>
+                  <Start />
+                  {work.low !== work.high && (
+                    <>
+                      <Line></Line>
+                      {work.high !== 2025 ? <End /> : <Continue />}
+                    </>
+                  )}
+                </StatusShape>
+                {work.low !== work.high && work.high !== 2025 && (
+                  <h3>{work.high}</h3>
                 )}
-              </StatusShape>
-              {work.low !== work.high && work.high !== 2025 && (
-                <h3>{work.high}</h3>
-              )}
+              </ListYear>
               <p>{work.metric}</p>
             </ListItem>
           ))}

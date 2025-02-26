@@ -60,10 +60,14 @@ const TimelineChart: React.FC<DumbbellChartProps> = ({ data }) => {
       .range([height - margin.bottom, margin.top])
       .padding(0.1);
 
-    const xAxis = (g: d3.Selection<SVGGElement, unknown, null, undefined>) =>
-      g
-        .attr("transform", `translate(0,${height - margin.bottom})`)
-        .call(d3.axisBottom(x).ticks(10).tickFormat(d3.format("d")))
+    const xAxis = (g: d3.Selection<SVGGElement, unknown, null, undefined>) => {
+      const years = d3.range(
+        2010,
+        d3.max(data, (d) => Math.max(d.low, d.high))! + 1
+      );
+
+      g.attr("transform", `translate(0,${height - margin.bottom})`)
+        .call(d3.axisBottom(x).tickValues(years).tickFormat(d3.format("d")))
         .call((g) => g.select(".domain").style("stroke", "white"))
         .call((g) => g.selectAll(".tick").select("line").remove())
         .call((g) =>
@@ -83,6 +87,7 @@ const TimelineChart: React.FC<DumbbellChartProps> = ({ data }) => {
         .attr("dy", "20")
         .filter((d, i) => i === 0)
         .remove();
+    };
 
     const yAxis = (g: d3.Selection<SVGGElement, unknown, null, undefined>) =>
       g
@@ -93,10 +98,16 @@ const TimelineChart: React.FC<DumbbellChartProps> = ({ data }) => {
           g.selectAll("text").style("fill", "white").style("opacity", 0);
         });
 
-    const xAxisTop = (g: d3.Selection<SVGGElement, unknown, null, undefined>) =>
-      g
-        .attr("transform", `translate(0,${margin.top - 20})`)
-        .call(d3.axisTop(x).ticks(10).tickFormat(d3.format("d")))
+    const xAxisTop = (
+      g: d3.Selection<SVGGElement, unknown, null, undefined>
+    ) => {
+      const years = d3.range(
+        2010,
+        d3.max(data, (d) => Math.max(d.low, d.high))! + 1
+      );
+
+      g.attr("transform", `translate(0,${margin.top - 20})`)
+        .call(d3.axisTop(x).tickValues(years).tickFormat(d3.format("d")))
         .call((g) => g.select(".domain").style("stroke", "white"))
         .call((g) => g.selectAll(".tick").select("line").remove())
         .call((g) =>
@@ -116,6 +127,7 @@ const TimelineChart: React.FC<DumbbellChartProps> = ({ data }) => {
         .attr("dy", "-10")
         .filter((d, i) => i === 0)
         .remove();
+    };
 
     svg.selectAll("*").remove();
 
@@ -187,7 +199,7 @@ const TimelineChart: React.FC<DumbbellChartProps> = ({ data }) => {
       .each(function (d: DumbbellData) {
         const group = d3.select(this);
 
-        if (d.high === 2024) {
+        if (d.high === 2025) {
           const xPos = x(d.high) + 5;
           const yPos = y(d.metric)! + y.bandwidth() / 2;
           const size = 10;

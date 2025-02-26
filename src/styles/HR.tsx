@@ -18,6 +18,10 @@ const BigContainer = styled.div`
     margin: 50px;
     text-transform: uppercase;
     text-wrap: wrap;
+
+    ${media.phone`
+      margin: 30px;
+    `}
   }
 `;
 

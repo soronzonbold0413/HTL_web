@@ -14,6 +14,10 @@ const Intro = styled.div`
   > h1 {
     margin: 50px;
     text-transform: uppercase;
+
+    ${media.phone`
+      margin: 30px;
+    `}
   }
 
   ${media.tablet`
@@ -43,6 +47,11 @@ const IntroImage = styled.img`
 
   ${media.tablet`
     margin: 0;
+    width: 60%;
+  `}
+
+  ${media.phone`
+    width: 80%;
   `}
 `;
 
@@ -56,14 +65,14 @@ const IntroText = styled.div`
 
   ${media.tablet`
     width: auto;
-    padding: 50px 50px 0 50px;
+    padding: 20px 40px 0 40px;
   `}
 
   > pre {
     margin: 0;
     text-wrap: wrap;
     text-align: center;
-    margin: 40px 0;
+    margin: 30px 0;
     text-align: justify;
     text-align-last: center;
   }
@@ -88,9 +97,13 @@ const Legend = styled.div`
   border: 0.5px solid #fff;
   border-radius: 20px;
 
-  > p {
-    margin: 15px 50px 15px 20px;
-  }
+  ${media.phone`
+    margin-bottom: 50px;
+    width: calc(100% - 140px);
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    padding: 10px 30px;
+  `}
 `;
 
 const Start = styled.div`
@@ -123,6 +136,11 @@ const ListContainer = styled.div`
   width: calc(100% - 100px);
   height: auto;
   margin: 0 50px 50px 50px;
+
+  ${media.phone`
+    width: calc(100% - 40px);
+    margin: 0 20px 50px 20px;
+  `}
 `;
 
 const ListItem = styled.div`
@@ -130,11 +148,37 @@ const ListItem = styled.div`
   display: flex;
   align-items: center;
 
-  > h3,
-  p {
+  ${media.phone`
+    flex-direction: column;
+    align-items: start;
+  `}
+
+  > p {
+    margin: 10px 20px;
+    color: #fff;
+    text-align: justify;
+
+    ${media.phone`
+      margin-top: 0;
+    `}
+  }
+`;
+
+const ListYear = styled.div`
+  display: flex;
+  align-items: center;
+
+  > h3 {
     margin: 20px 20px;
     color: #fff;
     text-align: justify;
+  }
+
+  > p {
+    margin: 15px 50px 15px 20px;
+
+    ${media.phone`
+      margin: 5px 20px 5px 20px`}
   }
 `;
 
@@ -179,6 +223,12 @@ const StatisticsContainer = styled.div`
     position: absolute;
     left: 50px;
     top: -50px;
+
+    ${media.phone`
+      height: 70px;
+      left: 30px;
+      top: -30px;
+    `}
   }
 `;
 
@@ -196,6 +246,10 @@ const GenerationContainer = styled.div<{ center?: boolean }>`
     text-wrap: wrap;
     text-align: justify;
     width: 50%;
+
+    ${media.phone`
+      margin-left: 20px;
+    `}
   }
 `;
 
@@ -211,6 +265,11 @@ const ImageContainer = styled.div<{
   display: flex;
   justify-content: ${({ isCentered }) => (isCentered ? "center" : "end")};
   align-items: ${({ isCentered }) => (isCentered ? "center" : "end")};
+
+  ${media.phone`
+    height: 100px;
+    width: 100px;
+  `}
 
   &::before {
     content: "";
@@ -230,6 +289,10 @@ const ImageContainer = styled.div<{
     height: 130px;
     z-index: 2;
     opacity: 1;
+
+    ${media.phone`
+      height: 50px;
+    `}
   }
 `;
 
@@ -239,6 +302,10 @@ const Generation = styled.div`
 
   ${media.tablet`
     width: calc(100% - 300px);
+  `}
+
+  ${media.phone`
+    width: calc(100%);
   `}
 
   > p {
@@ -300,7 +367,7 @@ const BonusContainer = styled.div`
   width: 100%;
   height: auto;
   display: flex;
-  margin: 50px 0;
+  margin: 50px 0 30px 0;
   justify-content: space-evenly;
   flex-wrap: wrap;
 `;
@@ -311,15 +378,30 @@ const Bonus = styled.div`
   justify-content: center;
   align-items: center;
 
+  ${media.phone`
+    width: auto;
+    flex-direction: column;
+    padding: 0 20px 20px 20px;
+  `}
+
   > img {
     height: 100px;
     margin-right: 30px;
+
+    ${media.phone`
+      height: 50px;
+      margin: 0;
+    `}
   }
 
   > p {
     font-size: clamp(16px, 2vw, 23px);
-    width: 270px;
     text-align: justify;
+    text-align-last: center;
+
+    ${media.phone`
+      width: 100%;
+    `}
   }
 `;
 
@@ -354,6 +436,10 @@ const Scroll = styled.div`
     transparent
   );
   mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+
+  ${media.phone`
+    margin: 50px 0;
+  `}
 `;
 
 const ScrollInner = styled.ul`
@@ -380,6 +466,11 @@ const PartnerImage = styled.img`
     max-width: 100px;
     margin: 20px 50px;
   `}
+
+  ${media.phone`
+    height: 50px;
+    margin: 20px;
+  `}
 `;
 
 export {
@@ -394,6 +485,7 @@ export {
   TimelineContainer,
   ListContainer,
   ListItem,
+  ListYear,
   StatusShape,
   Line,
   StatisticsContainer,
