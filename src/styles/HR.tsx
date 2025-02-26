@@ -43,6 +43,10 @@ const BackgroundContainer = styled.div<{ hasEvenSpace?: boolean }>`
     margin: 0 50px 50px 50px;
     padding-top: 50px;
   `}
+
+  ${media.phone`
+    background-color: rgb(47, 47, 138, 0);
+  `}
 `;
 
 const StepContainer = styled.div`
@@ -54,6 +58,11 @@ const StepContainer = styled.div`
   ${media.tablet`
     width: calc(50% - 60px);
     margin: 0 30px 100px 30px;
+  `}
+
+  ${media.phone`
+    width: 100%;
+    margin: 0 0 100px 0;
   `}
 `;
 
@@ -96,9 +105,14 @@ const Number = styled.div`
 const TitleContainer = styled.div`
   width: 100%;
   display: flex;
+  align-items: center;
 
   > img {
     height: 60px;
+
+    ${media.phone`
+      height: 50px;
+    `}
   }
 `;
 
@@ -156,6 +170,11 @@ const Job = styled.div`
   ${media.tablet`
     width: calc(100% - 180px);
     margin-bottom: 50px;
+  `}
+
+  ${media.phone`
+    width: 100%;
+    padding: 20px;
   `}
 `;
 
