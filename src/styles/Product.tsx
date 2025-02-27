@@ -21,6 +21,17 @@ const InfoContainer = styled.div`
     margin-bottom: 100px;
   `}
 
+  ${media.phone`
+    margin-bottom: 50px;
+  `}
+
+  @media (max-width: 500px) {
+    flex-direction: column;
+    height: auto;
+    width: calc(100% - 60px);
+    padding: 20px 30px 50px 30px;
+  }
+
   > img {
     height: 250px;
     margin-right: 100px;
@@ -54,9 +65,19 @@ const MapContainer = styled.div`
     margin-bottom: 100px;
   `}
 
+  ${media.phone`
+    width: calc(100% - 50px);
+    margin-bottom: 50px;
+  `}
+
   > img {
     width: calc(100% - 100px);
     margin: 50px;
+
+    ${media.phone`
+      width: calc(100% - 40px);
+      margin: 20px;
+    `}
   }
 `;
 
@@ -67,6 +88,10 @@ const Application = styled.img`
 
   ${media.tablet`
     margin-bottom: 100px;
+  `}
+
+  ${media.phone`
+    margin-bottom: 50px;
   `}
 `;
 
