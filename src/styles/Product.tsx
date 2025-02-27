@@ -12,7 +12,7 @@ const InfoContainer = styled.div`
   align-items: center;
   justify-content: center;
   color: #000;
-  font-size: 22px;
+  font-size: clamp(16px, 2vw, 23px);
 
   ${media.tablet`
     height: 300px;
@@ -29,6 +29,10 @@ const InfoContainer = styled.div`
     ${media.tablet`
       height: 200px;
       margin-right: 50px;
+    `}
+
+    ${media.phone`
+      height: 100px;
     `}
   }
 
