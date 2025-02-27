@@ -19,16 +19,28 @@ import {
   PartnerContainer,
   Scroll,
   ScrollInner,
+  PartnerImage,
+  ListYear,
 } from "../styles/About";
 import { BigContainer } from "../styles/HR";
 
 import { useLanguage } from "../LanguageContext";
 
+import { useMediaQuery } from "../useMediaQuery";
+import { breakpoints } from "../styles/utils";
+
 import TimelineChart from "../components/TimelineChart";
+import TimelineList from "../components/TimelineList";
 
 function About() {
   const { language } = useLanguage();
   const translations = require(`../../translations/${language}.json`);
+  const partnerImages = 17;
+  const imagePath = "/images/about/partners/";
+  const imageBaseName = "partner-logo";
+  const imageExtension = ".png";
+  const isTablet = useMediaQuery(`(max-width: ${breakpoints.tablet})`);
+  const isPhone = useMediaQuery(`(max-width: ${breakpoints.phone})`);
 
   const data = [
     {
@@ -41,7 +53,7 @@ function About() {
       metric:
         "“Алслагдмал баг, аялал жуулчлалын бүс дагуу үүрэн холбооны сүлжээ оруулах” төслийн ажил | ЦХХХЯ",
       low: 2020,
-      high: 2024,
+      high: 2025,
     },
     {
       metric:
@@ -64,7 +76,7 @@ function About() {
       metric:
         "Улаанбаатар, Эрдэнэт хотуудын 200 орчим сум сууринд “Ухаалаг худаг” суурьлуулалтын ажил | УСУГ, Эрдэнэт ус",
       low: 2016,
-      high: 2024,
+      high: 2025,
     },
     {
       metric:
@@ -86,13 +98,13 @@ function About() {
       metric:
         "Үүрэн холбооны дэд бүтэц, тоног төхөөрөмжийн угсралтын ажил | Unitel, G-Mobile, Skytel",
       low: 2012,
-      high: 2024,
+      high: 2025,
     },
     {
       metric:
         "Сэргээгдэх эрчим хүчний тоног төхөөрөмж нийлүүлэлт, суурьлуулалтын ажил",
       low: 2011,
-      high: 2024,
+      high: 2025,
     },
     { metric: '“Эйч Ти Эл ХХК" үүсгэн байгуулагдсан', low: 2011, high: 2011 },
   ];
@@ -126,15 +138,21 @@ function About() {
       <BigContainer>
         <h1>{translations.about.timeline}</h1>
       </BigContainer>
-      <TimelineChart data={data} />
+      {isTablet ? <TimelineList data={data} /> : <TimelineChart data={data} />}
       <BigContainer>
         <Legend>
-          <Start />
-          <p>{translations.about.start}</p>
-          <End />
-          <p>{translations.about.end}</p>
-          <Continue />
-          <p>{translations.about.continue}</p>
+          <ListYear>
+            <Start />
+            <p>{translations.about.start}</p>
+          </ListYear>
+          <ListYear>
+            <End />
+            <p>{translations.about.end}</p>
+          </ListYear>
+          <ListYear>
+            <Continue />
+            <p>{translations.about.continue}</p>
+          </ListYear>
         </Legend>
       </BigContainer>
       <ContainerWithPadding>
@@ -147,12 +165,14 @@ function About() {
             <pre>{translations.about.statisticsTitle}</pre>
           </p>
           <GenerationContainer>
-            <ImageContainer backgroundImage="/images/about/statistics/generation.png">
-              <img
-                src="/images/about/statistics/generation.png"
-                alt="Generation"
-              />
-            </ImageContainer>
+            {isPhone || (
+              <ImageContainer backgroundImage="/images/about/statistics/generation.png">
+                <img
+                  src="/images/about/statistics/generation.png"
+                  alt="Generation"
+                />
+              </ImageContainer>
+            )}
             <Generation>
               {generations.map((generation: { gen: string; stat: string }) => (
                 <p>
@@ -178,7 +198,7 @@ function About() {
               <b>77%</b>
             </GenderText>
           </GenderContainer>
-          <GenerationContainer>
+          <GenerationContainer center>
             <ImageContainer
               noMargin
               backgroundImage="/images/about/statistics/education.png"
@@ -190,7 +210,7 @@ function About() {
             </ImageContainer>
             <pre>{translations.about.education}</pre>
           </GenerationContainer>
-          <GenerationContainer>
+          <GenerationContainer center>
             <ImageContainer
               noMargin
               backgroundImage="/images/about/statistics/bonus.png"
@@ -215,17 +235,30 @@ function About() {
         <h1>{translations.about.partner}</h1>
         <Scroll className="scroller">
           <ScrollInner className="scroller__inner">
-            <img src="/images/about/partner-logo1.png" alt="partner1" />
-            <img src="/images/about/partner-logo2.png" alt="partner2" />
-            <img src="/images/about/partner-logo3.png" alt="partner3" />
-            <img src="/images/about/partner-logo4.png" alt="partner4" />
-            <img src="/images/about/partner-logo5.png" alt="partner5" />
+            {Array.from({ length: partnerImages }, (_, index) => {
+              const imageNumber = index + 1;
+              const imageName = `${imageBaseName}${imageNumber}${imageExtension}`;
+              return (
+                <PartnerImage
+                  key={imageNumber}
+                  src={`${imagePath}${imageName}`}
+                  alt={`partner${imageNumber}`}
+                />
+              );
+            })}
 
-            <img src="/images/about/partner-logo1.png" alt="partner1" />
-            <img src="/images/about/partner-logo2.png" alt="partner2" />
-            <img src="/images/about/partner-logo3.png" alt="partner3" />
-            <img src="/images/about/partner-logo4.png" alt="partner4" />
-            <img src="/images/about/partner-logo5.png" alt="partner5" />
+            {Array.from({ length: partnerImages }, (_, index) => {
+              const imageNumber = index + 1;
+              const imageName = `${imageBaseName}${imageNumber}${imageExtension}`;
+
+              return (
+                <PartnerImage
+                  key={imageNumber}
+                  src={`${imagePath}${imageName}`}
+                  alt={`partner${imageNumber}`}
+                />
+              );
+            })}
           </ScrollInner>
         </Scroll>
       </PartnerContainer>

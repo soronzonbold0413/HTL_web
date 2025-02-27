@@ -66,7 +66,7 @@ function Form({ selected, job, service }: FormProps) {
     } else if (selectedValue === translations.contact.message.types[3].title) {
       return (
         <JobInputContainer>
-          <TextArea
+          <Input
             name="Quotation"
             placeholder={translations.contact.message.types[3].question}
             defaultValue={service}
@@ -116,6 +116,12 @@ function Form({ selected, job, service }: FormProps) {
           name="name"
           placeholder={translations.contact.message.name}
           type="text"
+          required
+        />
+        <Input
+          name="phone"
+          placeholder={translations.contact.message.phone}
+          type="tel"
           required
         />
         <Input

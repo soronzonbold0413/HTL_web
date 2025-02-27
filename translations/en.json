@@ -1,7 +1,8 @@
 {
   "language": "US",
-  "mission": "A trusted leader\nin accessibility",
+  "mission": "A trusted leader in\naccessibility",
   "vision": "Creating a more livable world through\nhardware and software",
+  "vision2": "Creating a more livable\nworld through hardware\nand software",
   "menu": {
     "home": "Home",
     "about": "About us",
@@ -10,7 +11,7 @@
     "product": "Product",
     "contact": "Contact"
   },
-  "location": "4th floor, Khasvuu Plaza, Paris street, 1st khoroo,\nSukhbaatar district, Ulaanbaatar, Mongolia",
+  "location": "4th floor, Khasvuu Plaza, Paris street, 1st khoroo, Sukhbaatar district, Ulaanbaatar, Mongolia",
   "home": {
     "button": "MORE",
     "product": [
@@ -25,7 +26,7 @@
     ]
   },
   "about": {
-    "intro": "ЭЙЧ ТИ ЭЛ ХХК нь 2011 онд үүсгэн байгуулагдсан бөгөөд өдгөө хүртэл нийт 20 гаруй барилга угсралт, бүтээн байгуулалт,",
+    "intro": "ЭЙЧ ТИ ЭЛ ХХК нь 2011 онд үүсгэн байгуулагдсан бөгөөд өдгөө хүртэл нийт 200 орчим байршилд үүрэн холбооны дэд бүтцийн ажил, 500 орчим ус түгээх байрыг автомат болгож, 30 гаруй сэргээгдэх эрчим хүчний гэрээт ажлыг гүйцэтгэн, 60 орчим амины орон сууцны барилгын ажлыг дуусгасан арвин туршлагатайгаар аливаа төслийг орчин үеийн шинэлэг шийдэл, чанарын өндөр түвшинд гүйцэтгэн ажиллаж байна.",
     "timeline": "TIMELINE",
     "start": "Work commencement year",
     "end": "Work completion year",
@@ -36,9 +37,9 @@
       "female": "Female",
       "male": "Male"
     },
-    "education": "Бүх ажилчид дээд боловсрол эзэмшсэн буюу\nмэргэжлийн хамт олон бүхий байгууллага",
+    "education": "Бүх ажилчид дээд боловсрол эзэмшсэн буюу мэргэжлийн хамт олон бүхий байгууллага",
     "bonus": {
-      "title": "Та эйч ти эл ххк-н гэр бүлийн гишүүн\nболсноор дараах урамшууллыг эдэлнэ",
+      "title": "Та эйч ти эл ххк-н гэр бүлийн гишүүн болсноор дараах урамшууллыг эдэлнэ",
       "bonuses": [
         "Жил бүр эрүүл мэндийн үзлэгт хамрагдах урамшуулал",
         "Тээврийн хэрэгсэл болон гэнэтийн ослын даатгал"
@@ -86,6 +87,7 @@
       "jobs": [
         {
           "title": "ЦАХИЛГААНЫ ИНЖЕНЕР",
+          "date": "2024-01-01",
           "content": {
             "duty": "Ажлын байрны тодорхойлолтонд заагдсан үүргийг гүйцэтгэнэ.",
             "requirements": [
@@ -98,6 +100,7 @@
         },
         {
           "title": "БОРЛУУЛАЛТЫН МЕНЕЖЕР",
+          "date": "2025-03-10",
           "content": {
             "duty": "Мэдээллийн технологийн тоног төхөөрөмж, бүтээгдэхүүн, үйлчилгээг байгууллагуудад борлуулах",
             "requirements": [
@@ -118,7 +121,7 @@
         "image": "/images/service/service1.png",
         "title": "ҮҮРЭН ХОЛБООНЫ ДЭД БҮТЭЦ",
         "url": "/services/cellular",
-        "longTitle": "ҮҮРЭН ХОЛБООНЫ ДЭД БҮТЭЦ, ТОНОГ ТӨХӨӨРӨМЖ\nСУУРИЛУУЛАЛТ, ЗАСВАР ҮЙЛЧИЛГЭЭ",
+        "longTitle": "ҮҮРЭН ХОЛБООНЫ ДЭД БҮТЭЦ, ТОНОГ ТӨХӨӨРӨМЖ СУУРИЛУУЛАЛТ, ЗАСВАР ҮЙЛЧИЛГЭЭ",
         "description": "Одоогийн байдлаар Эйч Ти Эл ХХК нь улсын хэмжээнд хот, хөдөөгийн 200 орчим байршилд үүрэн холбооны дэд бүтцийн ажил, барилга байгууламжийг амжилттай хүлээлгэж өгөөд байна.",
         "avatarText": "ТА ҮҮРЭН ХОЛБООНЫ ДЭД БҮТЭЦ, СУУРИЛУУЛАЛТЫН АЖЛЫН ТАЛААР ДЭЛГЭРЭНГҮЙ МЭДЭЭЛЭЛ, ҮНИЙН САНАЛ АВАХ БОЛ ДООРХ ТОВЧ ДЭЭР ТОВШИНО УУ.",
         "infos": [
@@ -318,6 +321,7 @@
       "title": "SEND MESSAGE",
       "autoResponse": "HTL LLC has received your request. We will reply soon. Thank you.",
       "name": "Name",
+      "phone": "Phone number",
       "mail": "Email address",
       "type": "Choose the type",
       "types": [

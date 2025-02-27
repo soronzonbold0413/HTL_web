@@ -29,7 +29,7 @@ const Water = () => {
     const fileName = `Water.pdf`;
 
     const link = document.createElement("a");
-    link.href = "/files/sample1.pdf";
+    link.href = translations.language === "MN" ? "/files/introduction-mon.pdf" : "/files/introduction-eng.pdf";
     link.download = fileName;
 
     document.body.appendChild(link);

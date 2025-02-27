@@ -1,4 +1,20 @@
 import styled from "styled-components";
+import { media } from "./utils";
+
+const MessageContainer = styled.div`
+  color: #fff;
+
+  > p {
+    font-size: clamp(16px, 2vw, 23px);
+    font-weight: bold;
+    margin: 0 0 30px 0;
+  }
+
+  > form {
+    display: flex;
+    flex-direction: column;
+  }
+`;
 
 const ContactContainer = styled.div`
   width: calc(100% - 200px);
@@ -7,11 +23,32 @@ const ContactContainer = styled.div`
   justify-content: space-around;
   padding: 0 100px;
   color: #fff;
+
+  ${media.tablet`
+    flex-direction: column;
+    align-items: center;
+  `}
+
+  ${media.phone`
+    width: calc(100% - 80px);
+    padding: 0 40px;
+  `}
+
+  ${MessageContainer} {
+    ${media.tablet`
+      margin-bottom: 50px;
+    `}
+  }
 `;
 
 const InfoContainer = styled.div`
-  width: 600px;
-  margin-bottom: 100px;
+  width: 50%;
+  margin: 0 30px 100px 0;
+
+  ${media.tablet`
+    width: 100%;
+    margin: 0 0 100px 0;
+  `}
 `;
 
 const MapContainer = styled.div`
@@ -55,21 +92,6 @@ const IconContainer = styled.div<{ isFooter?: boolean }>`
   }
 `;
 
-const MessageContainer = styled.div`
-  color: #fff;
-
-  > p {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 0 0 30px 0;
-  }
-
-  > form {
-    display: flex;
-    flex-direction: column;
-  }
-`;
-
 const Input = styled.input`
   width: 300px;
   height: 35px;
@@ -79,7 +101,6 @@ const Input = styled.input`
   border: none;
   background-color: rgb(255, 255, 255, 0.3);
   color: #fff;
-  font-size: 15px;
 
   &::placeholder {
     color: #fff;
@@ -96,7 +117,6 @@ const SelectWrapper = styled.div`
   cursor: pointer;
   display: inline-block;
   position: relative;
-  font-size: 15px;
   color: #fff;
   width: 340px;
   height: 40px;
@@ -173,7 +193,6 @@ const TextArea = styled.textarea`
   border: none;
   background-color: rgb(255, 255, 255, 0.3);
   color: #fff;
-  font-size: 15px;
 
   &::placeholder {
     color: white;

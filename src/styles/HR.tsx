@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { media } from "./utils";
 
 const BigContainer = styled.div`
   width: 100%;
@@ -13,8 +14,14 @@ const BigContainer = styled.div`
 
   > pre h1,
   h1 {
+    max-width: 900px;
     margin: 50px;
     text-transform: uppercase;
+    text-wrap: wrap;
+
+    ${media.phone`
+      margin: 30px;
+    `}
   }
 `;
 
@@ -30,13 +37,33 @@ const BackgroundContainer = styled.div<{ hasEvenSpace?: boolean }>`
   justify-content: ${({ hasEvenSpace }) =>
     hasEvenSpace ? "space-evenly" : "center"};
   color: #00189f;
+
+  ${media.tablet`
+    width: calc(100% - 100px);
+    margin: 0 50px 50px 50px;
+    padding-top: 50px;
+  `}
+
+  ${media.phone`
+    background-color: rgb(47, 47, 138, 0);
+  `}
 `;
 
 const StepContainer = styled.div`
   position: relative;
-  width: calc(30% - 40px);
+  width: calc(33% - 60px);
   height: auto;
   margin: 0 30px 140px 30px;
+
+  ${media.tablet`
+    width: calc(50% - 60px);
+    margin: 0 30px 100px 30px;
+  `}
+
+  ${media.phone`
+    width: 100%;
+    margin: 0 0 100px 0;
+  `}
 `;
 
 const Step = styled.div`
@@ -78,9 +105,14 @@ const Number = styled.div`
 const TitleContainer = styled.div`
   width: 100%;
   display: flex;
+  align-items: center;
 
   > img {
     height: 60px;
+
+    ${media.phone`
+      height: 50px;
+    `}
   }
 `;
 
@@ -114,7 +146,6 @@ const Job = styled.div`
   margin-bottom: 100px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: space-between;
   background-color: #f8f8ff;
   clip-path: polygon(
@@ -132,13 +163,28 @@ const Job = styled.div`
   > ${Content} p.with-border {
     border-bottom: 1px solid #00189f;
     margin: 10px 0;
-    line-height: 30px;
+    padding: 10px 0;
+    text-align: left;
   }
+
+  ${media.tablet`
+    width: calc(100% - 180px);
+    margin-bottom: 50px;
+  `}
+
+  ${media.phone`
+    width: 100%;
+    padding: 20px;
+  `}
 `;
 
 const EmptyText = styled.p`
   color: #fff;
   margin: 0 0 100px 0;
+
+  ${media.tablet`
+    margin-bottom: 50px;
+  `}
 `;
 
 export {

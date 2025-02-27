@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PageContainer } from "../../styles/main";
+import { Button, PageContainer } from "../../styles/main";
 import { BigContainer } from "../../styles/HR";
 import {
   DescContainer,
@@ -25,7 +25,7 @@ const Kiosk = () => {
     const fileName = `Kiosk.pdf`;
 
     const link = document.createElement("a");
-    link.href = "/files/sample1.pdf";
+    link.href = translations.language === "MN" ? "/files/introduction-mon.pdf" : "/files/introduction-eng.pdf";
     link.download = fileName;
 
     document.body.appendChild(link);
@@ -63,12 +63,12 @@ const Kiosk = () => {
           <AvatarTextContainer>
             <p>{product.avatarText}</p>
             <ButtonContainer>
-              <button type="button" onClick={handleDownload}>
+              <Button type="button" onClick={handleDownload}>
                 {translations.service.infoButton}
-              </button>
-              <button type="button" onClick={() => openPopUp()}>
+              </Button>
+              <Button type="button" onClick={() => openPopUp()}>
                 {translations.service.quotationButton}
-              </button>
+              </Button>
             </ButtonContainer>
           </AvatarTextContainer>
         </AvatarContainer>

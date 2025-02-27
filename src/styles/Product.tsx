@@ -1,29 +1,45 @@
 import styled from "styled-components";
+import { media } from "./utils";
 
 const InfoContainer = styled.div`
-  width: calc(100% - 300px);
+  width: calc(100% - 200px);
   height: 400px;
   background: #f3fffe;
   clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
   margin-bottom: 200px;
+  padding: 0 100px 80px 100px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 150px;
   color: #000;
-  font-size: 22px;
+  font-size: clamp(16px, 2vw, 23px);
+
+  ${media.tablet`
+    height: 300px;
+    width: calc(100% - 100px);
+    padding: 0 50px 50px 50px;
+    margin-bottom: 100px;
+  `}
 
   > img {
     height: 250px;
-    margin: 0 100px 80px 0;
+    margin-right: 100px;
     border-radius: 10px;
+
+    ${media.tablet`
+      height: 200px;
+      margin-right: 50px;
+    `}
+
+    ${media.phone`
+      height: 100px;
+    `}
   }
 
   > p {
-    width: 530px;
+    max-width: 530px;
     height: fit-content;
     text-align: justify;
-    margin-bottom: 80px;
   }
 `;
 
@@ -33,6 +49,10 @@ const MapContainer = styled.div`
   background: rgb(0, 26, 165, 0.4);
   border-radius: 30px;
   margin-bottom: 200px;
+
+  ${media.tablet`
+    margin-bottom: 100px;
+  `}
 
   > img {
     width: calc(100% - 100px);
@@ -44,30 +64,35 @@ const Application = styled.img`
   width: 100%;
   heightL auto;
   margin-bottom: 200px;
+
+  ${media.tablet`
+    margin-bottom: 100px;
+  `}
 `;
 
 // Water
 
 const WaterDesc = styled.div`
   position: relative;
-  width: calc(100% - 400px);
-  height: 500px;
-  margin: 0 200px 200px 200px;
+  width: calc(100% - 200px);
+  margin-bottom: 200px;
   display: flex;
-  justify-content: end;
+
+  ${media.tablet`
+    margin-bottom: 100px;
+  `}
 
   > p {
-    width: 700px;
     font-size: 25px;
     text-align: justify;
     margin-top: 50px;
   }
 
   > img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
+    width: 50%;
+    height: auto;
+    object-fit: contain;
+    margin-right: -100px;
   }
 `;
 
@@ -75,6 +100,10 @@ const AdvantageContainer = styled.div`
   width: 100%;
   height auto;
   margin-bottom: 200px;
+
+  ${media.tablet`
+    margin-bottom: 100px;
+  `}
 `;
 
 const Text = styled.div`
@@ -99,9 +128,14 @@ const Advantage = styled.div<{ background?: string }>`
   height: 400px;
   background-image: url(${({ background }) => background});
   background-repeat: no-repeat;
-  background-size: 100%;
+  background-size: cover;
+
   display: flex;
   justify-content: end;
+
+  ${media.tablet`
+    height: 300px;
+  `}
 
   &:nth-child(even) {
     > ${Text} {
@@ -118,6 +152,10 @@ const WashInfo = styled.div`
   justify-content: center;
   align-items: center;
   margin-bottom: 200px;
+
+  ${media.tablet`
+    margin-bottom: 100px;
+  `}
 `;
 
 const Info = styled.div`
@@ -132,9 +170,16 @@ const Info = styled.div`
   color: #00189f;
   padding: 30px 10px;
 
+  ${media.tablet`
+    padding-top: 10px;
+  `}
+
   > p {
-    width: 70%;
-    padding-bottom: 30px;
+    padding: 0 30px 30px 30px;
+
+    ${media.tablet`
+      padding: 0 10px 10px 10px;
+    `}
   }
 
   &:nth-child(2) {
@@ -144,8 +189,16 @@ const Info = styled.div`
     box-shadow: 0px 10px 10px 5px rgba(0, 0, 0, 0.4);
     z-index: 1;
 
+    ${media.tablet`
+      padding-top: 30px;
+    `}
+
     > p {
-      padding: 20px 0;
+      padding: 30px 20px;
+
+      ${media.tablet`
+        padding: 10px;
+      `}
     }
   }
 
@@ -157,12 +210,20 @@ const Info = styled.div`
 const Logo = styled.img`
   height: 70px;
   width: fit-content;
+
+  ${media.tablet`
+    height: 50px;
+  `}
 `;
 
 const InfoImage = styled.img`
   width: 100%;
   height: 200px;
   object-fit: cover;
+
+  ${media.tablet`
+    height: 150px;
+  `}
 `;
 
 const SlideContainer = styled.div`
@@ -171,6 +232,10 @@ const SlideContainer = styled.div`
   background-color: #fff;
   margin: 100px 0;
   padding: 30px 40px 80px 40px;
+
+  ${media.tablet`
+    padding: 30px 40px 50px 40px;
+  `}
 `;
 
 const DesignContainer = styled.div`
@@ -183,11 +248,20 @@ const DesignContainer = styled.div`
   font-size: 22px;
   color: #00189f;
 
+  ${media.tablet`
+    width: calc(100% - 100px);
+    padding: 0 50px;
+  `}
+
   > img {
     height: 400px;
     object-fit: cover;
     margin-top: 30px;
     border-radius: 20px;
+
+    ${media.tablet`
+      height: 300px;
+    `}
   }
 `;
 
@@ -208,21 +282,36 @@ const LayoutContainer = styled.div`
   display: flex;
   justify-content: start;
 
+  ${media.tablet`
+    flex-direction: column;
+  `}
+
   > img {
-    width: 700px;
+    width: calc(60% - 50px);
     height: auto;
     margin-right: 50px;
+    object-fit: contain;
+
+    ${media.tablet`
+      width: 100%;
+      margin: 0;
+    `}
   }
 `;
 
 const List = styled.div`
-  width: calc(100% - 750px);
+  width: 40%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 
-  > p {
+  ${media.tablet`
     width: 100%;
+    margin-top: 50px;
+  `}
+
+  > p {
+    width: calc(100% - 20px);
     text-align: start;
     padding: 3px 10px;
     background: rgb(255, 255, 255, 0.3);
@@ -231,8 +320,12 @@ const List = styled.div`
 `;
 
 const LayoutDesc = styled.p`
-  width: 800px;
-  margin-bottom: 200px;
+  max-width: 800px;
+  margin: 0 100px 200px 100px;
+
+  ${media.tablet`
+    margin: 0 100px 100px 100px;
+  `}
 `;
 
 export {

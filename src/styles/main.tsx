@@ -1,5 +1,6 @@
-import styled from "styled-components";
+import styled, { css, keyframes } from "styled-components";
 import { NavLink as RouterNavLink } from "react-router-dom";
+import { media } from "./utils";
 
 // Layout
 
@@ -33,15 +34,17 @@ const NavBigContainer = styled.div<{ showBackground?: boolean }>`
   top: 0;
   left: 0;
   transition: height 0.4s ease, opacity 0.3s ease;
-  z-index: 2;
+  z-index: 9999;
+
+  ${media.phone`
+    height: 60px;
+  `}
 `;
 
 const NavBackground = styled.img`
   height: 100%;
   width: 100%;
   opacity: 0.25;
-  // backdrop-filter: blur(5px);
-  // -webkit-backdrop-filter: blur(10px);
 `;
 
 const NavContent = styled.div<{ showBackground?: boolean }>`
@@ -50,11 +53,20 @@ const NavContent = styled.div<{ showBackground?: boolean }>`
   width: 100%;
   height: 100%;
   display: flex;
-  background: rgb(255, 255, 255, 0.3);
+  background: rgb(255, 255, 255, 0.4);
   transition: height 0.4s ease, opacity 0.3s ease;
 
   clip-path: url(#clipPath);
   backdrop-filter: blur(10px);
+
+  ${media.tablet`
+    clip-path: none;
+    border-radius: 30px;
+  `}
+
+  ${media.phone`
+    border-radius: 20px;
+  `}
 `;
 
 const NavList = styled.div`
@@ -63,9 +75,18 @@ const NavList = styled.div`
   display: flex;
   align-items: center;
   padding: 0 40px;
+  justify-content: space-between;
+
+  ${media.phone`
+    padding: 0 20px;
+  `}
 `;
 
-const StyledNavLink = styled(RouterNavLink)<{ showBackground?: boolean }>`
+const NavLink = styled(RouterNavLink)`
+  -webkit-tap-highlight-color: transparent;
+`;
+
+const StyledNavLink = styled(NavLink)<{ showBackground?: boolean }>`
   margin-right: 0px;
   color: white;
   text-decoration: none;
@@ -98,12 +119,15 @@ const NavLogo = styled.img<{ showBackground?: boolean; noMargin?: boolean }>`
   transition: height 0.4s ease, opacity 0.3s ease;
   height: ${({ showBackground }) => (showBackground ? "45px" : "55px")};
   margin: ${({ noMargin }) => (noMargin ? 0 : "0 70px")};
-  width: auto;
   filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
   flex: 0 1 auto;
   display: flex;
   justify-content: center;
   align-items: center;
+  
+  ${media.phone`
+    height: 40px;
+  `}
 `;
 
 const NavLeft = styled.div`
@@ -114,6 +138,10 @@ const NavLeft = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-around;
+
+  ${media.tablet`
+    display: none;
+  `}
 `;
 
 const NavRight = styled.div`
@@ -123,7 +151,78 @@ const NavRight = styled.div`
   justify-content: flex-end;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
+
+  ${media.tablet`
+    display: none;
+  `}
+`;
+
+const MobileMenuIcon = styled.img<{ showBackground?: boolean }>`
+  height: ${({ showBackground }) => (showBackground ? "35px" : "45px")};
+  width: auto;
+  display: none;
+  cursor: pointer;
+  transition: height 0.4s ease, opacity 0.3s ease;
+  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+
+  ${media.tablet`
+    display: block;
+  `}
+
+  ${media.phone`
+    height: 35px;
+  `}
+`;
+
+const slideIn = keyframes`
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+`;
+
+const slideOut = keyframes`
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+`;
+
+const MobileMenuContainer = styled.div<{ isOpen: boolean }>`
+  position: fixed;
+  top: -10px;
+  right: -10px;
+  height: 100vh;
+  width: 30%;
+  padding-top: 100px;
+  background-color: #262262;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  transform: ${({ isOpen }) => (isOpen ? "translateX(0)" : "translateX(100%)")};
+  animation: ${({ isOpen }) => (isOpen ? slideIn : slideOut)} 0.3s forwards;
+  z-index: 999;
+  display: none;
+
+  ${media.tablet`
+    display: block;
+  `}
+
+  ${media.phone`
+    width: 40%;
+  `}
+`;
+
+const MobileNavLink = styled(StyledNavLink)`
+  height: auto;
+  margin-bottom: 30px;
 `;
 
 // Language toggle switch
@@ -136,6 +235,8 @@ const Label = styled.label<{ showBackground?: boolean }>`
   color: #fff;
 
   margin-bottom: ${({ showBackground }) => (showBackground ? "25px" : "30px")};
+
+  -webkit-tap-highlight-color: transparent;
 `;
 
 const Switch = styled.div<{ checked?: boolean }>`
@@ -188,9 +289,13 @@ const FooterContainer = styled.div`
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 30px 0;
+  padding: 30px;
   border-radius: 40px 40px 0 0;
   z-index: 2;
+
+  ${media.phone`
+    flex-direction: column;
+  `}
 `;
 
 const FooterSection = styled.div`
@@ -199,7 +304,6 @@ const FooterSection = styled.div`
   color: #000;
   display: flex;
   flex-direction: column;
-  align-items: center;
 
   > p {
     margin: 20px 0 0 0;
@@ -207,6 +311,15 @@ const FooterSection = styled.div`
     &#location {
       margin: 0;
       border-bottom: 1px solid #000;
+
+      > pre {
+        text-wrap: wrap;
+        max-width: 500px;
+
+        ${media.phone`
+          max-width: 100%;
+        `}
+      }
     }
   }
 
@@ -238,11 +351,35 @@ const RowContainer = styled.div`
   width: auto;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
 
   > a > img {
     margin: 20px 20px 10px 0;
     height: 35px;
   }
+`;
+
+const FooterLogo = styled.img`
+  left; 50%;
+  height: 65px;
+  margin: 0;
+  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+  flex: 0 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  ${media.phone`
+    height: 60px;
+  `}
+`;
+
+const Container = styled.div`
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
 `;
 
 // Page
@@ -272,7 +409,11 @@ const PageContainer = styled.div<{ backgroundImage?: string }>`
 const ContainerWithPadding = styled.div`\
   max-width: 100%;
   height: auto;
-  padding: 130px;
+  padding: 50px 130px;
+
+  ${media.tablet`
+    padding: 50px 40px;
+  `}
 `;
 
 //Button
@@ -284,7 +425,7 @@ const Button = styled.button<{ margin?: string }>`
   background-color: #ff7a00;
   border: none;
   border-radius: 20px;
-  font-size: 15px;
+  font-size: clamp(13px, 2vw, 16px);
   color: #fff;
   box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
     inset 3px 5px 10px rgba(0, 0, 0, 0.25);
@@ -299,23 +440,76 @@ const Button = styled.button<{ margin?: string }>`
   }
 `;
 
+// PopUp
+
+const Overlay = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+`;
+
+const Pop = styled.div`
+  background-image: linear-gradient(
+    to right bottom,
+    #012087,
+    #012087,
+    #42288f,
+    #6f2c9e,
+    #9c2eab,
+    #bf2eac
+  );
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 500px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+`;
+
+const CloseButton = styled.button`
+  position: absolute;
+  color: #fff;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+`;
+
 export {
   LayoutContainer,
   NavBigContainer,
   NavBackground,
   NavContent,
   NavList,
+  NavLink,
   StyledNavLink,
   NavLogo,
   NavLeft,
   NavRight,
+  MobileMenuIcon,
+  MobileMenuContainer,
+  MobileNavLink,
   Label,
   Switch,
   Input,
   FooterContainer,
   FooterSection,
   RowContainer,
+  FooterLogo,
+  Container,
   PageContainer,
   ContainerWithPadding,
   Button,
+  Overlay,
+  Pop,
+  CloseButton,
 };

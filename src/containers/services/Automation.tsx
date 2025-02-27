@@ -1,23 +1,29 @@
 import { useState } from "react";
-import { PageContainer } from "../../styles/main";
+import { Button, PageContainer } from "../../styles/main";
 import { BigContainer } from "../../styles/HR";
 import {
   DescWithImage,
+  DescTextContainer,
+  RightDescTextContainer,
   AdvantageContainer,
   Advantage,
   Text,
   AvatarContainer,
   AvatarTextContainer,
   ButtonContainer,
+  Border,
 } from "../../styles/Service";
 import PopUp from "../../components/PopUp";
 import Form from "../../components/Form";
 
 import { useLanguage } from "../../LanguageContext";
+import { useMediaQuery } from "../../useMediaQuery";
+import { breakpoints } from "../../styles/utils";
 
 const Automation = () => {
   const { language } = useLanguage();
   const translations = require(`../../../translations/${language}.json`);
+  const isTablet = useMediaQuery(`(max-width: ${breakpoints.tablet})`);
 
   const service = translations.service.services[3];
 
@@ -25,7 +31,10 @@ const Automation = () => {
     const fileName = `automation.pdf`;
 
     const link = document.createElement("a");
-    link.href = "/files/sample1.pdf";
+    link.href =
+      translations.language === "MN"
+        ? "/files/introduction-mon.pdf"
+        : "/files/introduction-eng.pdf";
     link.download = fileName;
 
     document.body.appendChild(link);
@@ -47,33 +56,47 @@ const Automation = () => {
         <h1>{service.title}</h1>
         <DescWithImage>
           <img src="/images/service/automation/shape.png" alt="description" />
-          <p>{service.descriptions[0]}</p>
+          <DescTextContainer>
+            <p>{service.descriptions[0]}</p>
+          </DescTextContainer>
         </DescWithImage>
         <DescWithImage>
           <img src="/images/service/automation/shape.png" alt="description" />
-          <p>{service.descriptions[1]}</p>
+          <RightDescTextContainer>
+            <p>{service.descriptions[1]}</p>
+          </RightDescTextContainer>
         </DescWithImage>
         <h1>{service.advantage.title}</h1>
         <AdvantageContainer background="/images/service/automation/advantage.png">
-          {service.advantage.pros.map((pro: any, i: number) => (
-            <Advantage>
-              <Text>
-                <pre>{pro}</pre>
-              </Text>
-            </Advantage>
-          ))}
+          {service.advantage.pros.map((pro: any, i: number) =>
+            isTablet ? (
+              <Border key={i}>
+                <Advantage>
+                  <Text>
+                    <pre>{pro}</pre>
+                  </Text>
+                </Advantage>
+              </Border>
+            ) : (
+              <Advantage>
+                <Text>
+                  <pre>{pro}</pre>
+                </Text>
+              </Advantage>
+            )
+          )}
         </AdvantageContainer>
         <AvatarContainer>
           <img src="/images/service/avatar.png" alt="service" />
           <AvatarTextContainer>
             <p>{service.avatarText}</p>
             <ButtonContainer>
-              <button type="button" onClick={handleDownload}>
+              <Button type="button" onClick={handleDownload}>
                 {translations.service.infoButton}
-              </button>
-              <button type="button" onClick={() => openPopUp()}>
+              </Button>
+              <Button type="button" onClick={() => openPopUp()}>
                 {translations.service.quotationButton}
-              </button>
+              </Button>
             </ButtonContainer>
           </AvatarTextContainer>
         </AvatarContainer>
