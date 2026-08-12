@@ -15,12 +15,11 @@ const LayoutContainer = styled.div`
   position: relative;
   background-image: linear-gradient(
     to right bottom,
-    #000f42,
-    #000f42,
-    #29185a,
-    #4e1f6f,
-    #762381,
-    #9f248f
+    #030b1a,
+    #030b1a,
+    #0a1f44,
+    #123b6e,
+    #1c5da0
   );
 `;
 
@@ -53,7 +52,7 @@ const NavContent = styled.div<{ showBackground?: boolean }>`
   width: 100%;
   height: 100%;
   display: flex;
-  background: rgb(255, 255, 255, 0.4);
+  background: rgb(10, 20, 45, 0.45);
   transition: height 0.4s ease, opacity 0.3s ease;
 
   clip-path: url(#clipPath);
@@ -100,14 +99,14 @@ const StyledNavLink = styled(NavLink)<{ showBackground?: boolean }>`
   text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
 
   &.active {
-    color: #00189f;
+    color: #0b3d91;
     background-color: #fff; /* Active item background color */
     box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
       inset 3px 5px 10px rgba(0, 0, 0, 0.25);
   }
 
   &:hover {
-    color: #00189f;
+    color: #0b3d91;
     background-color: #fff; /* Active item background color */
     box-shadow: inset -3px -5px 10px rgba(0, 0, 0, 0.25),
       inset 3px 5px 10px rgba(0, 0, 0, 0.25);
@@ -200,7 +199,7 @@ const MobileMenuContainer = styled.div<{ isOpen: boolean }>`
   height: 100vh;
   width: 30%;
   padding-top: 100px;
-  background-color: #262262;
+  background-color: #0a1f44;
   box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
@@ -390,6 +389,7 @@ const PageContainer = styled.div<{ backgroundImage?: string }>`
   padding: 100px 0 0 0;
   margin: 0;
   z-index: 1;
+  background-color: #030b1a;
 
   &:before {
     content: "";
@@ -406,7 +406,7 @@ const PageContainer = styled.div<{ backgroundImage?: string }>`
   }
 `;
 
-const ContainerWithPadding = styled.div`\
+const ContainerWithPadding = styled.div`
   max-width: 100%;
   height: auto;
   padding: 50px 130px;
@@ -434,7 +434,7 @@ const Button = styled.button<{ margin?: string }>`
   text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
 
   &:hover {
-    color: #00189f;
+    color: #0b3d91;
     background-color: #fff;
     cursor: pointer;
   }
@@ -448,7 +448,7 @@ const Overlay = styled.div`
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(3, 11, 26, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -458,12 +458,11 @@ const Overlay = styled.div`
 const Pop = styled.div`
   background-image: linear-gradient(
     to right bottom,
-    #012087,
-    #012087,
-    #42288f,
-    #6f2c9e,
-    #9c2eab,
-    #bf2eac
+    #030b1a,
+    #030b1a,
+    #0a1f44,
+    #123b6e,
+    #1c5da0
   );
   padding: 20px;
   border-radius: 8px;

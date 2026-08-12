@@ -41,7 +41,7 @@ function Home() {
     "/images/home/gallery-image1.png",
     "/images/home/gallery-image2.jpg",
     "/images/home/gallery-image3.jpg",
-    "/images/home/gallery-image4.jpg",
+    
   ];
 
   const products = [
